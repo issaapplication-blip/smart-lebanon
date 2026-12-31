@@ -26,9 +26,26 @@ python3 -m http.server 8000
 
 Then open `http://localhost:8000`.
 
-## Free hosting target
+## Continuous integration
 
-Cloudflare Pages is the proposed host. The account connection must be repaired and the separate GitHub repository must exist before deployment. No Cloudflare project has been created and no deployment has been made as part of this package.
+GitHub Actions runs the JavaScript syntax check and the six Node.js tests on pushes to `main` and pull requests. It does not deploy the website or access Cloudflare credentials.
+
+## Hosting preparation
+
+The intended free hosting target is a separate Cloudflare Pages project connected only to this repository:
+
+- Project name: `smart-lebanon`
+- Git repository: `issaapplication-blip/smart-lebanon`
+- Production branch: `main`
+- Framework preset: `None`
+- Build command: leave blank (no build step)
+- Build output directory: `.` (the static site files are in the repository root)
+- Root directory: `/` (repository root)
+- No environment variables or secrets are required.
+
+**Hosting is not yet provisioned.** The connected Cloudflare account currently exposes an existing Pages project for a different application. That project must not be selected or modified. Create the independent SMART LEBANON Pages project only as a separate, explicitly approved setup step. Creating a Git-integrated Pages project can trigger its first deployment, so this repository remains prepared but unpublished.
+
+See [Deployment readiness](docs/DEPLOYMENT-READINESS.md) for the pre-publication checklist.
 
 ## Project rules
 
@@ -36,4 +53,4 @@ Read `AGENTS.md` before making changes. Agent operating skills are in `.agents/s
 
 ## Important
 
-This package is a local starter artifact, not a live directory of current jobs, scholarships, offers, or institutions. No specific listings are presented as verified. Add real opportunities only after recording their source and review/expiry details.
+This is an initial platform edition, not a live directory of current jobs, scholarships, offers, or institutions. No specific listings are presented as verified. Add real opportunities only after recording their source and review/expiry details.
