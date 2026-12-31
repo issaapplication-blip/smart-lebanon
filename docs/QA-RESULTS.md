@@ -6,7 +6,7 @@
 - `npm run check` — PASS, including `node --check app.js` and all 6 tests.
 - GitHub Actions workflow `Project quality checks` — PASS on deployed commit `66258ead9862c96c4f47c2a795c0464046aeef01`.
 - Translation-key coverage for Arabic, English, and French — PASS.
-- Five project agent-skill files detected — PASS.
+- Fifteen project agent-skill files detected — PASS (five foundation + ten commercial skills).
 - Runtime network references in HTML/CSS/JS — none found.
 - Runtime `fetch()` calls — none found.
 - Five discovery categories and three editorial starter guides detected.
