@@ -47,7 +47,7 @@ test('every translation key used by the page exists in Arabic, English, and Fren
 
 test('all project operating skills are included', async () => {
   const skillDirs = await readdir(new URL('../.agents/skills/', import.meta.url));
-  assert.equal(skillDirs.length, 5);
+  assert.equal(skillDirs.length, 15);
   for (const dir of skillDirs) {
     const content = await readFile(new URL(`../.agents/skills/${dir}/SKILL.md`, import.meta.url), 'utf8');
     assert.match(content, /^---\nname:/);
