@@ -2,9 +2,8 @@
 
 ## Automated checks
 
-- `npm run check` — PASS.
-- JavaScript syntax check (`node --check app.js`) — PASS.
-- Node built-in test suite — 6/6 PASS.
+- `npm test` — PASS (6/6 tests).
+- `npm run check` — PASS, including `node --check app.js` and all 6 tests.
 - Translation-key coverage for Arabic, English, and French — PASS.
 - Five project agent-skill files detected — PASS.
 - Runtime network references in HTML/CSS/JS — none found.
@@ -18,14 +17,19 @@ Key foreground/background pairs were checked against WCAG contrast calculations 
 
 Semantic navigation, a skip link, labels for search/language controls, visible focus styling, mobile menu state, and reduced-motion CSS are included. Screen-reader testing and manual keyboard testing remain outstanding.
 
+## Repository status
+
+- The source files and project-local skills are committed to the independent GitHub repository `issaapplication-blip/smart-lebanon` on branch `main`.
+- Repository structure is organized into root application files, `docs/`, `tests/`, and `.agents/skills/`.
+- No RAFIQ repository, service, production URL, database, Worker, or secret was changed.
+
 ## Browser and deployment checks not completed
 
 - Headless Chromium screenshot attempt timed out in the execution environment; no screenshot-based visual QA is claimed.
-- No live Cloudflare Pages project was created.
+- No independent SMART LEBANON Cloudflare Pages project has been created or deployed.
 - Cloudflare API token verification previously returned HTTP 401 `Invalid API Token`; write/deploy access is unverified.
-- The available GitHub connector has no repository-creation action. No existing private repository was selected as the SMART LEBANON target.
-- No GitHub commit, PR, Cloudflare deployment, domain reservation, or live content publication was performed.
+- No live content publication or production URL is claimed.
 
 ## Release status
 
-Local MVP source package only. Not published. Do not describe the platform as live or publicly accessible until the independent repository, Cloudflare connection, deployment and post-deployment checks are complete.
+Repository source is organized and committed, but the platform is not deployed. Do not describe SMART LEBANON as live or publicly accessible until an independent free hosting project is configured, deployed, and verified.

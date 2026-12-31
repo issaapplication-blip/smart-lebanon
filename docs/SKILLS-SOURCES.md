@@ -18,4 +18,4 @@ The RAFIQ-specific instructions were not copied into SMART LEBANON. RAFIQ produc
 
 ## Installation status
 
-The skills are present in this local SMART LEBANON source package under `.agents/skills/`. They have **not** been committed to the owner's GitHub account because the available GitHub connector exposes no repository-creation action, and no existing private repository has been confirmed as the correct SMART LEBANON target. The RAFIQ skills repository remains unchanged.
+All five project-local skills are included in this repository under `.agents/skills/` and are version-controlled on the `main` branch. The RAFIQ skills repository remains unchanged.
