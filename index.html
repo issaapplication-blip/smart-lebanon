@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b35">
+  <meta name="description" content="SMART LEBANON — فرص وخدمات وأدلة موثوقة للبنان والاغتراب اللبناني.">
+  <meta property="og:title" content="SMART LEBANON | لبنان أذكى، فرص أقرب">
+  <meta property="og:description" content="منصة رقمية تجمع الفرص والخدمات والمعلومات المفيدة للبنان والاغتراب اللبناني.">
+  <title>SMART LEBANON | لبنان أذكى، فرص أقرب</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">تخطَّ إلى المحتوى</a>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#top" aria-label="SMART LEBANON home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="brand-copy"><strong>SMART</strong><small>LEBANON</small></span>
+      </a>
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="#explore" data-i18n="navExplore">اكتشف</a>
+        <a href="#guides" data-i18n="navGuides">أدلة مفيدة</a>
+        <a href="#diaspora" data-i18n="navDiaspora">لبنان والاغتراب</a>
+        <a href="#about" data-i18n="navAbout">عن المنصة</a>
+      </nav>
+      <div class="nav-actions">
+        <label class="sr-only" for="language-switcher" data-i18n="languageLabel">لغة الموقع</label>
+        <select id="language-switcher" class="language-select" aria-label="Language">
+          <option value="ar">العربية</option>
+          <option value="en">English</option>
+          <option value="fr">Français</option>
+        </select>
+        <a class="button button-small button-dark" href="#explore" data-i18n="start">ابدأ الاستكشاف</a>
+      </div>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" data-i18n-aria="menuLabel" aria-label="Open menu"><span></span><span></span></button>
+    </div>
+    <div class="mobile-nav container" id="mobile-nav" hidden>
+      <a href="#explore" data-i18n="navExplore">اكتشف</a>
+      <a href="#guides" data-i18n="navGuides">أدلة مفيدة</a>
+      <a href="#diaspora" data-i18n="navDiaspora">لبنان والاغتراب</a>
+      <a href="#about" data-i18n="navAbout">عن المنصة</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-orb orb-one" aria-hidden="true"></div>
+      <div class="hero-orb orb-two" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="eyebrow">من لبنان، وإلى اللبنانيين أينما كانوا</span></div>
+          <h1 data-i18n="heroTitle">فرص أقرب.<br><em>حياة أذكى.</em></h1>
+          <p class="hero-lead" data-i18n="heroLead">مساحة رقمية واحدة لاكتشاف فرص العمل، التعليم، الخدمات، والعروض الموثوقة — في لبنان وبين مجتمعات الاغتراب.</p>
+          <div class="hero-actions">
+            <a class="button button-accent" href="#explore"><span data-i18n="exploreNow">اكتشف المنصة</span><span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="#about" data-i18n="howItWorks">كيف تعمل المنصة؟</a>
+          </div>
+          <div class="hero-note"><span class="note-icon" aria-hidden="true">✓</span><span data-i18n="trustNote">معلومات واضحة، مصادر قابلة للتحقق، ولا وعود غير مؤكدة.</span></div>
+        </div>
+        <div class="hero-visual" aria-label="Platform categories illustration">
+          <div class="visual-topline"><span data-i18n="platformMap">خريطة المنصة</span><span class="live-pill"><i></i><span data-i18n="launchEdition">نسخة الإطلاق</span></span></div>
+          <div class="visual-panel panel-main">
+            <div class="panel-heading"><span class="panel-kicker" data-i18n="discoverMore">اكتشف المزيد</span><span class="panel-symbol">✳</span></div>
+            <div class="visual-route"><span class="route-node node-start">LB</span><span class="route-line"></span><span class="route-node node-end">↗</span></div>
+            <div class="route-labels"><span data-i18n="fromLebanon">من لبنان</span><span data-i18n="toWorld">إلى العالم</span></div>
+            <div class="mini-grid">
+              <div class="mini-card mini-jobs"><span>↗</span><small data-i18n="jobs">الوظائف</small></div>
+              <div class="mini-card mini-learn"><span>✳</span><small data-i18n="learning">التعليم</small></div>
+              <div class="mini-card mini-services"><span>⌂</span><small data-i18n="services">الخدمات</small></div>
+              <div class="mini-card mini-digital"><span>⌘</span><small data-i18n="digital">الأدوات الرقمية</small></div>
+            </div>
+          </div>
+          <div class="floating-card float-left"><span class="float-icon">◎</span><span><b data-i18n="verifiedFirst">التحقق أولاً</b><small data-i18n="sourceBeforeShare">المصدر قبل المشاركة</small></span></div>
+          <div class="floating-card float-right"><span class="float-icon">⌁</span><span><b data-i18n="threeLanguages">3 لغات</b><small data-i18n="oneCommunity">مجتمع واحد</small></span></div>
+        </div>
+      </div>
+      <div class="container hero-bottom"><span data-i18n="builtFor">مصممة للبنان والاغتراب اللبناني</span><span class="bottom-rule"></span><span>BEIRUT · EVERYWHERE</span></div>
+    </section>
+
+    <section class="search-section" aria-label="Search platform">
+      <div class="container search-shell">
+        <div class="search-intro"><span class="section-overline" data-i18n="findWhat">اعثر على ما تبحث عنه</span><strong data-i18n="searchHeading">ما الذي تحتاجه اليوم؟</strong></div>
+        <div class="search-control"><span class="search-icon" aria-hidden="true">⌕</span><label class="sr-only" for="search-input" data-i18n="searchLabel">ابحث في المنصة</label><input id="search-input" type="search" placeholder="ابحث عن وظيفة، منحة، خدمة أو دليل..." autocomplete="off" data-i18n-placeholder="searchPlaceholder"><button id="clear-search" class="clear-search" type="button" hidden data-i18n="clear">مسح</button></div>
+        <a class="search-submit" href="#guides" aria-label="Browse results">↗</a>
+      </div>
+      <div class="container search-status" id="search-status" aria-live="polite"></div>
+    </section>
+
+    <section class="section explore-section" id="explore">
+      <div class="container">
+        <div class="section-heading heading-row">
+          <div><span class="section-overline" data-i18n="exploreOverline">كل ما يهمك، في مكان واحد</span><h2 data-i18n="exploreTitle">اكتشف مساحتك</h2></div>
+          <p data-i18n="exploreDescription">ابدأ من القسم الذي يناسب احتياجك. نضيف المحتوى بعد مراجعة المصدر وتاريخ الصلاحية.</p>
+        </div>
+        <div class="category-grid" id="category-grid">
+          <a class="category-card category-jobs" href="#guides" data-category="jobs" data-search="jobs work careers وظائف عمل توظيف emploi travail">
+            <span class="category-number">01</span><span class="category-icon" aria-hidden="true">↗</span><span class="category-content"><strong data-i18n="jobs">الوظائف</strong><small data-i18n="jobsDesc">فرص مهنية وإرشادات للتقديم</small></span><span class="category-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="category-card category-learning" href="#guides" data-category="learning" data-search="education scholarships courses تعليم منح دورات éducation bourses cours">
+            <span class="category-number">02</span><span class="category-icon" aria-hidden="true">✳</span><span class="category-content"><strong data-i18n="learning">التعليم</strong><small data-i18n="learningDesc">منح ودورات ومسارات تعلم</small></span><span class="category-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="category-card category-services" href="#guides" data-category="services" data-search="services local business services خدمات مؤسسات services entreprises">
+            <span class="category-number">03</span><span class="category-icon" aria-hidden="true">⌂</span><span class="category-content"><strong data-i18n="services">الخدمات</strong><small data-i18n="servicesDesc">دليل المؤسسات والخدمات المحلية</small></span><span class="category-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="category-card category-offers" href="#guides" data-category="offers" data-search="offers discounts deals عروض تخفيضات offres réductions">
+            <span class="category-number">04</span><span class="category-icon" aria-hidden="true">％</span><span class="category-content"><strong data-i18n="offers">العروض</strong><small data-i18n="offersDesc">تخفيضات معلنة بشروط واضحة</small></span><span class="category-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="category-card category-digital" href="#guides" data-category="digital" data-search="digital tools artificial intelligence technology أدوات رقمية ذكاء اصطناعي technologie numérique">
+            <span class="category-number">05</span><span class="category-icon" aria-hidden="true">⌘</span><span class="category-content"><strong data-i18n="digital">الأدوات الرقمية</strong><small data-i18n="digitalDesc">أدوات تقنية ومصادر مجانية</small></span><span class="category-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <p class="category-footnote" data-i18n="categoryNote">الأقسام جاهزة. لا تظهر إعلانات أو فرص تجارية قبل التحقق من الجهة والمصدر.</p>
+      </div>
+    </section>
+
+    <section class="section guides-section" id="guides">
+      <div class="container">
+        <div class="section-heading heading-row">
+          <div><span class="section-overline" data-i18n="guidesOverline">محتوى عملي للبدء</span><h2 data-i18n="guidesTitle">أدلة تساعدك على اتخاذ الخطوة التالية</h2></div>
+          <span class="editorial-tag"><span></span><span data-i18n="editorialOnly">محتوى إرشادي</span></span>
+        </div>
+        <div class="guide-grid demo-content" id="guide-grid">
+          <article class="guide-card" data-category="jobs" data-search="job offer safety employment checklist وظائف عرض عمل أمان emploi offre travail">
+            <div class="guide-art art-jobs"><span class="art-index">A / 01</span><span class="art-shape shape-briefcase">▣</span><span class="art-caption">CAREER NOTES</span></div>
+            <div class="guide-body"><div class="guide-meta"><span data-i18n="jobs">الوظائف</span><span data-i18n="guideType">دليل أساسي</span></div><h3 data-i18n="guideJobTitle">كيف تتحقق من عرض عمل قبل أن توافق؟</h3><p data-i18n="guideJobText">علامات تساعدك على مراجعة جهة التوظيف والعقد والرسوم قبل مشاركة بياناتك أو اتخاذ قرار.</p><button class="guide-link guide-toggle" type="button" aria-expanded="false" data-i18n="readGuide">اقرأ الإرشادات <span aria-hidden="true">＋</span></button><p class="guide-detail" hidden data-i18n="guideJobDetail">راجع اسم الشركة وموقعها الرسمي، وتحقق من بريد المرسل، واقرأ العقد كاملاً. لا تدفع رسوماً للحصول على وظيفة قبل التحقق المستقل من الجهة والسبب القانوني لأي رسم.</p></div>
+          </article>
+          <article class="guide-card" data-category="learning" data-search="scholarship application preparation education منح دراسية طلب تقديم bourse candidature">
+            <div class="guide-art art-learning"><span class="art-index">A / 02</span><span class="art-shape shape-book">▤</span><span class="art-caption">LEARNING NOTES</span></div>
+            <div class="guide-body"><div class="guide-meta"><span data-i18n="learning">التعليم</span><span data-i18n="guideType">دليل أساسي</span></div><h3 data-i18n="guideStudyTitle">جهّز ملفك للتقديم على منحة دراسية</h3><p data-i18n="guideStudyText">قائمة تحضيرية للمستندات والمواعيد والأسئلة التي ينبغي التأكد منها في كل فرصة.</p><button class="guide-link guide-toggle" type="button" aria-expanded="false" data-i18n="readGuide">اقرأ الإرشادات <span aria-hidden="true">＋</span></button><p class="guide-detail" hidden data-i18n="guideStudyDetail">تحقق من الموقع الرسمي للجهة المانحة، وشروط الأهلية، والبلدان المقبولة، والموعد النهائي، والرسوم. لا ترسل وثائق حساسة إلى روابط غير موثقة.</p></div>
+          </article>
+          <article class="guide-card" data-category="services" data-search="business directory listing checklist local services دليل مؤسسة خدمات business listing annuaire">
+            <div class="guide-art art-business"><span class="art-index">A / 03</span><span class="art-shape shape-pin">⌖</span><span class="art-caption">COMMUNITY NOTES</span></div>
+            <div class="guide-body"><div class="guide-meta"><span data-i18n="services">الخدمات</span><span data-i18n="guideType">دليل أساسي</span></div><h3 data-i18n="guideBusinessTitle">ما الذي يجعل دليل المؤسسة مفيداً وموثوقاً؟</h3><p data-i18n="guideBusinessText">البيانات الأساسية التي تساعد الناس على العثور على خدمة والتواصل مع الجهة الصحيحة.</p><button class="guide-link guide-toggle" type="button" aria-expanded="false" data-i18n="readGuide">اقرأ الإرشادات <span aria-hidden="true">＋</span></button><p class="guide-detail" hidden data-i18n="guideBusinessDetail">ينبغي أن يتضمن الإدراج اسم المؤسسة، ونوع الخدمة، وموقعاً واضحاً، وقناة تواصل منشورة رسمياً، وتاريخ آخر مراجعة. يجب توضيح أي إعلان مدفوع بشكل ظاهر.</p></div>
+          </article>
+        </div>
+        <div class="no-results" id="no-results" hidden><span>⌕</span><strong data-i18n="noResults">لا توجد نتائج مطابقة.</strong><p data-i18n="noResultsText">جرّب كلمة أخرى أو اختر قسماً مختلفاً.</p></div>
+        <p class="demo-disclaimer" data-i18n="demoDisclaimer">هذه أدلة إرشادية أولية وليست إعلانات وظائف أو منح أو عروض فعلية. ستُنشر الفرص المحددة بعد التحقق من مصدرها.</p>
+      </div>
+    </section>
+
+    <section class="diaspora-section" id="diaspora">
+      <div class="container diaspora-grid">
+        <div class="diaspora-copy"><span class="section-overline light-overline" data-i18n="diasporaOverline">مجتمع واحد، أينما كنت</span><h2 data-i18n="diasporaTitle">لبنان في قلب العالم.<br><em>والفرص أقرب من أي وقت.</em></h2><p data-i18n="diasporaText">نربط المقيمين في لبنان باللبنانيين حول العالم عبر معلومات عملية، أدلة محلية، ومصادر تساعد على اكتشاف الفرص والتواصل بوضوح.</p><a class="button button-light" href="#explore" data-i18n="exploreCategories">استكشف الأقسام <span aria-hidden="true">↗</span></a></div>
+        <div class="diaspora-map" aria-hidden="true"><div class="map-ring ring-one"></div><div class="map-ring ring-two"></div><div class="map-center">LB</div><span class="map-point point-one">BEIRUT</span><span class="map-point point-two">PARIS</span><span class="map-point point-three">MONTREAL</span><span class="map-point point-four">DUBAI</span><span class="map-point point-five">SYDNEY</span><svg viewBox="0 0 500 360" role="presentation"><path d="M250 180 Q190 90 105 86 M250 180 Q340 80 405 110 M250 180 Q130 230 75 290 M250 180 Q350 220 420 270 M250 180 Q250 280 255 330"/></svg></div>
+      </div>
+    </section>
+
+    <section class="section trust-section" id="trust">
+      <div class="container trust-grid">
+        <div><span class="section-overline" data-i18n="trustOverline">الثقة ليست تفصيلاً</span><h2 data-i18n="trustTitle">محتوى مفيد.<br>ومصدر واضح.</h2><p data-i18n="trustText">نميّز بين الدليل الإرشادي والإعلان والفرصة الفعلية. كل إدراج مستقبلي يحتاج إلى مصدر وتاريخ مراجعة وشروط واضحة.</p></div>
+        <div class="trust-points">
+          <div class="trust-point"><span>01</span><div><strong data-i18n="trustOneTitle">المصدر أولاً</strong><p data-i18n="trustOneText">لا ننشر فرصة محددة من دون رابط أو جهة يمكن الرجوع إليها.</p></div></div>
+          <div class="trust-point"><span>02</span><div><strong data-i18n="trustTwoTitle">تاريخ واضح</strong><p data-i18n="trustTwoText">نوضح تاريخ النشر أو آخر مراجعة، ونراجع المحتوى المنتهي.</p></div></div>
+          <div class="trust-point"><span>03</span><div><strong data-i18n="trustThreeTitle">لا وعود مضللة</strong><p data-i18n="trustThreeText">لا نضمن وظيفة أو منحة أو خصماً، ولا نعرض ادعاءات غير مثبتة.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-band" id="about">
+      <div class="container about-inner"><div><span class="section-overline light-overline" data-i18n="aboutOverline">عن SMART LEBANON</span><h2 data-i18n="aboutTitle">منصة مستقلة، لخدمة مجتمع متصل.</h2><p data-i18n="aboutText">SMART LEBANON مشروع رقمي مستقل يهدف إلى تنظيم الوصول إلى المعلومات والخدمات والفرص التي تهم اللبنانيين في الداخل والاغتراب.</p></div><div class="about-badge"><span>SMART</span><small>LEBANON</small><i>LB</i></div></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-top"><a class="brand brand-footer" href="#top"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span><span class="brand-copy"><strong>SMART</strong><small>LEBANON</small></span></a><p data-i18n="footerLine">لبنان أذكى، فرص أقرب.</p><a class="back-top" href="#top" data-i18n="backTop">العودة إلى الأعلى ↑</a></div>
+    <div class="container footer-bottom"><span>© <span id="year">2026</span> SMART LEBANON</span><span data-i18n="footerNote">نسخة أولية مستقلة · لا حسابات ولا مدفوعات ولا تتبع إعلاني.</span><span>AR · EN · FR</span></div>
+  </footer>
+</body>
+</html>

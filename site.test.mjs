@@ -1,0 +1,56 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile, readdir } from 'node:fs/promises';
+import vm from 'node:vm';
+
+const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
+const app = await readFile(new URL('../app.js', import.meta.url), 'utf8');
+
+ test('homepage exposes semantic navigation and primary discovery controls', () => {
+  assert.match(html, /<nav[\s>]/i);
+  assert.match(html, /id="search-input"/);
+  assert.match(html, /id="category-grid"/);
+  assert.match(html, /id="language-switcher"/);
+});
+
+test('all three launch languages are represented and switchable', () => {
+  for (const locale of ['ar', 'en', 'fr']) assert.match(app, new RegExp(`\\b${locale}:`));
+  assert.match(app, /document\.documentElement\.dir/);
+  assert.match(app, /document\.documentElement\.lang/);
+});
+
+test('search filters editorial guide cards without external requests', () => {
+  assert.match(app, /\.addEventListener\(['"]input['"]/);
+  assert.match(html, /data-search/);
+  assert.doesNotMatch(app, /fetch\s*\(/);
+});
+
+test('no invented real-world listings, contact channels, or backend credentials', () => {
+  assert.match(html, /class="[^"]*demo-content/i);
+  assert.doesNotMatch(html + app, /api[_-]?key\s*[:=]|secret\s*[:=]|password\s*[:=]|wa\.me\//i);
+});
+
+
+test('every translation key used by the page exists in Arabic, English, and French', () => {
+  const match = app.match(/const translations = (\{[\s\S]*?\n\});/);
+  assert.ok(match, 'translation dictionary is present');
+  const dictionaries = vm.runInNewContext(`(${match[1]})`);
+  const keys = [
+    ...[...html.matchAll(/data-i18n="([^"]+)"/g)].map((m) => m[1]),
+    ...[...html.matchAll(/data-i18n-placeholder="([^"]+)"/g)].map((m) => m[1]),
+    ...[...html.matchAll(/data-i18n-aria="([^"]+)"/g)].map((m) => m[1]),
+  ];
+  for (const locale of ['ar', 'en', 'fr']) {
+    for (const key of keys) assert.ok(dictionaries[locale][key] !== undefined, `${locale} missing ${key}`);
+  }
+});
+
+test('all project operating skills are included', async () => {
+  const skillDirs = await readdir(new URL('../.agents/skills/', import.meta.url));
+  assert.equal(skillDirs.length, 5);
+  for (const dir of skillDirs) {
+    const content = await readFile(new URL(`../.agents/skills/${dir}/SKILL.md`, import.meta.url), 'utf8');
+    assert.match(content, /^---\nname:/);
+    assert.ok(content.length > 500, `${dir} should contain actionable instructions`);
+  }
+});

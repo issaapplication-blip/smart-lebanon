@@ -1,0 +1,11 @@
+{
+  "name": "smart-lebanon",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A multilingual, source-first digital discovery platform for Lebanon and the Lebanese diaspora.",
+  "scripts": {
+    "test": "node --test",
+    "check": "node --check app.js && node --test"
+  },
+  "engines": { "node": ">=20" }
+}
