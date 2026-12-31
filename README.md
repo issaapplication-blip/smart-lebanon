@@ -4,6 +4,12 @@
 
 A multilingual digital discovery platform for people in Lebanon and Lebanese communities abroad. Launch languages: Arabic, English, and French.
 
+## Live platform
+
+Production URL: https://smart-lebanon.pages.dev/
+
+Hosted as a separate Cloudflare Pages project named `smart-lebanon`, connected to this repository's `main` branch. The production build uses the repository root as its output directory, with no build command and no environment variables.
+
 ## Current MVP
 
 - Responsive, mobile-first static website.
@@ -28,24 +34,20 @@ Then open `http://localhost:8000`.
 
 ## Continuous integration
 
-GitHub Actions runs the JavaScript syntax check and the six Node.js tests on pushes to `main` and pull requests. It does not deploy the website or access Cloudflare credentials.
+GitHub Actions runs the JavaScript syntax check and the six Node.js tests on pushes to `main` and pull requests. It does not deploy the website or access Cloudflare credentials. Cloudflare Pages separately deploys the connected `main` branch.
 
-## Hosting preparation
+## Hosting configuration
 
-The intended free hosting target is a separate Cloudflare Pages project connected only to this repository:
-
-- Project name: `smart-lebanon`
+- Cloudflare Pages project: `smart-lebanon`
 - Git repository: `issaapplication-blip/smart-lebanon`
 - Production branch: `main`
 - Framework preset: `None`
-- Build command: leave blank (no build step)
-- Build output directory: `.` (the static site files are in the repository root)
-- Root directory: `/` (repository root)
-- No environment variables or secrets are required.
+- Build command: blank (no build step)
+- Build output directory: `.`
+- Root directory: `/`
+- Environment variables and secrets: none
 
-**Hosting is not yet provisioned.** The connected Cloudflare account currently exposes an existing Pages project for a different application. That project must not be selected or modified. Create the independent SMART LEBANON Pages project only as a separate, explicitly approved setup step. Creating a Git-integrated Pages project can trigger its first deployment, so this repository remains prepared but unpublished.
-
-See [Deployment readiness](docs/DEPLOYMENT-READINESS.md) for the pre-publication checklist.
+See [Deployment readiness](docs/DEPLOYMENT-READINESS.md) for the deployment record and remaining manual QA.
 
 ## Project rules
 
