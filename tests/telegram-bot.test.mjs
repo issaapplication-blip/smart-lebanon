@@ -70,11 +70,25 @@ test("topic classification recognises all five platform categories", () => {
   assert.equal(classifyTopic("Je cherche un travail"), "jobs");
 });
 
+test("generic technical test messages are not misclassified as digital-tool requests", () => {
+  assert.equal(classifyTopic("اختبار تقني: هل يعمل البوت؟"), null);
+  assert.equal(classifyTopic("technical test: is the bot responding?"), null);
+  assert.equal(classifyTopic("أريد أدوات تقنية مجانية"), "digital");
+  assert.equal(classifyTopic("free digital tools"), "digital");
+  assert.match(buildResponse("اختبار تقني: هل يعمل البوت؟", "ar").text, /لم أفهم المقصود بدقة/);
+});
+
+test("the bot gives actionable, platform-aligned guidance without claiming live listings", () => {
+  assert.match(buildResponse("كيف أتحقق من عرض عمل؟", "ar").text, /الموقع الرسمي للشركة/);
+  assert.match(buildResponse("How do I verify a scholarship?", "en").text, /eligibility, accepted countries/);
+  assert.match(buildResponse("Comment vérifier une offre ?", "fr").text, /lien officiel/);
+});
+
 test("the bot never invents live listings or discounts", () => {
   const jobs = buildResponse("أحدث الوظائف", "ar").text;
   const offers = buildResponse("current discounts", "en").text;
-  assert.match(jobs, /النسخة الحالية من المنصة لا تعرض إعلانات توظيف مباشرة مؤكدة بعد/);
-  assert.match(offers, /does not publish verified live commercial offers/);
+  assert.match(jobs, /لا توجد حاليًا إعلانات وظائف مباشرة منشورة ومتحقق منها/);
+  assert.match(offers, /there are currently no verified live offers published/);
 });
 
 test("administrative publication requests are refused", () => {
