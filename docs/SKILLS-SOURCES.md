@@ -29,3 +29,20 @@ All commercial skills prohibit fabricated listings, audience metrics, prices, di
 ## References
 - [Quality-Max/free-qa-skills](https://github.com/Quality-Max/free-qa-skills) — public Apache-2.0 QA skill reference. No wholesale copying is performed.
 - The private RAFIQ skills repository remains unchanged and separate.
+
+## Frontend and visual-design skill references
+
+The five SMART LEBANON UI skills are original project-specific adaptations, not copied source files. Their workflows were informed by these public GitHub references:
+
+- [X-FRI/skills — frontend-design](https://github.com/X-FRI/skills/tree/main/skills/frontend-design) — project-native design direction, design audit, responsive and interaction quality.
+- [umitkaanusta/humanize-ui](https://github.com/umitkaanusta/humanize-ui) — MIT-licensed guidance for inspecting the existing product, choosing components deliberately, and avoiding generic UI.
+- [addyosmani/agent-skills — frontend-ui-engineering](https://github.com/addyosmani/agent-skills/tree/main/skills/frontend-ui-engineering) — accessible, maintainable component architecture and verification practices.
+
+Only the guidance concepts needed by this static HTML/CSS/vanilla-JS project were independently rewritten. No React, Tailwind, paid component kits, remote font providers, animation libraries, or runtime dependencies were added.
+
+## UI skills
+- `smart-frontend-art-direction` — product-specific visual direction and memorable first viewport.
+- `smart-design-system` — semantic design tokens and consistent component styles.
+- `smart-ui-components` — navigation, buttons, category tiles, cards, and interaction states.
+- `smart-responsive-motion` — responsive behavior, mobile ergonomics, reduced motion, and performance.
+- `smart-visual-qa` — visual hierarchy, brand, accessibility, and release verification.
