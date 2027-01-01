@@ -199,7 +199,7 @@ test("only the verified supergroup receives replies, linked to the triggering me
     return new Response(JSON.stringify({ ok: true, result: { message_id: 2 } }), { status: 200 });
   };
   try {
-    const approved = { update_id: 880002, message: { message_id: 77, text: "كيف أتحقق من عرض عمل؟", chat: { id: -1005914427221, type: "supergroup" }, from: { id: 761945879, is_bot: false } } };
+    const approved = { update_id: 880002, message: { message_id: 77, text: "كيف أتحقق من عرض عمل؟", chat: { id: -1005914427221, type: "supergroup" }, from: { id: 761945880, is_bot: false } } };
     const response = await worker.fetch(webhookRequest("qa-webhook-secret", approved), testEnv);
     assert.equal(response.status, 200);
     assert.equal(payload.chat_id, -1005914427221);
@@ -224,7 +224,7 @@ test("Telegram delivery failures return a retryable status and release dedupe an
       : new Response(JSON.stringify({ ok: true, result: { message_id: 3 } }), { status: 200 });
   };
   try {
-    const update = { update_id: 880004, message: { message_id: 79, text: "مرحبا", chat: { id: 761945879, type: "private" }, from: { id: 761945879, is_bot: false } } };
+    const update = { update_id: 880004, message: { message_id: 79, text: "مرحبا", chat: { id: 761945879, type: "private" }, from: { id: 761945881, is_bot: false } } };
     const first = await worker.fetch(webhookRequest("qa-webhook-secret", update), testEnv);
     assert.equal(first.status, 502);
     const retry = await worker.fetch(webhookRequest("qa-webhook-secret", update), testEnv);
@@ -243,7 +243,7 @@ test("successful webhook updates are deduplicated and do not send duplicate repl
     return new Response(JSON.stringify({ ok: true, result: { message_id: 4 } }), { status: 200 });
   };
   try {
-    const update = { update_id: 880005, message: { message_id: 80, text: "مرحبا", chat: { id: 761945879, type: "private" }, from: { id: 761945879, is_bot: false } } };
+    const update = { update_id: 880005, message: { message_id: 80, text: "مرحبا", chat: { id: 761945879, type: "private" }, from: { id: 761945882, is_bot: false } } };
     assert.equal((await worker.fetch(webhookRequest("qa-webhook-secret", update), testEnv)).status, 200);
     assert.equal((await worker.fetch(webhookRequest("qa-webhook-secret", update), testEnv)).status, 200);
     assert.equal(calls, 1);
