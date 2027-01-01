@@ -96,7 +96,7 @@ export function languageKeyboard() {
 export function classifyTopic(value = "") {
   const t = value.toLowerCase();
   if (/وظائف|وظيف|عمل|توظيف|travail|poste|stage|job|career|vacan|employment|emploi|recrut/.test(t)) return "jobs";
-  if (/تعليم|منح|دور|جامعة|دراس|scholar|educat|course|study|formation|bourse|étude|cours/.test(t)) return "education";
+  if (/تعليم|منح|دور|جامعة|دراس|scholar|educat|éducation|course|study|formation|bourse|étude|cours/.test(t)) return "education";
   if (/خدم|مؤسس|شركة|دليل|service|institution|local|annuaire/.test(t)) return "services";
   if (/عرض|عروض|حسم|خصم|تنزيل|discount|offer|promotion|réduction|promo|offre/.test(t)) return "offers";
   if (/أدوات|أداة|رقمي|ذكاء|اصطناعي|تقني|tool|digital|artificial intelligence|\bai\b|outil|numérique|intelligence artificielle/.test(t)) return "digital";
@@ -121,7 +121,7 @@ export function buildResponse(value = "", requestedLanguage) {
     const chosen = t.slice(1, 3);
     return { text: COPY[chosen].welcome + "\n\n" + COPY[chosen].menu, reply_markup: menuKeyboard(chosen) };
   }
-  if (/^\/(about|startabout)\b/.test(t) || /منصة|عن المنصة|about smart|what is smart lebanon|présentez smart lebanon/.test(t)) {
+  if (/^\\/(about|startabout)\\b/.test(t) || /^(about|à propos|a propos)$/.test(t) || /منصة|عن المنصة|about smart|what is smart lebanon|présentez smart lebanon/.test(t)) {
     return { text: copy.about, reply_markup: menuKeyboard(lang) };
   }
   if (/^\/(privacy)\b/.test(t) || /خصوصية|بياناتي|privacy|confidentialité|données personnelles/.test(t)) {
