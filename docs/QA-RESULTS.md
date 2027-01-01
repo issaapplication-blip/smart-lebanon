@@ -24,6 +24,13 @@
 
 ## Safety and scope
 - All new workflows require source traceability, privacy minimisation, owner approval for external side effects, and no invented listings or commercial values.
-- Telegram is documented as a future separate channel/group/bot setup. No Telegram bot, group, channel, token, webhook, or external messaging integration has been created or connected.
+- The private SMART LEBANON Telegram bot and its separate Cloudflare Worker are deployed. The current production code is still the pre-upgrade FAQ implementation until the new branch passes CI and is deployed. No RAFIQ resource is connected.
 - No RAFIQ repository, domain, service, account, worker, database, secret, or phone number was accessed or modified.
-\n\n## Telegram assistant development — feature branch\n- Added a source-controlled Worker implementation under `bot/worker.js`, separate from the static Pages runtime.\n- Added automated unit coverage for the allowlist, Arabic/English/French language detection, five platform categories, truthful listing availability, refusal of publishing requests, and menu callbacks.\n- Added `docs/TELEGRAM-AGENT.md` describing the deployed bot boundary, secrets, data handling, and limitations.\n- The new Worker source is not yet deployed in this record; production remains on the previously verified deployment until CI and release checks pass.\n- Real Telegram end-to-end checks for the new menus and all three languages remain required after deployment.\n
+
+
+## Telegram assistant development — feature branch
+- Added a source-controlled Worker implementation under `bot/worker.js`, separate from the static Pages runtime.
+- Added automated unit coverage for the allowlist, Arabic/English/French language detection, five platform categories, truthful listing availability, refusal of publishing requests, and menu callbacks.
+- Added `docs/TELEGRAM-AGENT.md` describing the deployed bot boundary, secrets, data handling, and limitations.
+- The new Worker source is not yet deployed in this record; production remains on the previously verified deployment until CI and release checks pass.
+- Real Telegram end-to-end checks for the new menus and all three languages remain required after deployment.
