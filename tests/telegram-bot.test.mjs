@@ -8,18 +8,34 @@ import {
   buildResponse,
   menuKeyboard,
   languageKeyboard,
-  isAuthorizedUpdate
+  isOwnerUpdate,
+  isPrivateCustomerUpdate,
+  claimUpdateOnce,
+  isSenderRateLimited
 } from "../bot/worker.js";
 
 test("bot knowledge links only to the official SMART LEBANON site", () => {
   assert.equal(SITE_URL, "https://smart-lebanon.pages.dev/");
 });
 
-test("authorization allows only the approved Telegram user", () => {
+test("all real users can use private bot chats; owner identity stays separate", () => {
   assert.equal(OWNER_TELEGRAM_ID, "8274857640");
-  assert.equal(isAuthorizedUpdate({ message: { from: { id: 8274857640 } } }), true);
-  assert.equal(isAuthorizedUpdate({ message: { from: { id: 761945879 } } }), false);
-  assert.equal(isAuthorizedUpdate({ callback_query: { from: { id: 8274857640 } } }), false);
+  assert.equal(isOwnerUpdate({ message: { from: { id: 8274857640 } } }), true);
+  assert.equal(isOwnerUpdate({ message: { from: { id: 761945879 } } }), false);
+  assert.equal(isPrivateCustomerUpdate({ message: { chat: { type: "private" }, from: { id: 8274857640 } } }), true);
+  assert.equal(isPrivateCustomerUpdate({ message: { chat: { type: "private" }, from: { id: 761945879 } } }), true);
+  assert.equal(isPrivateCustomerUpdate({ message: { chat: { type: "group" }, from: { id: 761945879 } } }), false);
+  assert.equal(isPrivateCustomerUpdate({ message: { chat: { type: "private" }, from: { id: 761945879, is_bot: true } } }), false);
+  assert.equal(isPrivateCustomerUpdate({ callback_query: { from: { id: 8274857640 } } }), false);
+});
+
+test("webhook updates are deduplicated and senders have a short cooldown", () => {
+  assert.equal(claimUpdateOnce(990001, 10000), true);
+  assert.equal(claimUpdateOnce(990001, 10001), false);
+  assert.equal(claimUpdateOnce(990002, 10002), true);
+  assert.equal(isSenderRateLimited(990001, 20000), false);
+  assert.equal(isSenderRateLimited(990001, 20500), true);
+  assert.equal(isSenderRateLimited(990001, 22000), false);
 });
 
 test("language detection supports Arabic, English and French", () => {
