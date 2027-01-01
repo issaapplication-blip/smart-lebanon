@@ -62,6 +62,7 @@ export function detectLanguage(value = "") {
   if (/\b(bonjour|bonsoir|merci|emploi|formation|bourse|service|offre|réduction|rubrique|installer)\b/i.test(value)) return "fr";
   if (/[A-Za-zÀ-ÿ]/.test(value)) return "en";
   return "ar";
+}
 
 export function menuKeyboard(lang = "ar") {
   const labels = {
