@@ -412,3 +412,6 @@ body{background:var(--paper);color:#102d25}
 .text-link:hover,.back-top:hover{color:#087a3e;transform:translateY(-1px)}
 @media(hover:none){.category-card:hover,.guide-card:hover,.floating-card:hover{transform:none;box-shadow:var(--shadow)}}
 @media(prefers-reduced-motion:reduce){.button,.button::after,.button>span:last-child,.search-submit,.category-card,.category-card::after,.category-card .category-icon,.category-card .category-arrow,.mini-card,.mini-card::after,.mini-card span,.floating-card,.menu-toggle,.language-select,.guide-toggle,.guide-toggle span,.text-link,.back-top{transition:none!important;animation:none!important}.button:hover,.search-submit:hover,.category-card:hover,.mini-card:hover,.floating-card:hover,.text-link:hover,.back-top:hover{transform:none!important}}
+
+/* Keep interactive labels above the decorative highlight layer. */
+.category-card>.category-number,.category-card>.category-icon,.category-card>.category-content,.category-card>.category-arrow,.mini-card>*{z-index:1}
