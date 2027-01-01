@@ -15,9 +15,12 @@ Hosted as a separate Cloudflare Pages project named `smart-lebanon`, connected t
 - Responsive, mobile-first static website.
 - Arabic RTL and English/French LTR language switching.
 - Five discovery categories: jobs, education, local services, offers, and digital tools.
+- A custom local cedar-inspired SVG brand mark and a documented Lebanese-inspired design system.
+- Refined navigation, buttons, category tiles, editorial cards, interaction feedback, and responsive visual hierarchy.
 - Search over starter guides and category filtering.
 - Editorial guidance cards with explicit disclosure that they are not live opportunities.
 - Trust rules for source verification, dates, and expired content.
+- Twenty project-local agent skills covering QA, commercial operations, frontend art direction, design tokens, UI components, responsive motion, and visual QA.
 - No accounts, payments, user-data storage, external analytics, API calls, or third-party runtime dependencies.
 
 ## Run locally
