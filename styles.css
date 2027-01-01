@@ -225,3 +225,6 @@ body{background:var(--paper);color:#102d25}
 @media(prefers-reduced-motion:reduce){
  .category-card,.guide-card,.mini-card,.button,.search-submit,.main-nav a::after{transition:none!important}
 }
+
+/* Review fix: keep emphasized diaspora heading readable on the dark section */
+.diaspora-copy h2 em{color:#b9dfc4}
