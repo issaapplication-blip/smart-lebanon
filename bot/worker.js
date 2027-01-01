@@ -99,7 +99,7 @@ export function classifyTopic(value = "") {
   if (/تعليم|منح|دور|جامعة|دراس|scholar|educat|course|study|formation|bourse|étude|cours/.test(t)) return "education";
   if (/خدم|مؤسس|شركة|دليل|service|institution|local|annuaire/.test(t)) return "services";
   if (/عرض|عروض|حسم|خصم|تنزيل|discount|offer|promotion|réduction|promo|offre/.test(t)) return "offers";
-  if (/أدوات|أداة|رقمي|ذكاء|اصطناعي|تقني|tool|digital|artificial intelligence|\\bai\\b|outil|numérique|intelligence artificielle/.test(t)) return "digital";
+  if (/أدوات|أداة|رقمي|ذكاء|اصطناعي|تقني|tool|digital|artificial intelligence|\bai\b|outil|numérique|intelligence artificielle/.test(t)) return "digital";
   return null;
 }
 
@@ -107,6 +107,9 @@ export function buildResponse(value = "", requestedLanguage) {
   const lang = COPY[requestedLanguage] ? requestedLanguage : detectLanguage(value);
   const t = value.trim().toLowerCase();
   const copy = COPY[lang];
+  if (/^(العربية|arabic)$/.test(t)) return { text: COPY.ar.welcome + "\n\n" + COPY.ar.menu, reply_markup: menuKeyboard("ar") };
+  if (/^(english|anglais)$/.test(t)) return { text: COPY.en.welcome + "\n\n" + COPY.en.menu, reply_markup: menuKeyboard("en") };
+  if (/^(français|francais|french)$/.test(t)) return { text: COPY.fr.welcome + "\n\n" + COPY.fr.menu, reply_markup: menuKeyboard("fr") };
 
   if (/^\/(start|help|menu)(?:@\w+)?(?:\s|$)/.test(t) || /^(مرحبا|أهلا|اهلا|hello|hi|salut|bonjour)(?:\s|$|[!,.؟])/.test(t)) {
     return { text: copy.welcome + "\n\n" + copy.menu, reply_markup: menuKeyboard(lang) };
