@@ -28,7 +28,11 @@ test("language detection supports Arabic, English and French", () => {
   assert.equal(detectLanguage("Bonjour, je cherche un emploi"), "fr");
 });
 
-test("the default /start greeting is Arabic for the Lebanon-first deployment", () => {\n  assert.match(buildResponse("/start").text, /أهلًا بك في مساعد SMART LEBANON/);\n});\n\ntest("topic classification recognises all five platform categories", () => {
+test("the default /start greeting is Arabic for the Lebanon-first deployment", () => {
+  assert.match(buildResponse("/start").text, /أهلًا بك في مساعد SMART LEBANON/);
+});
+
+test("topic classification recognises all five platform categories", () => {
   assert.equal(classifyTopic("أبحث عن وظيفة"), "jobs");
   assert.equal(classifyTopic("scholarship application"), "education");
   assert.equal(classifyTopic("خدمات محلية"), "services");
