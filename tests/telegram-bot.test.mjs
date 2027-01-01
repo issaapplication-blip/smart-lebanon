@@ -83,6 +83,9 @@ test("topic classification recognises all five platform categories", () => {
   assert.equal(classifyTopic("كيف يعمل الذكاء الاصطناعي؟"), "digital");
   assert.equal(classifyTopic("I am looking for work in Beirut"), "jobs");
   assert.equal(classifyTopic("كيف يعمل البوت؟"), null);
+  assert.deepEqual(classifyTopics("كيف أتحقق من عرض عمل؟"), ["jobs"]);
+  assert.deepEqual(classifyTopics("Comment vérifier une offre d’emploi ?"), ["jobs"]);
+  assert.deepEqual(classifyTopics("I received a job offer and a discount"), ["jobs", "offers"]);
   assert.deepEqual(classifyTopics("كيف يعمل الذكاء الاصطناعي؟ وهل توجد وظائف مؤكدة الآن؟"), ["jobs", "digital"]);
   assert.match(buildResponse("كيف يعمل الذكاء الاصطناعي؟", "ar").text, /هو مجال من علوم الحاسوب/);
   assert.match(buildResponse("How does AI work?", "en").text, /field of computing/);
@@ -115,6 +118,7 @@ test("the bot gives actionable, platform-aligned guidance without claiming live 
   assert.match(combined, /لا توجد حاليًا إعلانات وظائف مباشرة/);
   assert.match(buildResponse("How do I verify a scholarship?", "en").text, /eligibility, accepted countries/);
   assert.match(buildResponse("Comment vérifier une offre ?", "fr").text, /lien officiel/);
+  assert.doesNotMatch(buildResponse("Comment vérifier une offre d’emploi ?", "fr").text, /Offres et réductions/);
 });
 
 test("the bot never invents live listings or discounts", () => {
