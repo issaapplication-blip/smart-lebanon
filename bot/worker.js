@@ -1,5 +1,10 @@
 export const SITE_URL = "https://smart-lebanon.pages.dev/";
 export const OWNER_TELEGRAM_ID = "8274857640";
+const UPDATE_DEDUPE_TTL_MS = 10 * 60 * 1000;
+const SENDER_COOLDOWN_MS = 1200;
+const MAX_TRACKED_UPDATES = 1000;
+const processedUpdates = new Map();
+const senderLastReply = new Map();
 
 const COPY = {
   ar: {
@@ -141,9 +146,41 @@ export function buildResponse(value = "", requestedLanguage) {
   return { text: copy.fallback + "\n\n" + copy.menu, reply_markup: menuKeyboard(lang) };
 }
 
-export function isAuthorizedUpdate(update) {
+export function isOwnerUpdate(update) {
   const sender = update?.message?.from?.id;
   return String(sender ?? "") === OWNER_TELEGRAM_ID;
+}
+
+export function isPrivateCustomerUpdate(update) {
+  const message = update?.message;
+  return Boolean(message?.chat?.type === "private" &&
+    Number.isInteger(message?.from?.id) && message.from.is_bot !== true);
+}
+
+// Best-effort deduplication within one Worker isolate; it is not durable storage.
+export function claimUpdateOnce(updateId, now = Date.now()) {
+  if (!Number.isInteger(updateId)) return true;
+  for (const [id, seenAt] of processedUpdates) {
+    if (now - seenAt > UPDATE_DEDUPE_TTL_MS) processedUpdates.delete(id);
+  }
+  if (processedUpdates.has(updateId)) return false;
+  processedUpdates.set(updateId, now);
+  while (processedUpdates.size > MAX_TRACKED_UPDATES) {
+    processedUpdates.delete(processedUpdates.keys().next().value);
+  }
+  return true;
+}
+
+export function isSenderRateLimited(senderId, now = Date.now()) {
+  const key = String(senderId ?? "");
+  if (!key) return true;
+  const last = senderLastReply.get(key);
+  if (last !== undefined && now - last < SENDER_COOLDOWN_MS) return true;
+  senderLastReply.set(key, now);
+  if (senderLastReply.size > MAX_TRACKED_UPDATES) {
+    senderLastReply.delete(senderLastReply.keys().next().value);
+  }
+  return false;
 }
 
 async function telegram(env, method, payload) {
@@ -170,12 +207,17 @@ export default {
 
     let update;
     try { update = await request.json(); } catch { return new Response("Bad request", { status: 400 }); }
-    if (!isAuthorizedUpdate(update)) return new Response("OK");
+    // Public assistant mode: answer private chats from real Telegram users.
+    // Group/channel traffic is ignored to prevent accidental group-wide replies.
+    if (!isPrivateCustomerUpdate(update)) return new Response("OK");
+    const message = update.message;
+    if (!claimUpdateOnce(update.update_id)) return new Response("OK");
+    if (isSenderRateLimited(message.from.id)) return new Response("OK");
     try {
-      const message = update.message;
-      if (!message?.chat) return new Response("OK");
       const result = typeof message.text === "string"
-        ? buildResponse(message.text.slice(0, 3000))
+        ? (isOwnerUpdate(update) && /^\\/admin(?:@\\w+)?(?:\\s|$)/i.test(message.text.trim())
+          ? { text: "تم التحقق من حساب المالك. وضع البوت الحالي للردود العامة فقط؛ لا توجد أوامر نشر أو تعديل مفعّلة.", reply_markup: menuKeyboard("ar") }
+          : buildResponse(message.text.slice(0, 3000)))
         : { text: COPY.ar.textOnly, reply_markup: menuKeyboard("ar") };
       const sent = await telegram(env, "sendMessage", {
         chat_id: message.chat.id,
