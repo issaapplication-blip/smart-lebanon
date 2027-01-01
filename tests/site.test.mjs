@@ -18,7 +18,7 @@ test('homepage exposes semantic navigation and primary discovery controls', () =
 });
 
 test('all three launch languages are represented and switchable', () => {
-  for (const locale of ['ar', 'en', 'fr']) assert.match(app, new RegExp(`\\\\b${locale}:`));
+  for (const locale of ['ar', 'en', 'fr']) assert.match(app, new RegExp(`\\b${locale}:`));
   assert.match(app, /document\.documentElement\.dir/);
   assert.match(app, /document\.documentElement\.lang/);
 });
