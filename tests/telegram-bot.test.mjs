@@ -10,6 +10,7 @@ import {
   languageKeyboard,
   isOwnerUpdate,
   isPrivateCustomerUpdate,
+  isOwnerGroupIdRequest,
   claimUpdateOnce,
   isSenderRateLimited
 } from "../bot/worker.js";
@@ -27,6 +28,9 @@ test("all real users can use private bot chats; owner identity stays separate", 
   assert.equal(isPrivateCustomerUpdate({ message: { chat: { type: "group" }, from: { id: 761945879 } } }), false);
   assert.equal(isPrivateCustomerUpdate({ message: { chat: { type: "private" }, from: { id: 761945879, is_bot: true } } }), false);
   assert.equal(isPrivateCustomerUpdate({ callback_query: { from: { id: 8274857640 } } }), false);
+  assert.equal(isOwnerGroupIdRequest({ message: { chat: { type: "supergroup", id: -100123 }, from: { id: 8274857640 }, text: "/groupid@SmartLebanon_AssistantBot" } }), true);
+  assert.equal(isOwnerGroupIdRequest({ message: { chat: { type: "group", id: -123 }, from: { id: 761945879 }, text: "/groupid" } }), false);
+  assert.equal(isOwnerGroupIdRequest({ message: { chat: { type: "private", id: 8274857640 }, from: { id: 8274857640 }, text: "/groupid" } }), false);
 });
 
 test("webhook updates are deduplicated and senders have a short cooldown", () => {
