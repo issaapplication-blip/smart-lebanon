@@ -346,3 +346,20 @@ body{background:var(--paper);color:#102d25}
   .floating-card{padding:9px 7px;gap:6px}
   .float-icon{flex-basis:25px;width:25px;height:25px}
 }
+
+
+/* PWA install action — prominent, accessible, and responsive. */
+.button-install{
+  border:1px solid #087a3e;
+  background:#fff;
+  color:#075b30;
+  box-shadow:0 8px 22px rgba(8,122,62,.10);
+}
+.button-install:hover{background:#e7f2e9;transform:translateY(-2px)}
+.button-install[hidden]{display:none}
+.install-status{min-height:1.5em;margin:8px 0 0;color:#315b43;font-size:12px;line-height:1.7}
+@media(max-width:700px){
+ .hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+ .button-install{min-height:44px;padding:11px 16px}
+ .install-status{font-size:11px}
+}

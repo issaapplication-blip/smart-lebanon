@@ -56,3 +56,17 @@ test('all project operating skills are included', async () => {
     assert.ok(content.length > 500, `${dir} should contain actionable instructions`);
   }
 });
+
+
+test('PWA manifest, offline worker, and install action are wired', async () => {
+  const manifest = JSON.parse(await readFile(new URL('../manifest.webmanifest', import.meta.url), 'utf8'));
+  const worker = await readFile(new URL('../service-worker.js', import.meta.url), 'utf8');
+  assert.equal(manifest.start_url, '/');
+  assert.equal(manifest.display, 'standalone');
+  assert.ok(manifest.icons.some((icon) => icon.sizes === '512x512'));
+  assert.match(html, /rel="manifest" href="manifest\.webmanifest"/);
+  assert.match(html, /id="install-app"/);
+  assert.match(app, /beforeinstallprompt/);
+  assert.match(app, /serviceWorker\.register/);
+  assert.match(worker, /caches\.open/);
+});
