@@ -7,3 +7,91 @@ html[dir="ltr"] .category-arrow{inset-inline-end:18px}html[dir="ltr"] .hero h1,h
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
 .guide-toggle{border:0;background:transparent;padding:0;cursor:pointer;color:var(--ink)}.guide-toggle span{font-size:15px}.guide-toggle[aria-expanded="true"] span{display:inline-block;transform:rotate(45deg)}.guide-detail{margin:14px 0 0;padding:12px 0 0;border-top:1px solid var(--line);font-size:11px;line-height:1.9;color:#53666a}
+
+
+/* SMART LEBANON visual identity refresh — restrained cedar, limestone, and copper */
+:root{
+  --ink:#12333a;
+  --ink-2:#1d4850;
+  --muted:#53686a;
+  --paper:#f4f2eb;
+  --white:#fffefa;
+  --line:#dfded5;
+  --mint:#dce9df;
+  --mint-strong:#2f705b;
+  --amber:#c58a4a;
+  --blue:#d7e3e2;
+  --cedar:#a83d45;
+  --cedar-dark:#853039;
+  --radius:20px;
+  --shadow:0 18px 48px rgba(18,51,58,.10);
+}
+.site-header{background:rgba(248,247,241,.94);border-bottom-color:rgba(18,51,58,.12)}
+.brand{gap:12px}
+.brand-logo{display:block;width:42px;height:42px;flex:none;filter:drop-shadow(0 5px 8px rgba(18,51,58,.12))}
+.brand-copy strong{font-size:17px;letter-spacing:.14em}
+.brand-copy small{font-size:9px;letter-spacing:.32em;color:#647a77}
+.main-nav a{position:relative;padding-block:9px}
+.main-nav a::after{content:"";position:absolute;inset-inline:0;bottom:2px;height:2px;background:var(--cedar);transform:scaleX(0);transform-origin:inline-start;transition:transform .22s ease}
+.main-nav a:hover::after,.main-nav a:focus-visible::after{transform:scaleX(1)}
+.button{min-height:46px;letter-spacing:.005em}
+.button-dark{background:var(--ink)}
+.button-accent{background:#e8d3b5;color:#3e3025}
+.button-accent:hover{background:#f0dfc8}
+.button:active,.search-submit:active,.category-card:active{transform:translateY(1px) scale(.99)}
+.hero{position:relative;isolation:isolate;background:linear-gradient(132deg,#f6f4ed 0%,#edf0e8 54%,#e3ece5 100%);overflow:hidden}
+.hero::before{content:"";position:absolute;z-index:-1;inset:0;opacity:.24;background-image:radial-gradient(rgba(18,51,58,.18) .7px,transparent .7px);background-size:17px 17px;mask-image:linear-gradient(90deg,transparent 0%,#000 65%)}
+.hero h1{letter-spacing:-.055em}
+.hero h1 em,.diaspora-copy h2 em{color:var(--cedar);font-style:normal}
+.eyebrow-dot{background:var(--cedar);box-shadow:0 0 0 5px rgba(168,61,69,.12)}
+.hero-note .note-icon{background:#e5eee6;color:#28644f}
+.visual-panel{border:1px solid rgba(255,255,255,.78);box-shadow:0 28px 70px rgba(18,51,58,.16)}
+.panel-symbol{color:var(--cedar)}
+.route-node.node-start{background:var(--cedar)}
+.route-node.node-end{background:#e6d2b6;color:#4b382b}
+.mini-card{transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.mini-card:hover{transform:translateY(-4px);box-shadow:0 12px 26px rgba(18,51,58,.10)}
+.float-icon{background:#f0e3d5;color:var(--cedar-dark)}
+.live-pill i{background:#39836a}
+.search-shell{border:1px solid rgba(18,51,58,.1);box-shadow:0 18px 50px rgba(18,51,58,.08)}
+.search-control:focus-within{border-color:var(--mint-strong);box-shadow:0 0 0 4px rgba(47,112,91,.10)}
+.search-submit{background:var(--cedar);transition:transform .2s ease,background .2s ease}
+.search-submit:hover{background:var(--cedar-dark);transform:translateY(-2px)}
+.section-overline{color:var(--cedar-dark);letter-spacing:.13em}
+.category-grid{gap:16px}
+.category-card{position:relative;overflow:hidden;border:1px solid rgba(18,51,58,.10);box-shadow:0 8px 24px rgba(18,51,58,.035);transition:transform .24s ease,box-shadow .24s ease,border-color .24s ease}
+.category-card::before{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:4px;background:var(--card-accent,var(--mint-strong));opacity:.9}
+.category-card:hover{transform:translateY(-6px);box-shadow:0 20px 38px rgba(18,51,58,.11);border-color:rgba(18,51,58,.22)}
+.category-jobs{--card-accent:#a83d45}
+.category-learning{--card-accent:#b98542}
+.category-services{--card-accent:#35745f}
+.category-offers{--card-accent:#8c6b9e}
+.category-digital{--card-accent:#4c7d91}
+.category-icon{border-radius:15px}
+.category-arrow{width:34px;height:34px;display:grid;place-items:center;border:1px solid rgba(18,51,58,.14);border-radius:50%;transition:background .2s ease,color .2s ease,transform .2s ease}
+.category-card:hover .category-arrow{background:var(--ink);color:white;transform:rotate(-35deg)}
+.guide-card{border:1px solid rgba(18,51,58,.10);box-shadow:0 10px 30px rgba(18,51,58,.045);transition:transform .24s ease,box-shadow .24s ease}
+.guide-card:hover{transform:translateY(-5px);box-shadow:0 20px 42px rgba(18,51,58,.10)}
+.guide-art{position:relative;overflow:hidden}
+.guide-art::after{content:"";position:absolute;width:170px;height:170px;border:1px solid rgba(255,255,255,.25);border-radius:50%;inset-inline-end:-55px;top:-65px;box-shadow:0 0 0 18px rgba(255,255,255,.06),0 0 0 38px rgba(255,255,255,.04)}
+.guide-link{display:inline-flex;align-items:center;gap:10px;min-height:42px;border-bottom:1px solid rgba(168,61,69,.35);color:var(--cedar-dark);font-weight:750}
+.guide-link:hover{color:var(--ink)}
+.editorial-tag{border-color:rgba(47,112,91,.25)}
+.editorial-tag span:first-child{background:#39836a}
+.diaspora-section{background:radial-gradient(circle at 78% 25%,rgba(168,61,69,.16),transparent 30%),linear-gradient(120deg,#102d35,#17424a)}
+.diaspora-copy .section-overline{color:#e4c69f}
+.map-center{background:var(--cedar);box-shadow:0 0 0 9px rgba(168,61,69,.12),0 0 0 22px rgba(168,61,69,.06)}
+.trust-point>span{color:var(--cedar)}
+.about-band{background:linear-gradient(110deg,#e5ede5,#f0e6d8)}
+.about-badge{background:var(--cedar);box-shadow:0 15px 35px rgba(133,48,57,.18)}
+.site-footer{background:#102d35}
+.footer-top .brand-logo{filter:none}
+:focus-visible{outline:3px solid #a83d45;outline-offset:4px}
+@media(max-width:700px){
+  .brand-logo{width:38px;height:38px}
+  .hero::before{mask-image:linear-gradient(180deg,#000,transparent 85%)}
+  .category-card:hover,.guide-card:hover{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .category-card,.guide-card,.mini-card,.button,.search-submit,.main-nav a::after{transition:none!important}
+}
