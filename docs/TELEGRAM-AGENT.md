@@ -19,7 +19,7 @@ The knowledge is aligned with the published platform edition. The current site c
 
 - Any real user may ask public informational questions in a private chat with the bot.
 - The bot has no website editing, listing publication/deletion, announcement or user-management capability. Owner identity does not itself enable these operations.
-- Group and channel updates are ignored in this release to prevent unsolicited group-wide replies and reply loops. Group support requires a separately verified group ID and explicit configuration.
+- Group replies are enabled only for the verified SMART LEBANON supergroup (Bot API chat ID `-1005914427221`, resolved from the connected member account live Telegram dialog). All other groups and channels remain ignored. Group replies are public to all members and are sent as replies to the triggering message; no administrative group actions are performed.
 - No database, persistent conversation memory, external AI inference API, payment service or paid integration is used.
 - The bot does not ask for personal data or sensitive documents.
 - Telegram messages are handled in the webhook and are not written to an application database. Telegram itself retains chats under its own policies.
@@ -37,6 +37,6 @@ The knowledge is aligned with the published platform edition. The current site c
 
 ## Test and release
 
-Run `npm test` and `npm run check`. Unit tests cover public private-chat access, owner identity separation, group/bot filtering, update deduplication, sender cooldown, language detection, category classification, truthful listing status, admin refusal and callback menus.
+Run `npm test` and `npm run check`. Unit tests cover public private-chat access, owner identity separation, exact allowlisting of the verified SMART LEBANON supergroup, rejection of other groups and bots, update deduplication, sender cooldown, language detection, category classification, truthful listing status, admin refusal and callback menus.
 
 This code does not provide generative answers or live web research. A future AI inference or live-source integration requires a separately reviewed free-tier/cost, privacy and API-permission assessment, then explicit approval. Do not silently add a paid API or database.
