@@ -163,7 +163,7 @@ export function isOwnerGroupIdRequest(update) {
     ["group", "supergroup"].includes(message?.chat?.type) &&
     String(message?.from?.id ?? "") === OWNER_TELEGRAM_ID &&
     typeof message?.text === "string" &&
-    /^\\/groupid(?:@\\w+)?(?:\\s|$)/i.test(message.text.trim())
+    /^\/groupid(?:@\w+)?(?:\s|$)/i.test(message.text.trim())
   );
 }
 
@@ -226,8 +226,8 @@ export default {
         const group = message.chat;
         const sent = await telegram(env, "sendMessage", {
           chat_id: OWNER_TELEGRAM_ID,
-          text: "بيانات مجموعة SMART LEBANON للتحقق:\\nاسم المجموعة: " +
-            String(group.title || "غير متاح") + "\\nمعرّف المجموعة: " + String(group.id)
+          text: "بيانات مجموعة SMART LEBANON للتحقق:\nاسم المجموعة: " +
+            String(group.title || "غير متاح") + "\nمعرّف المجموعة: " + String(group.id)
         });
         if (!sent.ok) console.error("Telegram group diagnostic DM failed with status", sent.status);
       } catch (error) {
