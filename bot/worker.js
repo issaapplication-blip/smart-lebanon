@@ -58,8 +58,10 @@ const COPY = {
 const TOPICS = ["jobs", "education", "services", "offers", "digital"];
 
 export function detectLanguage(value = "") {
+  const text = value.trim().toLowerCase();
+  if (/^\/(start|help|menu|about|privacy)$/.test(text)) return "ar";
   if (/[\u0600-\u06FF]/.test(value)) return "ar";
-  if (/\b(bonjour|bonsoir|merci|emploi|formation|bourse|service|offre|réduction|rubrique|installer)\b/i.test(value)) return "fr";
+  if (/\b(bienvenue|plateforme|rubriques|choisissez|bonjour|bonsoir|merci|emploi|travail|formation|bourse|service|offre|réduction|rubrique|installer|langue|éducation|outils|confidentialité|annuaire)\b/i.test(value)) return "fr";
   if (/[A-Za-zÀ-ÿ]/.test(value)) return "en";
   return "ar";
 }
