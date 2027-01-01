@@ -109,7 +109,8 @@ export function classifyTopics(value = "") {
   if (/وظائ|وظيف|توظيف|عرض عمل|عرض وظيفي|إعلان وظيفة|اعلان وظيفة|فرص? عمل|أبحث عن عمل|ابحث عن عمل|عمل عن بعد|سوق العمل|بدي شغل|أريد شغل|اريد شغل|بدور على شغل|looking for work|find work|remote work|work from home|job opening|travail|poste|stage|job|career|vacan|employment|emploi|recrut/.test(t)) topics.push("jobs");
   if (/تعليم|منح|دور|جامعة|دراس|scholar|educat|éducation|course|study|formation|bourse|étude|cours/.test(t)) topics.push("education");
   if (/خدم|مؤسس|شركة|دليل|service|institution|local|annuaire/.test(t)) topics.push("services");
-  if (/عرض(?!\s*(?:عمل|وظيفي))|عروض(?!\s*(?:عمل|وظيفي))|حسم|خصم|تنزيل|discount|offer|promotion|réduction|promo|offre/.test(t)) topics.push("offers");
+  const commercialText = t.replace(/عرض\s+(?:عمل|(?:ال)?وظيف)|عروض\s+(?:عمل|(?:ال)?وظيف)|job offers?|offer (?:for|of) (?:a )?job|offer of employment|offres? d['’]emploi|offres? de travail/gi, " ");
+  if (/عرض(?!\s*(?:عمل|(?:ال)?وظيف))|عروض(?!\s*(?:عمل|(?:ال)?وظيف))|حسم|خصم|تنزيل|discount|offer|promotion|réduction|promo|offre/.test(commercialText)) topics.push("offers");
   if (/أدوات|أداة|رقمي|ذكاء|اصطناعي|تقنية المعلومات|تكنولوجيا|tool|digital|technology|artificial intelligence|\bai\b|outil|numérique|technologie|intelligence artificielle/.test(t)) topics.push("digital");
   return topics;
 }
@@ -136,7 +137,7 @@ export function buildResponse(value = "", requestedLanguage) {
     const chosen = t.slice(1, 3);
     return { text: COPY[chosen].welcome + "\n\n" + COPY[chosen].menu, reply_markup: menuKeyboard(chosen) };
   }
-  if (/^\/(about|startabout)\b/.test(t) || /^(about|à propos|a propos)$/.test(t) || /منصة|عن المنصة|about smart|what is smart lebanon|présentez smart lebanon/.test(t)) {
+  if (/^\/(about|startabout)\b/.test(t) || /^(about|à propos|a propos)$/.test(t) || /عن المنصة|ما هي المنصة|ما هي منصة|ماذا تقدم المنصة|شو بتقدم المنصة|ما الذي تقدمه المنصة|أقسام المنصة|خدمات المنصة|about smart|what is smart lebanon|what does (?:(?:this|the) )?platform offer|what services does smart lebanon provide|platform sections|présentez smart lebanon|que propose la plateforme|quels services.*plateforme|rubriques de la plateforme|qu['’]est-ce que smart lebanon/.test(t)) {
     return { text: copy.about, reply_markup: menuKeyboard(lang) };
   }
   if (/^\/(privacy)\b/.test(t) || /خصوصية|بياناتي|privacy|confidentialité|données personnelles/.test(t)) {
