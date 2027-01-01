@@ -6,7 +6,7 @@
 - `npm run check` — PASS, including `node --check app.js` and all 6 tests.
 - GitHub Actions workflow `Project quality checks` — PASS on deployed commit `66258ead9862c96c4f47c2a795c0464046aeef01`.
 - Translation-key coverage for Arabic, English, and French — PASS.
-- Five project agent-skill files detected — PASS.
+- Fifteen project agent-skill files detected — PASS (five foundation + ten commercial skills).
 - Runtime network references in HTML/CSS/JS — none found.
 - Runtime `fetch()` calls — none found.
 - Five discovery categories and three editorial starter guides detected.
@@ -42,3 +42,15 @@ This is an initial platform edition, not a live directory of verified jobs, scho
 ## Release status
 
 The repository, automated checks, and Cloudflare production deployment are in place. Manual visual, interaction, keyboard, screen-reader, and cross-device checks remain outstanding; do not claim full browser QA or WCAG conformance until those checks are completed.
+
+
+## Frontend design update — pull request branch
+
+- Added five original UI skills: frontend art direction, design system, UI components, responsive motion, and visual QA.
+- Added a custom local cedar-inspired SVG brand mark and `DESIGN.md` design-system documentation.
+- Updated the brand palette, header/wordmark, hero surface, category tiles, editorial cards, buttons, focus styling, and motion behavior in the existing CSS.
+- Updated automated inventory expectation from 15 to 20 project skills and added brand-asset/mobile-menu assertions.
+- No frameworks, external fonts, animation packages, paid services, APIs, tracking, or data storage were added.
+- Automated CI result for this latest branch revision: pending/unavailable at the time of this note.
+- Browser-rendered desktop/mobile visual verification: not yet completed. Source-level changes must not be represented as a completed visual QA pass.
+- Production deployment: not yet performed; changes remain on the feature branch until checks and merge.

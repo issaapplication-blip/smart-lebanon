@@ -11,6 +11,8 @@ const app = await readFile(new URL('../app.js', import.meta.url), 'utf8');
   assert.match(html, /id="search-input"/);
   assert.match(html, /id="category-grid"/);
   assert.match(html, /id="language-switcher"/);
+  assert.ok(html.includes('assets/brand/smart-lebanon-mark.svg'));
+  assert.match(html, /id="menu-toggle"/);
 });
 
 test('all three launch languages are represented and switchable', () => {
@@ -47,7 +49,7 @@ test('every translation key used by the page exists in Arabic, English, and Fren
 
 test('all project operating skills are included', async () => {
   const skillDirs = await readdir(new URL('../.agents/skills/', import.meta.url));
-  assert.equal(skillDirs.length, 5);
+  assert.equal(skillDirs.length, 20);
   for (const dir of skillDirs) {
     const content = await readFile(new URL(`../.agents/skills/${dir}/SKILL.md`, import.meta.url), 'utf8');
     assert.match(content, /^---\nname:/);
