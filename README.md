@@ -20,8 +20,14 @@ Hosted as a separate Cloudflare Pages project named `smart-lebanon`, connected t
 - Search over starter guides and category filtering.
 - Editorial guidance cards with explicit disclosure that they are not live opportunities.
 - Trust rules for source verification, dates, and expired content.
-- Twenty project-local agent skills covering QA, commercial operations, frontend art direction, design tokens, UI components, responsive motion, and visual QA.
+- **Twenty-seven project-local Codex operating skills** covering security governance, research sourcing, data quality, financial calculations, agent and bot workflows, API integration, Playwright QA, content verification, commercial operations, accessibility, SEO, and frontend design.
 - No accounts, payments, user-data storage, external analytics, API calls, or third-party runtime dependencies.
+
+## Agent skills
+
+Project skills are stored under `.agents/skills/<skill-name>/SKILL.md` and are available to compatible Codex workflows opened in this repository. They provide operating instructions; they do not by themselves create a running Telegram bot, grant API access, or connect external accounts.
+
+Read [Agent operating model](docs/AGENT-OPERATING-MODEL.md) and [Skill sources](docs/SKILLS-SOURCES.md) before extending the assistant or adding integrations.
 
 ## Run locally
 
@@ -37,7 +43,7 @@ Then open `http://localhost:8000`.
 
 ## Continuous integration
 
-GitHub Actions runs the JavaScript syntax check and the six Node.js tests on pushes to `main` and pull requests. It does not deploy the website or access Cloudflare credentials. Cloudflare Pages separately deploys the connected `main` branch.
+GitHub Actions runs the JavaScript syntax check and Node.js test suite on pushes to `main` and pull requests. It does not deploy the website or access Cloudflare credentials. Cloudflare Pages separately deploys the connected `main` branch.
 
 ## Hosting configuration
 

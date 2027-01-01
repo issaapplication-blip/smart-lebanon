@@ -22,6 +22,13 @@
 - Do not publish or deploy without an explicit release approval naming the target.
 - Do not add services that can create charges or require a paid plan.
 
+## Skill routing
+- Read the applicable `.agents/skills/*/SKILL.md` before research, content publication, financial calculations, API work, security review, bot workflow design, UI changes, or release operations.
+- For new integrations, apply security governance and API integration skills together.
+- For content, apply research sourcing, content verification, and data quality together.
+- For browser-level changes, apply Playwright QA and visual QA; report skipped browser tests honestly.
+- Skills are instructions, not credentials or live integrations. Never claim a bot, API, or external account is connected unless an end-to-end test proves it.
+
 ## Verification
 - Run `npm test` and `npm run check` before claiming a change is verified.
 - Report what was tested and what could not be tested. Do not claim WCAG conformance based only on automated checks.

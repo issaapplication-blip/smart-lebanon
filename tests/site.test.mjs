@@ -8,7 +8,7 @@ const app = await readFile(new URL('../app.js', import.meta.url), 'utf8');
 const manifest = JSON.parse(await readFile(new URL('../manifest.webmanifest', import.meta.url), 'utf8'));
 const serviceWorker = await readFile(new URL('../service-worker.js', import.meta.url), 'utf8');
 
- test('homepage exposes semantic navigation and primary discovery controls', () => {
+test('homepage exposes semantic navigation and primary discovery controls', () => {
   assert.match(html, /<nav[\s>]/i);
   assert.match(html, /id="search-input"/);
   assert.match(html, /id="category-grid"/);
@@ -34,7 +34,6 @@ test('no invented real-world listings, contact channels, or backend credentials'
   assert.doesNotMatch(html + app, /api[_-]?key\s*[:=]|secret\s*[:=]|password\s*[:=]|wa\.me\//i);
 });
 
-
 test('every translation key used by the page exists in Arabic, English, and French', () => {
   const match = app.match(/const translations = (\{[\s\S]*?\n\});/);
   assert.ok(match, 'translation dictionary is present');
@@ -49,16 +48,25 @@ test('every translation key used by the page exists in Arabic, English, and Fren
   }
 });
 
-test('all project operating skills are included', async () => {
+test('all project operating skills are included and the core skill set is present', async () => {
   const skillDirs = await readdir(new URL('../.agents/skills/', import.meta.url));
-  assert.equal(skillDirs.length, 20);
+  assert.equal(skillDirs.length, 27);
+  const required = [
+    'smart-security-governance',
+    'smart-research-sourcing',
+    'smart-data-quality',
+    'smart-financial-calculations',
+    'smart-agent-bot-workflows',
+    'smart-api-integration',
+    'smart-playwright-qa',
+  ];
   for (const dir of skillDirs) {
-    const content = await readFile(new URL(`../.agents/skills/${dir}/SKILL.md`, import.meta.url), 'utf8');
-    assert.match(content, /^---\nname:/);
-    assert.ok(content.length > 500, `${dir} should contain actionable instructions`);
+    const skill = await readFile(new URL(`../.agents/skills/${dir}/SKILL.md`, import.meta.url), 'utf8');
+    assert.match(skill, /^---\nname:/);
+    assert.ok(skill.length > 500, `${dir} should contain actionable instructions`);
   }
+  for (const dir of required) assert.ok(skillDirs.includes(dir), `missing core skill: ${dir}`);
 });
-
 
 test('PWA installation is wired with a valid standalone manifest and offline shell', () => {
   assert.match(html, /rel="manifest" href="manifest\.webmanifest"/);
