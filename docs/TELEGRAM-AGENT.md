@@ -29,14 +29,15 @@ The knowledge is aligned with the published platform edition. The current site c
 
 - Telegram webhook requests must carry the configured secret-token header.
 - Only JSON POST requests to the secret webhook path are accepted.
-- Request bodies are size-limited.
+- Request bodies are streamed with a hard 16 KiB limit, including requests without a trustworthy `Content-Length` header.
+- Telegram send failures and upstream timeouts return a retryable HTTP error. Failed sends release the in-memory deduplication and sender-cooldown claims so Telegram can retry instead of silently losing the reply.
 - Updates are deduplicated best-effort within a Worker isolate and each sender has a short cooldown. This is not durable exactly-once delivery: no database or persistent KV binding is used.
-- The webhook acknowledges updates with HTTP 200 after processing so Telegram does not repeatedly retry failed sends.
+- The webhook acknowledges successfully delivered updates with HTTP 200. Failed Telegram deliveries return HTTP 502 so Telegram can retry; deduplication and sender-cooldown claims are released for that retry.
 - The public setup route has been removed after webhook registration; `/health` exposes only a generic health response.
 - Logs must not include message bodies, user details, bot tokens or webhook secrets.
 
 ## Test and release
 
-Run `npm test` and `npm run check`. Unit tests cover public private-chat access, owner identity separation, exact allowlisting of the verified SMART LEBANON supergroup, rejection of other groups and bots, update deduplication, sender cooldown, language detection, category classification, truthful listing status, admin refusal and callback menus.
+Run `npm test` and `npm run check`. Tests cover public private-chat access, owner identity separation, exact allowlisting of the verified SMART LEBANON supergroup, rejection of other groups and bots, update deduplication, sender cooldown and release after delivery failure, Arabic/English/French detection, category classification, truthful listing status, admin refusal, webhook authentication and method/content-type guards, bounded body parsing, localized private replies, group reply threading, retryable Telegram failures and duplicate-update suppression.
 
 This code does not provide generative answers or live web research. A future AI inference or live-source integration requires a separately reviewed free-tier/cost, privacy and API-permission assessment, then explicit approval. Do not silently add a paid API or database.
