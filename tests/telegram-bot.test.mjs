@@ -1,0 +1,54 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {
+  SITE_URL,
+  OWNER_TELEGRAM_ID,
+  detectLanguage,
+  classifyTopic,
+  buildResponse,
+  buildCallbackResponse,
+  isAuthorizedUpdate
+} from "../bot/worker.js";
+
+test("bot knowledge links only to the official SMART LEBANON site", () => {
+  assert.equal(SITE_URL, "https://smart-lebanon.pages.dev/");
+});
+
+test("authorization allows only the approved Telegram user", () => {
+  assert.equal(OWNER_TELEGRAM_ID, "8274857640");
+  assert.equal(isAuthorizedUpdate({ message: { from: { id: 8274857640 } } }), true);
+  assert.equal(isAuthorizedUpdate({ message: { from: { id: 761945879 } } }), false);
+  assert.equal(isAuthorizedUpdate({ callback_query: { from: { id: 8274857640 } } }), true);
+  assert.equal(isAuthorizedUpdate({ callback_query: { from: { id: 81506299 } } }), false);
+});
+
+test("language detection supports Arabic, English and French", () => {
+  assert.equal(detectLanguage("مرحبا"), "ar");
+  assert.equal(detectLanguage("Hello, jobs"), "en");
+  assert.equal(detectLanguage("Bonjour, je cherche un emploi"), "fr");
+});
+
+test("topic classification recognises all five platform categories", () => {
+  assert.equal(classifyTopic("أبحث عن وظيفة"), "jobs");
+  assert.equal(classifyTopic("scholarship application"), "education");
+  assert.equal(classifyTopic("خدمات محلية"), "services");
+  assert.equal(classifyTopic("discount offer"), "offers");
+  assert.equal(classifyTopic("أدوات الذكاء الاصطناعي"), "digital");
+});
+
+test("the bot never invents live listings or discounts", () => {
+  const jobs = buildResponse("أحدث الوظائف", "ar").text;
+  const offers = buildResponse("current discounts", "en").text;
+  assert.match(jobs, /لا تعرض النسخة الحالية من المنصة إعلانات توظيف مباشرة مؤكدة بعد/);
+  assert.match(offers, /does not publish verified live commercial offers/);
+});
+
+test("administrative publication requests are refused", () => {
+  assert.match(buildResponse("انشر إعلان وظيفة", "ar").text, /لا أملك صلاحية تعديل الموقع/);
+  assert.match(buildResponse("publish a listing", "en").text, /do not have permission/);
+});
+
+test("language and topic callbacks return safe menus", () => {
+  assert.match(buildCallbackResponse("topic:education", "ar").text, /لا تعرض النسخة الحالية منحًا/);
+  assert.match(buildCallbackResponse("lang:fr", "ar").text, /Bienvenue/);
+});
