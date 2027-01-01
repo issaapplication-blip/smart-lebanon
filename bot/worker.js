@@ -95,7 +95,7 @@ export function classifyTopic(value = "") {
   if (/تعليم|منح|دور|جامعة|دراس|scholar|educat|course|study|formation|bourse|étude/.test(t)) return "education";
   if (/خدم|مؤسس|شركة|دليل|service|institution|local|annuaire/.test(t)) return "services";
   if (/عرض|حسم|خصم|تنزيل|discount|offer|promotion|réduction|promo/.test(t)) return "offers";
-  if (/أداة|رقمي|ذكاء اصطناعي|تقني|tool|digital|artificial intelligence|\bai\b|outil|numérique|intelligence artificielle/.test(t)) return "digital";
+  if (/أدوات|أداة|رقمي|ذكاء|اصطناعي|تقني|tool|digital|artificial intelligence|\\bai\\b|outil|numérique|intelligence artificielle/.test(t)) return "digital";
   return null;
 }
 
