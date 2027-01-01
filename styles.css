@@ -375,3 +375,40 @@ body{background:var(--paper);color:#102d25}
   .hero-actions{flex-wrap:wrap;gap:13px}
   .button-install{padding:12px 16px}
 }
+
+
+/* Interactive motion system — short, tactile feedback across discovery controls. */
+:root{--motion-fast:160ms;--motion-medium:240ms;--motion-ease:cubic-bezier(.2,.75,.25,1)}
+.button,.search-submit,.category-card,.guide-card,.mini-card,.floating-card,.menu-toggle,.language-select,.guide-toggle,.text-link,.back-top{transition-duration:var(--motion-medium);transition-timing-function:var(--motion-ease)}
+.button{position:relative;isolation:isolate;overflow:hidden}
+.button::after{content:"";position:absolute;z-index:-1;inset:-1px;pointer-events:none;background:linear-gradient(112deg,transparent 22%,rgba(255,255,255,.22) 48%,transparent 72%);transform:translateX(-125%);transition:transform 520ms var(--motion-ease)}
+.button:hover::after,.button:focus-visible::after{transform:translateX(125%)}
+.button>span:last-child{display:inline-block;transition:transform var(--motion-fast) var(--motion-ease)}
+.button:hover>span:last-child,.button:focus-visible>span:last-child{transform:translate(3px,-2px)}
+.button:active,.search-submit:active,.guide-toggle:active{transform:scale(.97)}
+.button-install::after{z-index:0}.button-install>span{position:relative;z-index:1}
+.search-submit{transition:transform var(--motion-fast) var(--motion-ease),background var(--motion-fast) ease,box-shadow var(--motion-fast) ease}
+.search-submit:hover,.search-submit:focus-visible{transform:translateY(-2px) rotate(-5deg);box-shadow:0 8px 18px rgba(8,122,62,.2)}
+.category-card{isolation:isolate;border:1px solid rgba(16,45,37,.055)}
+.category-card::after{content:"";position:absolute;z-index:0;inset:-35% auto -35% -70%;width:48%;pointer-events:none;background:linear-gradient(105deg,transparent,rgba(255,255,255,.46),transparent);transform:translateX(-130%) skewX(-12deg);transition:transform 620ms var(--motion-ease)}
+.category-card:hover::after,.category-card:focus-visible::after{transform:translateX(440%) skewX(-12deg)}
+.category-card .category-icon{transform-origin:center;transition:transform var(--motion-medium) var(--motion-ease),color var(--motion-fast) ease}
+.category-card .category-arrow{transition:transform var(--motion-medium) var(--motion-ease),color var(--motion-fast) ease}
+.category-card:hover .category-icon,.category-card:focus-visible .category-icon{transform:translateY(-3px) rotate(-8deg) scale(1.08)}
+.category-card:hover .category-arrow,.category-card:focus-visible .category-arrow{transform:translate(3px,-3px);color:#075b30}
+.category-card:active{transform:translateY(-1px) scale(.985)}
+.mini-card{position:relative;overflow:hidden;isolation:isolate}
+.mini-card::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 20%,rgba(255,255,255,.13) 50%,transparent 80%);transform:translateX(-120%);transition:transform 480ms var(--motion-ease)}
+.mini-card:hover::after,.mini-card:focus-visible::after{transform:translateX(120%)}
+.mini-card span{transition:transform var(--motion-medium) var(--motion-ease),background var(--motion-fast) ease}
+.mini-card:hover span,.mini-card:focus-visible span{transform:translateY(-2px) rotate(-7deg) scale(1.06)}
+.floating-card{transition:transform var(--motion-medium) var(--motion-ease),box-shadow var(--motion-medium) ease}
+.floating-card:hover{transform:translateY(-3px);box-shadow:0 17px 36px rgba(16,45,37,.18)}
+.menu-toggle{cursor:pointer;transition:background var(--motion-fast) ease,border-color var(--motion-fast) ease,transform var(--motion-fast) var(--motion-ease)}
+.menu-toggle:hover{background:#e1eee5;border-color:#b8d4c0}.menu-toggle:active{transform:scale(.94)}
+.language-select{transition:border-color var(--motion-fast) ease,box-shadow var(--motion-fast) ease}.language-select:hover{border-color:#8bb79a}.language-select:focus-visible{box-shadow:0 0 0 4px rgba(8,122,62,.12)}
+.guide-toggle{transition:color var(--motion-fast) ease,transform var(--motion-fast) var(--motion-ease)}.guide-toggle:hover{color:#087a3e}.guide-toggle span{transition:transform var(--motion-medium) var(--motion-ease)}
+.text-link,.back-top{transition:color var(--motion-fast) ease,border-color var(--motion-fast) ease,transform var(--motion-fast) var(--motion-ease)}
+.text-link:hover,.back-top:hover{color:#087a3e;transform:translateY(-1px)}
+@media(hover:none){.category-card:hover,.guide-card:hover,.floating-card:hover{transform:none;box-shadow:var(--shadow)}}
+@media(prefers-reduced-motion:reduce){.button,.button::after,.button>span:last-child,.search-submit,.category-card,.category-card::after,.category-card .category-icon,.category-card .category-arrow,.mini-card,.mini-card::after,.mini-card span,.floating-card,.menu-toggle,.language-select,.guide-toggle,.guide-toggle span,.text-link,.back-top{transition:none!important;animation:none!important}.button:hover,.search-submit:hover,.category-card:hover,.mini-card:hover,.floating-card:hover,.text-link:hover,.back-top:hover{transform:none!important}}
