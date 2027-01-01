@@ -228,3 +228,31 @@ body{background:var(--paper);color:#102d25}
 
 /* Review fix: keep emphasized diaspora heading readable on the dark section */
 .diaspora-copy h2 em{color:#b9dfc4}
+
+
+/* Hero category tiles: keep all four destinations in a balanced 2×2 grid. */
+.panel-heading{gap:12px}
+.panel-kicker{font-weight:750;letter-spacing:.02em}
+.visual-route{gap:12px}
+.route-labels{gap:12px}
+.route-labels span{white-space:nowrap}
+.mini-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(58px,auto);gap:10px}
+.mini-card{min-width:0;min-height:58px;display:flex;align-items:center;gap:9px;padding:12px 10px;white-space:nowrap}
+.mini-card span{width:28px;height:28px;flex:0 0 28px}
+.mini-card small{min-width:0;white-space:nowrap;font-size:clamp(9px,1.1vw,11px);line-height:1.35}
+.brand-logo{width:46px;height:46px;object-fit:contain;filter:none}
+@media(max-width:700px){
+  .visual-panel{width:min(390px,92%);padding:22px}
+  .mini-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(56px,auto);gap:9px}
+  .mini-card{min-height:56px;padding:10px 8px;gap:7px}
+  .mini-card span{width:25px;height:25px;flex-basis:25px}
+  .mini-card small{font-size:10px}
+  .brand-logo{width:44px;height:44px}
+}
+@media(max-width:390px){
+  .visual-panel{width:94%;padding:19px}
+  .mini-grid{gap:8px}
+  .mini-card{padding:9px 7px;gap:6px}
+  .mini-card span{width:23px;height:23px;flex-basis:23px}
+  .mini-card small{font-size:9px}
+}
