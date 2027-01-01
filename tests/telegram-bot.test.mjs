@@ -26,6 +26,8 @@ test("language detection supports Arabic, English and French", () => {
   assert.equal(detectLanguage("مرحبا"), "ar");
   assert.equal(detectLanguage("Hello, jobs"), "en");
   assert.equal(detectLanguage("Bonjour, je cherche un emploi"), "fr");
+  assert.equal(detectLanguage("Bienvenue dans l’assistant SMART LEBANON"), "fr");
+  assert.equal(detectLanguage("/start"), "ar");
 });
 
 test("the default /start greeting is Arabic for the Lebanon-first deployment", () => {
@@ -38,6 +40,7 @@ test("topic classification recognises all five platform categories", () => {
   assert.equal(classifyTopic("خدمات محلية"), "services");
   assert.equal(classifyTopic("discount offer"), "offers");
   assert.equal(classifyTopic("أدوات الذكاء الاصطناعي"), "digital");
+  assert.equal(classifyTopic("Je cherche un travail"), "jobs");
 });
 
 test("the bot never invents live listings or discounts", () => {
