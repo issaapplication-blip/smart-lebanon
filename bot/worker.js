@@ -101,6 +101,7 @@ export function languageKeyboard() {
 
 export function classifyTopic(value = "") {
   const t = value.toLowerCase();
+  if (/(اختبار|فحص|تجربة|technical test|test|check|ping|status|responding|response)/.test(t) && /(بوت|مساعد|منصة|موقع|ربط|استجابة|bot|assistant|platform|website|connection|respond)/.test(t)) return null;
   if (/وظائف|وظيف|عمل|توظيف|travail|poste|stage|job|career|vacan|employment|emploi|recrut/.test(t)) return "jobs";
   if (/تعليم|منح|دور|جامعة|دراس|scholar|educat|éducation|course|study|formation|bourse|étude|cours/.test(t)) return "education";
   if (/خدم|مؤسس|شركة|دليل|service|institution|local|annuaire/.test(t)) return "services";
