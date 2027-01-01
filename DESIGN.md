@@ -34,6 +34,12 @@ A contemporary Lebanese discovery platform for residents and diaspora: clear, ed
 - Motion is brief and optional; reduced-motion preferences are respected.
 - The static site remains deployable from the repository root with no build step.
 
+## Motion and interaction
+- Shared motion tokens: `--motion-fast`, `--motion-medium`, and `--motion-ease`.
+- Buttons use a brief hover/focus sheen and directional icon response; category tiles and hero shortcuts use restrained lift, icon movement, and a soft highlight sweep.
+- Touch interactions retain pressed feedback without relying on hover; reduced-motion preferences disable decorative transitions and transforms.
+- Motion is state-driven only: no autoplay, parallax, animation dependency, or continuously moving decoration.
+
 ## Design references reviewed
 - Stripe: clear value proposition, strong CTA hierarchy, and controlled gradients.
 - Linear: disciplined spacing, typography, and restrained visual noise.
