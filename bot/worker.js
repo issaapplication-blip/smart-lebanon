@@ -1,0 +1,234 @@
+export const SITE_URL = "https://smart-lebanon.pages.dev/";
+export const OWNER_TELEGRAM_ID = "8274857640";
+const UPDATE_DEDUPE_TTL_MS = 10 * 60 * 1000;
+const SENDER_COOLDOWN_MS = 1200;
+const MAX_TRACKED_UPDATES = 1000;
+const processedUpdates = new Map();
+const senderLastReply = new Map();
+
+const COPY = {
+  ar: {
+    welcome: "أهلًا بك في مساعد SMART LEBANON 🇱🇧\nمنصة رقمية مستقلة تساعد اللبنانيين في الداخل والاغتراب على اكتشاف المعلومات والفرص والخدمات.\n\nاختر قسمًا أو اكتب سؤالك.\nالموقع الرسمي: " + SITE_URL,
+    menu: "الأقسام المتاحة حاليًا:",
+    jobs: "الوظائف: النسخة الحالية من المنصة لا تعرض إعلانات توظيف مباشرة مؤكدة بعد. يتوفر دليل إرشادي للتحقق من عرض العمل والجهة والعقد والرسوم قبل التقديم. راجع الموقع: " + SITE_URL,
+    education: "التعليم والمنح والدورات: لا تعرض النسخة الحالية منحًا أو دورات مباشرة مؤكدة بعد. يتوفر دليل تحضيري لملف المنحة، مع ضرورة مراجعة شروط الجهة المانحة ومواعيدها من مصدرها الرسمي. " + SITE_URL,
+    services: "الخدمات والمؤسسات: قسم الخدمات المحلية قيد إعداد المحتوى والتحقق من الجهات. لا أملك حاليًا دليل مؤسسات منشورًا يمكنني تأكيده. " + SITE_URL,
+    offers: "العروض والحسومات: لا توجد في النسخة الحالية عروض تجارية مباشرة مؤكدة. لا تعتمد أي حسم ما لم يظهر في إعلان واضح بشروط ومصدر وتاريخ صلاحية. " + SITE_URL,
+    digital: "الأدوات الرقمية والذكاء الاصطناعي: هذا القسم مخصص للأدوات والمصادر الرقمية. المحتوى التفصيلي ما زال قيد الإعداد والتحقق. " + SITE_URL,
+    install: "لتثبيت المنصة على الهاتف: افتح الموقع في المتصفح، ثم افتح قائمة المتصفح واختر «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق» إذا ظهر الخيار. " + SITE_URL,
+    about: "SMART LEBANON منصة رقمية مستقلة للبنان والاغتراب، بلغات العربية والإنجليزية والفرنسية. أقسامها: الوظائف، التعليم، الخدمات، العروض، والأدوات الرقمية. " + SITE_URL,
+    privacy: "هذا البوت لا ينشئ حسابًا أو قاعدة بيانات للمستخدمين ولا يطلب بيانات شخصية. المحادثة تبقى ضمن Telegram وفق إعدادات وسياسات Telegram؛ لا ترسل كلمات مرور أو مستندات حساسة هنا.",
+    approval: "لا أملك صلاحية تعديل الموقع أو نشر/حذف إعلانات أو إرسال إعلانات للمستخدمين. أي نشر أو تغيير إنتاجي يحتاج مراجعة وموافقة صريحة من مالك المنصة.",
+    submit: "لا يوجد في النسخة المنشورة حاليًا نموذج تقديم أو قناة معتمدة لإرسال الإعلانات عبر البوت. لا ترسل بيانات شخصية أو مستندات هنا. راجع الموقع الرسمي لمعرفة التحديثات: " + SITE_URL,
+    textOnly: "أستطيع حاليًا التعامل مع الرسائل النصية فقط. أرسل سؤالك كتابةً.",
+    fallback: "لم أفهم المقصود بدقة. اختر أحد الأقسام أدناه أو أعد صياغة السؤال. لا أؤكد فرصًا أو أسعارًا أو جهات غير منشورة ومتحققًا منها.",
+    language: "اختر لغة الرد:"
+  },
+  en: {
+    welcome: "Welcome to the SMART LEBANON assistant 🇱🇧\nAn independent digital platform helping people in Lebanon and the diaspora discover information, opportunities and services.\n\nChoose a section or type your question.\nOfficial website: " + SITE_URL,
+    menu: "Available sections:",
+    jobs: "Jobs: the current platform edition does not yet publish verified live job listings. It provides an editorial guide to checking an employer, contract and fees before applying. Visit: " + SITE_URL,
+    education: "Education, scholarships and courses: the current edition does not yet publish verified live scholarships or course listings. Use the preparation guide and verify eligibility and deadlines with the funder's official source. " + SITE_URL,
+    services: "Services and institutions: the local-services directory is still being prepared and verified. I do not currently have a published institution directory I can confirm. " + SITE_URL,
+    offers: "Offers and discounts: the current edition does not publish verified live commercial offers. Treat a discount as confirmed only when a clear listing includes its source, terms and validity date. " + SITE_URL,
+    digital: "Digital tools and AI: this section is intended for digital tools and resources. Detailed content is still being prepared and verified. " + SITE_URL,
+    install: "To install the platform on your phone, open the website in your browser, open the browser menu, and choose “Add to Home Screen” or “Install app” if available. " + SITE_URL,
+    about: "SMART LEBANON is an independent digital platform for Lebanon and the diaspora, in Arabic, English and French. Sections: jobs, education, services, offers and digital tools. " + SITE_URL,
+    privacy: "This bot does not create user accounts or a user database and does not ask for personal data. The chat remains within Telegram under Telegram's settings and policies. Do not send passwords or sensitive documents here.",
+    approval: "I do not have permission to edit the website, publish or delete listings, or send announcements to users. Any publication or production change requires explicit review and approval by the platform owner.",
+    submit: "There is currently no published submission form or approved bot channel for sending listings. Do not send personal data or documents here. Check the official website for updates: " + SITE_URL,
+    textOnly: "I can currently process text messages only. Please type your question.",
+    fallback: "I could not identify the request. Choose a section below or rephrase the question. I will not confirm unpublished or unverified opportunities, prices or providers.",
+    language: "Choose a reply language:"
+  },
+  fr: {
+    welcome: "Bienvenue dans l’assistant SMART LEBANON 🇱🇧\nUne plateforme numérique indépendante pour aider les personnes au Liban et dans la diaspora à découvrir des informations, des opportunités et des services.\n\nChoisissez une rubrique ou écrivez votre question.\nSite officiel : " + SITE_URL,
+    menu: "Rubriques actuellement disponibles :",
+    jobs: "Emploi : la version actuelle ne publie pas encore d’offres d’emploi vérifiées et en direct. Elle propose un guide pour vérifier l’employeur, le contrat et les frais avant de postuler. Consultez : " + SITE_URL,
+    education: "Éducation, bourses et formations : la version actuelle ne publie pas encore de bourses ou de formations vérifiées en direct. Consultez le guide de préparation et vérifiez les conditions et délais auprès de l’organisme officiel. " + SITE_URL,
+    services: "Services et institutions : l’annuaire des services locaux est encore en préparation et en cours de vérification. Je ne dispose pas actuellement d’un annuaire publié que je puisse confirmer. " + SITE_URL,
+    offers: "Offres et réductions : la version actuelle ne publie pas encore d’offres commerciales vérifiées en direct. Une réduction n’est confirmée que si une annonce précise sa source, ses conditions et sa période de validité. " + SITE_URL,
+    digital: "Outils numériques et IA : cette rubrique est destinée aux outils et ressources numériques. Son contenu détaillé est encore en préparation et en cours de vérification. " + SITE_URL,
+    install: "Pour installer la plateforme sur votre téléphone, ouvrez le site dans votre navigateur, puis le menu du navigateur et choisissez « Ajouter à l’écran d’accueil » ou « Installer l’application » si cette option est proposée. " + SITE_URL,
+    about: "SMART LEBANON est une plateforme numérique indépendante pour le Liban et sa diaspora, en arabe, anglais et français. Rubriques : emploi, éducation, services, offres et outils numériques. " + SITE_URL,
+    privacy: "Ce bot ne crée pas de compte ni de base de données utilisateur et ne demande pas de données personnelles. La conversation reste dans Telegram selon les paramètres et politiques de Telegram. N’envoyez pas de mots de passe ni de documents sensibles ici.",
+    approval: "Je ne suis pas autorisé à modifier le site, publier ou supprimer des annonces, ni envoyer des annonces aux utilisateurs. Toute publication ou modification en production exige l’examen et l’approbation explicite du propriétaire.",
+    submit: "Il n’existe actuellement aucun formulaire publié ni canal approuvé dans le bot pour soumettre des annonces. N’envoyez pas de données personnelles ni de documents ici. Consultez le site officiel pour les mises à jour : " + SITE_URL,
+    textOnly: "Je peux actuellement traiter uniquement les messages texte. Écrivez votre question.",
+    fallback: "Je n’ai pas identifié précisément votre demande. Choisissez une rubrique ci-dessous ou reformulez votre question. Je ne confirmerai pas d’opportunités, de prix ou de prestataires non publiés et vérifiés.",
+    language: "Choisissez la langue de réponse :"
+  }
+};
+
+const TOPICS = ["jobs", "education", "services", "offers", "digital"];
+
+export function detectLanguage(value = "") {
+  const text = value.trim().toLowerCase();
+  if (/^\/(start|help|menu|about|privacy)$/.test(text)) return "ar";
+  if (/[\u0600-\u06FF]/.test(value)) return "ar";
+  if (/\b(bienvenue|plateforme|rubriques|choisissez|bonjour|bonsoir|merci|emploi|travail|formation|bourse|service|offre|réduction|rubrique|installer|langue|éducation|outils|confidentialité|annuaire)\b/i.test(value)) return "fr";
+  if (/[A-Za-zÀ-ÿ]/.test(value)) return "en";
+  return "ar";
+}
+
+export function menuKeyboard(lang = "ar") {
+  const labels = {
+    ar: ["الوظائف", "التعليم والمنح", "الخدمات", "العروض والحسومات", "الأدوات الرقمية", "عن المنصة", "تثبيت المنصة", "الخصوصية", "اللغة"],
+    en: ["Jobs", "Education", "Services", "Offers", "Digital tools", "About", "Install", "Privacy", "Language"],
+    fr: ["Emploi", "Éducation", "Services", "Offres", "Outils numériques", "À propos", "Installer", "Confidentialité", "Langue"]
+  }[lang];
+  return {
+    keyboard: [
+      [{ text: labels[0] }, { text: labels[1] }],
+      [{ text: labels[2] }, { text: labels[3] }],
+      [{ text: labels[4] }, { text: labels[5] }],
+      [{ text: labels[6] }, { text: labels[7] }],
+      [{ text: labels[8] }]
+    ],
+    resize_keyboard: true,
+    is_persistent: true
+  };
+}
+
+export function languageKeyboard() {
+  return {
+    keyboard: [[{ text: "العربية" }, { text: "English" }, { text: "Français" }]],
+    resize_keyboard: true,
+    one_time_keyboard: true
+  };
+}
+
+export function classifyTopic(value = "") {
+  const t = value.toLowerCase();
+  if (/وظائف|وظيف|عمل|توظيف|travail|poste|stage|job|career|vacan|employment|emploi|recrut/.test(t)) return "jobs";
+  if (/تعليم|منح|دور|جامعة|دراس|scholar|educat|éducation|course|study|formation|bourse|étude|cours/.test(t)) return "education";
+  if (/خدم|مؤسس|شركة|دليل|service|institution|local|annuaire/.test(t)) return "services";
+  if (/عرض|عروض|حسم|خصم|تنزيل|discount|offer|promotion|réduction|promo|offre/.test(t)) return "offers";
+  if (/أدوات|أداة|رقمي|ذكاء|اصطناعي|تقني|tool|digital|artificial intelligence|\bai\b|outil|numérique|intelligence artificielle/.test(t)) return "digital";
+  return null;
+}
+
+export function buildResponse(value = "", requestedLanguage) {
+  const lang = COPY[requestedLanguage] ? requestedLanguage : detectLanguage(value);
+  const t = value.trim().toLowerCase();
+  const copy = COPY[lang];
+  if (/^(العربية|arabic)$/.test(t)) return { text: COPY.ar.welcome + "\n\n" + COPY.ar.menu, reply_markup: menuKeyboard("ar") };
+  if (/^(english|anglais)$/.test(t)) return { text: COPY.en.welcome + "\n\n" + COPY.en.menu, reply_markup: menuKeyboard("en") };
+  if (/^(français|francais|french)$/.test(t)) return { text: COPY.fr.welcome + "\n\n" + COPY.fr.menu, reply_markup: menuKeyboard("fr") };
+
+  if (/^\/(start|help|menu)(?:@\w+)?(?:\s|$)/.test(t) || /^(مرحبا|أهلا|اهلا|hello|hi|salut|bonjour)(?:\s|$|[!,.؟])/.test(t)) {
+    return { text: copy.welcome + "\n\n" + copy.menu, reply_markup: menuKeyboard(lang) };
+  }
+  if (/^\/language\b/.test(t) || /^(اللغة|language|langue)$/.test(t)) {
+    return { text: copy.language, reply_markup: languageKeyboard() };
+  }
+  if (/^\/(ar|en|fr)\b/.test(t)) {
+    const chosen = t.slice(1, 3);
+    return { text: COPY[chosen].welcome + "\n\n" + COPY[chosen].menu, reply_markup: menuKeyboard(chosen) };
+  }
+  if (/^\/(about|startabout)\b/.test(t) || /^(about|à propos|a propos)$/.test(t) || /منصة|عن المنصة|about smart|what is smart lebanon|présentez smart lebanon/.test(t)) {
+    return { text: copy.about, reply_markup: menuKeyboard(lang) };
+  }
+  if (/^\/(privacy)\b/.test(t) || /خصوصية|بياناتي|privacy|confidentialité|données personnelles/.test(t)) {
+    return { text: copy.privacy, reply_markup: menuKeyboard(lang) };
+  }
+  if (/^\/(admin|publish|delete)\b/.test(t) || /انشر|نشر إعلان|احذف إعلان|عدّل الموقع|تعديل الموقع|publish|delete listing|edit website|publier|supprimer une annonce|modifier le site/.test(t)) {
+    return { text: copy.approval, reply_markup: menuKeyboard(lang) };
+  }
+  if (/تقديم|أرسل إعلان|إضافة فرصة|submit|add a listing|send an opportunity|soumettre|ajouter une annonce/.test(t)) {
+    return { text: copy.submit, reply_markup: menuKeyboard(lang) };
+  }
+  if (/تثبيت|ثبت التطبيق|install|add to home|installer/.test(t)) {
+    return { text: copy.install, reply_markup: menuKeyboard(lang) };
+  }
+  const topic = classifyTopic(t);
+  if (topic) return { text: copy[topic], reply_markup: menuKeyboard(lang) };
+  return { text: copy.fallback + "\n\n" + copy.menu, reply_markup: menuKeyboard(lang) };
+}
+
+export function isOwnerUpdate(update) {
+  const sender = update?.message?.from?.id;
+  return String(sender ?? "") === OWNER_TELEGRAM_ID;
+}
+
+export function isPrivateCustomerUpdate(update) {
+  const message = update?.message;
+  return Boolean(message?.chat?.type === "private" &&
+    Number.isInteger(message?.from?.id) && message.from.is_bot !== true);
+}
+
+// Best-effort deduplication within one Worker isolate; it is not durable storage.
+export function claimUpdateOnce(updateId, now = Date.now()) {
+  if (!Number.isInteger(updateId)) return true;
+  for (const [id, seenAt] of processedUpdates) {
+    if (now - seenAt > UPDATE_DEDUPE_TTL_MS) processedUpdates.delete(id);
+  }
+  if (processedUpdates.has(updateId)) return false;
+  processedUpdates.set(updateId, now);
+  while (processedUpdates.size > MAX_TRACKED_UPDATES) {
+    processedUpdates.delete(processedUpdates.keys().next().value);
+  }
+  return true;
+}
+
+export function isSenderRateLimited(senderId, now = Date.now()) {
+  const key = String(senderId ?? "");
+  if (!key) return true;
+  const last = senderLastReply.get(key);
+  if (last !== undefined && now - last < SENDER_COOLDOWN_MS) return true;
+  senderLastReply.set(key, now);
+  if (senderLastReply.size > MAX_TRACKED_UPDATES) {
+    senderLastReply.delete(senderLastReply.keys().next().value);
+  }
+  return false;
+}
+
+async function telegram(env, method, payload) {
+  const response = await fetch("https://api.telegram.org/bot" + env.TELEGRAM_BOT_TOKEN + "/" + method, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify(payload)
+  });
+  return response;
+}
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    const secretPath = env.TELEGRAM_WEBHOOK_PATH;
+    if (!env.TELEGRAM_BOT_TOKEN || !secretPath) return new Response("Worker configuration incomplete", { status: 503 });
+    if (request.method === "GET" && url.pathname === "/health") return new Response("SMART LEBANON Telegram assistant is running");
+    if (url.pathname !== "/" + secretPath) return new Response("Not found", { status: 404 });
+    if (request.method !== "POST") return new Response("Method not allowed", { status: 405 });
+    if (request.headers.get("X-Telegram-Bot-Api-Secret-Token") !== secretPath) return new Response("Unauthorized", { status: 401 });
+    if (!request.headers.get("content-type")?.toLowerCase().includes("application/json")) return new Response("Unsupported media type", { status: 415 });
+    const length = Number(request.headers.get("content-length") || 0);
+    if (length > 16384) return new Response("Payload too large", { status: 413 });
+
+    let update;
+    try { update = await request.json(); } catch { return new Response("Bad request", { status: 400 }); }
+    // Public assistant mode: answer private chats from real Telegram users.
+    // Group/channel traffic is ignored to prevent accidental group-wide replies.
+    if (!isPrivateCustomerUpdate(update)) return new Response("OK");
+    const message = update.message;
+    if (!claimUpdateOnce(update.update_id)) return new Response("OK");
+    if (isSenderRateLimited(message.from.id)) return new Response("OK");
+    try {
+      const result = typeof message.text === "string"
+        ? (isOwnerUpdate(update) && (message.text.trim() === "/admin" || message.text.trim().startsWith("/admin@"))
+          ? { text: "تم التحقق من حساب المالك. وضع البوت الحالي للردود العامة فقط؛ لا توجد أوامر نشر أو تعديل مفعّلة.", reply_markup: menuKeyboard("ar") }
+          : buildResponse(message.text.slice(0, 3000)))
+        : { text: COPY.ar.textOnly, reply_markup: menuKeyboard("ar") };
+      const sent = await telegram(env, "sendMessage", {
+        chat_id: message.chat.id,
+        ...result,
+        disable_web_page_preview: true
+      });
+      if (!sent.ok) console.error("Telegram sendMessage failed with status", sent.status);
+      return new Response("OK");
+    } catch (error) {
+      console.error("Telegram update handling failed", error instanceof Error ? error.message : "unknown error");
+      return new Response("OK");
+    }
+  }
+};

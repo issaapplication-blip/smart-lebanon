@@ -24,5 +24,20 @@
 
 ## Safety and scope
 - All new workflows require source traceability, privacy minimisation, owner approval for external side effects, and no invented listings or commercial values.
-- Telegram is documented as a future separate channel/group/bot setup. No Telegram bot, group, channel, token, webhook, or external messaging integration has been created or connected.
+- The private SMART LEBANON Telegram bot and its separate Cloudflare Worker are deployed. The current production code is still the pre-upgrade FAQ implementation until the new branch passes CI and is deployed. No RAFIQ resource is connected.
 - No RAFIQ repository, domain, service, account, worker, database, secret, or phone number was accessed or modified.
+
+
+## Telegram assistant development — feature branch
+- Added a source-controlled Worker implementation under `bot/worker.js`, separate from the static Pages runtime.
+- Added automated unit coverage for the allowlist, Arabic/English/French language detection, five platform categories, truthful listing availability, refusal of publishing requests, and menu callbacks.
+- Added `docs/TELEGRAM-AGENT.md` describing the deployed bot boundary, secrets, data handling, and limitations.
+- The new Worker source is not yet deployed in this record; production remains on the previously verified deployment until CI and release checks pass.
+- Real Telegram end-to-end checks for the new menus and all three languages remain required after deployment.
+
+## Public Telegram access revision — feature branch
+- Private chats accept questions from all real Telegram users; owner identity remains separate and is not used as a public allowlist.
+- Group and channel updates are ignored to prevent accidental broadcast replies and loops until a specific group is verified and configured.
+- Repeated Telegram update IDs are suppressed best-effort within a Worker isolate; each sender has a short cooldown. This is not durable exactly-once processing because no persistent KV/database binding is configured.
+- Bot users cannot trigger administrative publication or website changes. The assistant remains deterministic and source-limited, not generative AI.
+- No Meta/WhatsApp integration, paid service, database, or production Worker change is included in this branch update.

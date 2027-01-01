@@ -1,0 +1,42 @@
+# SMART LEBANON Telegram assistant
+
+## Live deployment
+
+- Bot: [@SmartLebanon_AssistantBot](https://t.me/SmartLebanon_AssistantBot)
+- Isolated Cloudflare Worker: `smart-lebanon-telegram-bot`
+- Production Pages site: https://smart-lebanon.pages.dev/
+- Owner Telegram account: `@ABOU7ASAN`, Telegram user ID `8274857640`.
+- Private bot chats are open to all real Telegram users. The owner ID is used only to distinguish owner-only control requests; it is not a public-access allowlist.
+- Worker secrets are stored in Cloudflare: `TELEGRAM_BOT_TOKEN` and `TELEGRAM_WEBHOOK_PATH`. They must never be copied into GitHub or chat.
+
+## Current capabilities
+
+The bot is a deterministic, menu-driven information assistant, not a generative AI model. It supports Arabic, English and French; identifies the five platform categories; provides platform/install/privacy guidance; and refuses administrative publishing or website changes.
+
+The knowledge is aligned with the published platform edition. The current site contains editorial guidance, not verified live job, scholarship, institution or offer listings. The bot must state this rather than inventing current opportunities, prices, providers, contact details or deadlines.
+
+## Authority and data boundaries
+
+- Any real user may ask public informational questions in a private chat with the bot.
+- The bot has no website editing, listing publication/deletion, announcement or user-management capability. Owner identity does not itself enable these operations.
+- Group and channel updates are ignored in this release to prevent unsolicited group-wide replies and reply loops. Group support requires a separately verified group ID and explicit configuration.
+- No database, persistent conversation memory, external AI inference API, payment service or paid integration is used.
+- The bot does not ask for personal data or sensitive documents.
+- Telegram messages are handled in the webhook and are not written to an application database. Telegram itself retains chats under its own policies.
+- Only text questions are interpreted; attachments receive a generic text-only notice.
+
+## Webhook controls
+
+- Telegram webhook requests must carry the configured secret-token header.
+- Only JSON POST requests to the secret webhook path are accepted.
+- Request bodies are size-limited.
+- Updates are deduplicated best-effort within a Worker isolate and each sender has a short cooldown. This is not durable exactly-once delivery: no database or persistent KV binding is used.
+- The webhook acknowledges updates with HTTP 200 after processing so Telegram does not repeatedly retry failed sends.
+- The public setup route has been removed after webhook registration; `/health` exposes only a generic health response.
+- Logs must not include message bodies, user details, bot tokens or webhook secrets.
+
+## Test and release
+
+Run `npm test` and `npm run check`. Unit tests cover public private-chat access, owner identity separation, group/bot filtering, update deduplication, sender cooldown, language detection, category classification, truthful listing status, admin refusal and callback menus.
+
+This code does not provide generative answers or live web research. A future AI inference or live-source integration requires a separately reviewed free-tier/cost, privacy and API-permission assessment, then explicit approval. Do not silently add a paid API or database.
