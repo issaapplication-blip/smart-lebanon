@@ -104,7 +104,7 @@ export function buildResponse(value = "", requestedLanguage) {
   const t = value.trim().toLowerCase();
   const copy = COPY[lang];
 
-  if (/^\/(start|help|menu)(?:@\w+)?(?:\s|$)/.test(t) || /^(مرحبا|أهلا|اهلا|hello|hi|salut|bonjour)\b?/.test(t)) {
+  if (/^\/(start|help|menu)(?:@\w+)?(?:\s|$)/.test(t) || /^(مرحبا|أهلا|اهلا|hello|hi|salut|bonjour)(?:\s|$|[!,.؟])/.test(t)) {
     return { text: copy.welcome + "\n\n" + copy.menu, reply_markup: menuKeyboard(lang) };
   }
   if (/^\/language\b/.test(t) || /^(اللغة|language|langue)$/.test(t)) {
