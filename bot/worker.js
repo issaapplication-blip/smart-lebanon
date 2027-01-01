@@ -1,5 +1,6 @@
 export const SITE_URL = "https://smart-lebanon.pages.dev/";
 export const OWNER_TELEGRAM_ID = "8274857640";
+export const APPROVED_GROUP_CHAT_ID = "-1005914427221";
 const UPDATE_DEDUPE_TTL_MS = 10 * 60 * 1000;
 const SENDER_COOLDOWN_MS = 1200;
 const MAX_TRACKED_UPDATES = 1000;
@@ -157,6 +158,16 @@ export function isPrivateCustomerUpdate(update) {
     Number.isInteger(message?.from?.id) && message.from.is_bot !== true);
 }
 
+export function isApprovedGroupUpdate(update) {
+  const message = update?.message;
+  return Boolean(
+    message?.chat?.type === "supergroup" &&
+    String(message.chat.id) === APPROVED_GROUP_CHAT_ID &&
+    Number.isInteger(message?.from?.id) &&
+    message.from.is_bot !== true
+  );
+}
+
 export function isOwnerGroupIdRequest(update) {
   const message = update?.message;
   return Boolean(
@@ -235,9 +246,9 @@ export default {
       }
       return new Response("OK");
     }
-    // Public assistant mode: answer private chats from real Telegram users.
-    // All other group/channel traffic is ignored until a single group is verified.
-    if (!isPrivateCustomerUpdate(update)) return new Response("OK");
+    // Answer private chats from all real users, plus exactly one verified SMART LEBANON supergroup.
+    const approvedGroup = isApprovedGroupUpdate(update);
+    if (!approvedGroup && !isPrivateCustomerUpdate(update)) return new Response("OK");
     if (!claimUpdateOnce(update.update_id)) return new Response("OK");
     if (isSenderRateLimited(message.from.id)) return new Response("OK");
     try {
@@ -248,7 +259,7 @@ export default {
         : { text: COPY.ar.textOnly, reply_markup: menuKeyboard("ar") };
       const sent = await telegram(env, "sendMessage", {
         chat_id: message.chat.id,
-        ...result,
+        ...(approvedGroup ? { text: result.text, reply_to_message_id: message.message_id } : result),
         disable_web_page_preview: true
       });
       if (!sent.ok) console.error("Telegram sendMessage failed with status", sent.status);
