@@ -121,7 +121,7 @@ export function buildResponse(value = "", requestedLanguage) {
     const chosen = t.slice(1, 3);
     return { text: COPY[chosen].welcome + "\n\n" + COPY[chosen].menu, reply_markup: menuKeyboard(chosen) };
   }
-  if (/^\\/(about|startabout)\\b/.test(t) || /^(about|à propos|a propos)$/.test(t) || /منصة|عن المنصة|about smart|what is smart lebanon|présentez smart lebanon/.test(t)) {
+  if (/^\/(about|startabout)\b/.test(t) || /^(about|à propos|a propos)$/.test(t) || /منصة|عن المنصة|about smart|what is smart lebanon|présentez smart lebanon/.test(t)) {
     return { text: copy.about, reply_markup: menuKeyboard(lang) };
   }
   if (/^\/(privacy)\b/.test(t) || /خصوصية|بياناتي|privacy|confidentialité|données personnelles/.test(t)) {
