@@ -83,6 +83,11 @@ test("topic classification recognises all five platform categories", () => {
   assert.equal(classifyTopic("كيف يعمل الذكاء الاصطناعي؟"), "digital");
   assert.equal(classifyTopic("I am looking for work in Beirut"), "jobs");
   assert.equal(classifyTopic("كيف يعمل البوت؟"), null);
+  assert.equal(classifyTopic("هل توجد وظائف على المنصة؟"), "jobs");
+  assert.match(buildResponse("هل توجد وظائف على المنصة؟", "ar").text, /لا توجد حاليًا إعلانات وظائف مباشرة/);
+  assert.match(buildResponse("ماذا تقدم المنصة؟", "ar").text, /SMART LEBANON منصة رقمية مستقلة/);
+  assert.match(buildResponse("What does the platform offer?", "en").text, /independent digital platform/);
+  assert.match(buildResponse("Que propose la plateforme ?", "fr").text, /plateforme numérique indépendante/);
   assert.deepEqual(classifyTopics("كيف أتحقق من عرض عمل؟"), ["jobs"]);
   assert.deepEqual(classifyTopics("Comment vérifier une offre d’emploi ?"), ["jobs"]);
   assert.deepEqual(classifyTopics("I received a job offer and a discount"), ["jobs", "offers"]);
