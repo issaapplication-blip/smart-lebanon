@@ -25,7 +25,7 @@ Hosted as a separate Cloudflare Pages project named `smart-lebanon`, connected t
 
 ## Agent skills
 
-Project skills are stored under `.agents/skills/<skill-name>/SKILL.md` and are available to compatible Codex workflows opened in this repository. The separate Telegram bot `@SmartLebanon_AssistantBot` runs on the isolated Cloudflare Worker documented in [Telegram assistant](docs/TELEGRAM-AGENT.md). The bot is currently a deterministic Arabic/English/French menu assistant, restricted to the owner's approved Telegram user ID; it is not a generative AI model and has no live listings or admin publishing permissions.
+Project skills are stored under `.agents/skills/<skill-name>/SKILL.md` and are available to compatible Codex workflows opened in this repository. The separate Telegram bot `@SmartLebanon_AssistantBot` runs on the isolated Cloudflare Worker documented in [Telegram assistant](docs/TELEGRAM-AGENT.md). It is a deterministic Arabic/English/French menu assistant open to private questions from all real Telegram users; group messages are ignored, and the bot has no live listings or admin publishing permissions.
 
 Read [Agent operating model](docs/AGENT-OPERATING-MODEL.md) and [Skill sources](docs/SKILLS-SOURCES.md) before extending the assistant or adding integrations.
 
