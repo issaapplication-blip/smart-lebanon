@@ -60,8 +60,8 @@ const TOPICS = ["jobs", "education", "services", "offers", "digital"];
 export function detectLanguage(value = "") {
   if (/[\u0600-\u06FF]/.test(value)) return "ar";
   if (/\b(bonjour|bonsoir|merci|emploi|formation|bourse|service|offre|réduction|rubrique|installer)\b/i.test(value)) return "fr";
-  return "en";
-}
+  if (/[A-Za-zÀ-ÿ]/.test(value)) return "en";
+  return "ar";
 
 export function menuKeyboard(lang = "ar") {
   const labels = {
