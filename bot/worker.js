@@ -137,7 +137,7 @@ export function buildResponse(value = "", requestedLanguage) {
     const chosen = t.slice(1, 3);
     return { text: COPY[chosen].welcome + "\n\n" + COPY[chosen].menu, reply_markup: menuKeyboard(chosen) };
   }
-  if (/^\/(about|startabout)\b/.test(t) || /^(about|à propos|a propos)$/.test(t) || /عن المنصة|ما هي المنصة|ما هي منصة|ماذا تقدم المنصة|شو بتقدم المنصة|ما الذي تقدمه المنصة|أقسام المنصة|خدمات المنصة|about smart|what is smart lebanon|what does (?:this )?platform offer|what services does smart lebanon provide|platform sections|présentez smart lebanon|que propose la plateforme|quels services.*plateforme|rubriques de la plateforme|qu['’]est-ce que smart lebanon/.test(t)) {
+  if (/^\/(about|startabout)\b/.test(t) || /^(about|à propos|a propos)$/.test(t) || /عن المنصة|ما هي المنصة|ما هي منصة|ماذا تقدم المنصة|شو بتقدم المنصة|ما الذي تقدمه المنصة|أقسام المنصة|خدمات المنصة|about smart|what is smart lebanon|what does (?:(?:this|the) )?platform offer|what services does smart lebanon provide|platform sections|présentez smart lebanon|que propose la plateforme|quels services.*plateforme|rubriques de la plateforme|qu['’]est-ce que smart lebanon/.test(t)) {
     return { text: copy.about, reply_markup: menuKeyboard(lang) };
   }
   if (/^\/(privacy)\b/.test(t) || /خصوصية|بياناتي|privacy|confidentialité|données personnelles/.test(t)) {
