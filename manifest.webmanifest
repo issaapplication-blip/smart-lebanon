@@ -1,0 +1,24 @@
+{
+  "id": "/",
+  "name": "SMART LEBANON",
+  "short_name": "SMART LB",
+  "description": "منصة رقمية للفرص والخدمات والمعلومات المفيدة للبنان والاغتراب اللبناني.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#f6f7f3",
+  "theme_color": "#12333a",
+  "categories": ["business", "education", "news"],
+  "icons": [
+    {
+      "src": "/assets/brand/smart-lebanon-mark.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

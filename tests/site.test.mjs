@@ -5,6 +5,8 @@ import vm from 'node:vm';
 
 const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
 const app = await readFile(new URL('../app.js', import.meta.url), 'utf8');
+const manifest = JSON.parse(await readFile(new URL('../manifest.webmanifest', import.meta.url), 'utf8'));
+const serviceWorker = await readFile(new URL('../service-worker.js', import.meta.url), 'utf8');
 
  test('homepage exposes semantic navigation and primary discovery controls', () => {
   assert.match(html, /<nav[\s>]/i);
@@ -54,5 +56,29 @@ test('all project operating skills are included', async () => {
     const content = await readFile(new URL(`../.agents/skills/${dir}/SKILL.md`, import.meta.url), 'utf8');
     assert.match(content, /^---\nname:/);
     assert.ok(content.length > 500, `${dir} should contain actionable instructions`);
+  }
+});
+
+
+test('PWA installation is wired with a valid standalone manifest and offline shell', () => {
+  assert.match(html, /rel="manifest" href="manifest\.webmanifest"/);
+  assert.match(html, /id="install-app"/);
+  assert.match(app, /beforeinstallprompt/);
+  assert.match(app, /appinstalled/);
+  assert.match(app, /serviceWorker\.register\('\/service-worker\.js'\)/);
+  assert.equal(manifest.start_url, '/');
+  assert.equal(manifest.scope, '/');
+  assert.equal(manifest.display, 'standalone');
+  assert.ok(manifest.icons.some((icon) => icon.src === '/assets/brand/smart-lebanon-mark.svg'));
+  assert.match(serviceWorker, /addAll\(APP_SHELL\)/);
+  assert.match(serviceWorker, /request\.mode === 'navigate'/);
+});
+
+test('PWA installation guidance is translated in all launch languages', () => {
+  const match = app.match(/const translations = (\{[\s\S]*?\n\});/);
+  const dictionaries = vm.runInNewContext(`(${match[1]})`);
+  for (const locale of ['ar', 'en', 'fr']) {
+    assert.ok(dictionaries[locale].installApp, `${locale} install button label`);
+    assert.ok(dictionaries[locale].installHelp, `${locale} install guidance`);
   }
 });
