@@ -13,7 +13,7 @@
 
 The bot is a deterministic, menu-driven information assistant, not a generative AI model. It supports Arabic, English and French; identifies the five platform categories; provides platform/install/privacy guidance; and refuses administrative publishing or website changes.
 
-The knowledge is aligned with the published platform edition. The current site contains editorial guidance, not verified live job, scholarship, institution or offer listings. The bot must state this rather than inventing current opportunities, prices, providers, contact details or deadlines.
+The knowledge is aligned with the published platform edition. The current site contains editorial guidance, not verified live job, scholarship, institution or offer listings. The bot must state this rather than inventing current opportunities, prices, providers, contact details or deadlines. It can explain a small set of stable general concepts (including a basic explanation of AI) and can combine answers when a user asks about more than one supported category.
 
 ## Authority and data boundaries
 
