@@ -6,7 +6,8 @@ import {
   detectLanguage,
   classifyTopic,
   buildResponse,
-  buildCallbackResponse,
+  menuKeyboard,
+  languageKeyboard,
   isAuthorizedUpdate
 } from "../bot/worker.js";
 
@@ -18,8 +19,7 @@ test("authorization allows only the approved Telegram user", () => {
   assert.equal(OWNER_TELEGRAM_ID, "8274857640");
   assert.equal(isAuthorizedUpdate({ message: { from: { id: 8274857640 } } }), true);
   assert.equal(isAuthorizedUpdate({ message: { from: { id: 761945879 } } }), false);
-  assert.equal(isAuthorizedUpdate({ callback_query: { from: { id: 8274857640 } } }), true);
-  assert.equal(isAuthorizedUpdate({ callback_query: { from: { id: 81506299 } } }), false);
+  assert.equal(isAuthorizedUpdate({ callback_query: { from: { id: 8274857640 } } }), false);
 });
 
 test("language detection supports Arabic, English and French", () => {
@@ -28,6 +28,8 @@ test("language detection supports Arabic, English and French", () => {
   assert.equal(detectLanguage("Bonjour, je cherche un emploi"), "fr");
   assert.equal(detectLanguage("Bienvenue dans l’assistant SMART LEBANON"), "fr");
   assert.equal(detectLanguage("/start"), "ar");
+  assert.match(buildResponse("Français").text, /Bienvenue/);
+  assert.match(buildResponse("English").text, /Welcome/);
 });
 
 test("the default /start greeting is Arabic for the Lebanon-first deployment", () => {
@@ -55,7 +57,8 @@ test("administrative publication requests are refused", () => {
   assert.match(buildResponse("publish a listing", "en").text, /do not have permission/);
 });
 
-test("language and topic callbacks return safe menus", () => {
-  assert.match(buildCallbackResponse("topic:education", "ar").text, /لا تعرض النسخة الحالية منحًا/);
-  assert.match(buildCallbackResponse("lang:fr", "ar").text, /Bienvenue/);
+test("reply keyboards expose category and language choices", () => {
+  assert.equal(menuKeyboard("ar").keyboard.length, 5);
+  assert.equal(menuKeyboard("en").keyboard[0][0].text, "Jobs");
+  assert.equal(languageKeyboard().keyboard[0][2].text, "Français");
 });
