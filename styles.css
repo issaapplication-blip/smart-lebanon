@@ -32,7 +32,7 @@ html[dir="ltr"] .category-arrow{inset-inline-end:18px}html[dir="ltr"] .hero h1,h
 .brand-copy strong{font-size:17px;letter-spacing:.14em}
 .brand-copy small{font-size:9px;letter-spacing:.32em;color:#647a77}
 .main-nav a{position:relative;padding-block:9px}
-.main-nav a::after{content:"";position:absolute;inset-inline:0;bottom:2px;height:2px;background:var(--cedar);transform:scaleX(0);transform-origin:inline-start;transition:transform .22s ease}
+.main-nav a::after{content:"";position:absolute;inset-inline:0;bottom:2px;height:2px;background:var(--cedar);transform:scaleX(0);transform-origin:center;transition:transform .22s ease}
 .main-nav a:hover::after,.main-nav a:focus-visible::after{transform:scaleX(1)}
 .button{min-height:46px;letter-spacing:.005em}
 .button-dark{background:var(--ink)}
