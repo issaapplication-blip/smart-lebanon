@@ -94,8 +94,8 @@ export function languageKeyboard() {
 
 export function classifyTopic(value = "") {
   const t = value.toLowerCase();
-  if (/وظائف|وظيف|عمل|توظيف|job|career|vacan|employment|emploi|recrut/.test(t)) return "jobs";
-  if (/تعليم|منح|دور|جامعة|دراس|scholar|educat|course|study|formation|bourse|étude/.test(t)) return "education";
+  if (/وظائف|وظيف|عمل|توظيف|travail|poste|stage|job|career|vacan|employment|emploi|recrut/.test(t)) return "jobs";
+  if (/تعليم|منح|دور|جامعة|دراس|scholar|educat|course|study|formation|bourse|étude|cours/.test(t)) return "education";
   if (/خدم|مؤسس|شركة|دليل|service|institution|local|annuaire/.test(t)) return "services";
   if (/عرض|حسم|خصم|تنزيل|discount|offer|promotion|réduction|promo/.test(t)) return "offers";
   if (/أدوات|أداة|رقمي|ذكاء|اصطناعي|تقني|tool|digital|artificial intelligence|\\bai\\b|outil|numérique|intelligence artificielle/.test(t)) return "digital";
