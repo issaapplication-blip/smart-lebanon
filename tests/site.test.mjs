@@ -90,3 +90,14 @@ test('PWA installation guidance is translated in all launch languages', () => {
     assert.ok(dictionaries[locale].installHelp, `${locale} install guidance`);
   }
 });
+
+
+test('discovery controls provide purposeful motion and respect reduced-motion preferences', async () => {
+  const css = await readFile(new URL('../styles.css', import.meta.url), 'utf8');
+  assert.match(css, /--motion-fast:/);
+  assert.match(css, /\.category-card:hover::after/);
+  assert.match(css, /\.mini-card:hover span/);
+  assert.match(css, /\.button:hover::after/);
+  assert.match(css, /@media\s*\(prefers-reduced-motion:\s*reduce\)/);
+  assert.match(css, /transition:\s*none!important/);
+});
