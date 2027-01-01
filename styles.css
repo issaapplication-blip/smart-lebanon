@@ -256,3 +256,93 @@ body{background:var(--paper);color:#102d25}
   .mini-card span{width:23px;height:23px;flex-basis:23px}
   .mini-card small{font-size:9px}
 }
+
+
+/* Premium discovery panel: stable grid, balanced spacing, no floating overlap. */
+.hero-visual{
+  min-height:0;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-content:center;
+  align-items:stretch;
+  gap:14px;
+  padding:34px 0 8px;
+}
+.visual-topline{
+  position:static;
+  grid-column:1/-1;
+  inset:auto;
+  width:100%;
+  padding:0 2px 2px;
+  font-size:11px;
+  letter-spacing:.08em;
+}
+.visual-panel{
+  grid-column:1/-1;
+  width:100%;
+  max-width:520px;
+  justify-self:center;
+  padding:clamp(20px,3vw,30px);
+  border-radius:26px;
+  transform:none;
+  box-shadow:0 24px 64px rgba(0,0,0,.24);
+}
+.panel-heading{font-size:12px}
+.panel-symbol{font-size:25px}
+.visual-route{margin:24px 0 7px}
+.route-node{width:44px;height:44px}
+.route-labels{font-size:10px;margin-bottom:20px}
+.mini-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.mini-card{
+  min-width:0;
+  min-height:58px;
+  padding:12px 14px;
+  gap:11px;
+  border:1px solid rgba(255,255,255,.09);
+  border-radius:14px;
+  transition:background .2s ease,border-color .2s ease,transform .2s ease;
+}
+.mini-card:hover{
+  background:rgba(255,255,255,.13);
+  border-color:rgba(168,217,195,.32);
+  transform:translateY(-2px);
+}
+.mini-card span{flex:0 0 30px;width:30px;height:30px;border-radius:9px}
+.mini-card small{font-size:12px;font-weight:750;line-height:1.45}
+.floating-card{
+  position:static;
+  inset:auto;
+  width:100%;
+  min-width:0;
+  min-height:68px;
+  padding:12px 14px;
+  gap:10px;
+  border:1px solid rgba(12,46,37,.08);
+  border-radius:15px;
+  box-shadow:0 12px 28px rgba(0,0,0,.12);
+}
+.floating-card b{font-size:11px;line-height:1.5}
+.floating-card small{font-size:10px;line-height:1.5}
+.float-icon{flex:0 0 32px;width:32px;height:32px}
+@media(max-width:760px){
+  .hero-visual{gap:10px;padding:24px 0 0}
+  .visual-topline{font-size:10px}
+  .visual-panel{padding:19px;border-radius:21px}
+  .visual-route{margin-top:20px}
+  .mini-grid{gap:8px}
+  .mini-card{min-height:56px;padding:10px;gap:8px}
+  .mini-card small{font-size:11px}
+  .floating-card{min-height:64px;padding:10px;gap:8px}
+  .floating-card b{font-size:10px}
+  .floating-card small{font-size:9px}
+  .float-icon{flex-basis:29px;width:29px;height:29px}
+}
+@media(max-width:360px){
+  .hero-visual{gap:8px}
+  .visual-panel{padding:15px}
+  .mini-card{padding:9px 7px;gap:6px}
+  .mini-card span{flex-basis:25px;width:25px;height:25px}
+  .mini-card small{font-size:10px}
+  .floating-card{padding:9px 7px;gap:6px}
+  .float-icon{flex-basis:25px;width:25px;height:25px}
+}
