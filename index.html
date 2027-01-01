@@ -9,6 +9,7 @@
   <meta property="og:description" content="منصة رقمية تجمع الفرص والخدمات والمعلومات المفيدة للبنان والاغتراب اللبناني.">
   <title>SMART LEBANON | لبنان أذكى، فرص أقرب</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
 </head>
@@ -56,8 +57,10 @@
           <p class="hero-lead" data-i18n="heroLead">مساحة رقمية واحدة لاكتشاف فرص العمل، التعليم، الخدمات، والعروض الموثوقة — في لبنان وبين مجتمعات الاغتراب.</p>
           <div class="hero-actions">
             <a class="button button-accent" href="#explore"><span data-i18n="exploreNow">اكتشف المنصة</span><span aria-hidden="true">↗</span></a>
+            <button class="button button-install" id="install-app" type="button"><span data-i18n="installApp">ثبّت التطبيق</span><span aria-hidden="true">↓</span></button>
             <a class="text-link" href="#about" data-i18n="howItWorks">كيف تعمل المنصة؟</a>
           </div>
+          <p class="install-help" id="install-help" role="status" aria-live="polite" hidden></p>
           <div class="hero-note"><span class="note-icon" aria-hidden="true">✓</span><span data-i18n="trustNote">معلومات واضحة، مصادر قابلة للتحقق، ولا وعود غير مؤكدة.</span></div>
         </div>
         <div class="hero-visual" aria-label="Platform categories illustration">
