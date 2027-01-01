@@ -88,7 +88,7 @@ test("the bot never invents live listings or discounts", () => {
   const jobs = buildResponse("أحدث الوظائف", "ar").text;
   const offers = buildResponse("current discounts", "en").text;
   assert.match(jobs, /لا توجد حاليًا إعلانات وظائف مباشرة منشورة ومتحقق منها/);
-  assert.match(offers, /does not publish verified live commercial offers/);
+  assert.match(offers, /there are currently no verified live offers published/);
 });
 
 test("administrative publication requests are refused", () => {
