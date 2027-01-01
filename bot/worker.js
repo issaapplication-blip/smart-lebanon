@@ -215,7 +215,7 @@ export default {
     if (isSenderRateLimited(message.from.id)) return new Response("OK");
     try {
       const result = typeof message.text === "string"
-        ? (isOwnerUpdate(update) && /^\\/admin(?:@\\w+)?(?:\\s|$)/i.test(message.text.trim())
+        ? (isOwnerUpdate(update) && (message.text.trim() === "/admin" || message.text.trim().startsWith("/admin@"))
           ? { text: "تم التحقق من حساب المالك. وضع البوت الحالي للردود العامة فقط؛ لا توجد أوامر نشر أو تعديل مفعّلة.", reply_markup: menuKeyboard("ar") }
           : buildResponse(message.text.slice(0, 3000)))
         : { text: COPY.ar.textOnly, reply_markup: menuKeyboard("ar") };
