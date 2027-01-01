@@ -39,7 +39,7 @@ test("topic classification recognises all five platform categories", () => {
 test("the bot never invents live listings or discounts", () => {
   const jobs = buildResponse("أحدث الوظائف", "ar").text;
   const offers = buildResponse("current discounts", "en").text;
-  assert.match(jobs, /لا تعرض النسخة الحالية من المنصة إعلانات توظيف مباشرة مؤكدة بعد/);
+  assert.match(jobs, /النسخة الحالية من المنصة لا تعرض إعلانات توظيف مباشرة مؤكدة بعد/);
   assert.match(offers, /does not publish verified live commercial offers/);
 });
 
