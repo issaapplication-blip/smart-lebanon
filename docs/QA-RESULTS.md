@@ -1,56 +1,28 @@
-# SMART LEBANON MVP — Verification Results
+# SMART LEBANON — Verification Record
 
-## Automated checks
+## Baseline production evidence (existing main branch)
+- Existing static site uses HTML, CSS, and vanilla JavaScript with no runtime backend, account system, payment flow, analytics, or external API dependency.
+- The independent Cloudflare Pages project is `smart-lebanon`, connected to `issaapplication-blip/smart-lebanon` on `main`.
+- Existing production URL: https://smart-lebanon.pages.dev/
+- Historical deployment and manual-QA limitations are documented in [DEPLOYMENT-READINESS.md](DEPLOYMENT-READINESS.md).
 
-- `npm test` — PASS (6/6 tests).
-- `npm run check` — PASS, including `node --check app.js` and all 6 tests.
-- GitHub Actions workflow `Project quality checks` — PASS on deployed commit `66258ead9862c96c4f47c2a795c0464046aeef01`.
-- Translation-key coverage for Arabic, English, and French — PASS.
-- Fifteen project agent-skill files detected — PASS (five foundation + ten commercial skills).
-- Runtime network references in HTML/CSS/JS — none found.
-- Runtime `fetch()` calls — none found.
-- Five discovery categories and three editorial starter guides detected.
-- Credential-pattern scan of runtime HTML/JS — no credentials or contact endpoints found.
+## Core skills update — feature branch
+- Added seven project-local skills: security governance, research sourcing, data quality, financial calculations, agent/bot workflows, API integration, and Playwright QA.
+- Existing 20 skills are retained; expected total is 27.
+- Updated `AGENTS.md` to route Codex tasks to the relevant skills and to state clearly that skills are instructions, not live credentials or integrations.
+- Updated README and skills provenance documentation.
+- Updated automated inventory test to require all 27 skill directories and all seven new core skill names.
+- No application HTML/CSS/JavaScript, PWA behavior, production URLs, Cloudflare configuration, or secrets were changed.
+- No external dependency, paid service, database, analytics, API endpoint, or runtime was introduced.
 
-## Static serving and production deployment
+## Verification status
+- GitHub Actions validation for this feature branch: pending until the branch commit and PR workflow complete.
+- Local `npm test` and `npm run check`: not run in this environment.
+- Browser/Playwright checks: not run. Playwright is documented as an optional QA workflow but is not installed as a dependency.
+- Production deployment: not requested or performed as part of this skills-only change.
+- Manual review of each skill's frontmatter and content was performed through the repository API; automated tests remain the release gate.
 
-- Local HTTP server returned HTTP 200 for `/`, `/index.html`, `/styles.css`, `/app.js`, and `/favicon.svg`.
-- Cloudflare API confirms the independent `smart-lebanon` Pages project is connected to `issaapplication-blip/smart-lebanon` on `main`.
-- Production deployment `82ee7529-ffb5-4a3e-8cfe-9da6f83e7e9b` completed successfully for commit `66258ead9862c96c4f47c2a795c0464046aeef01`.
-- Assigned production hostname: https://smart-lebanon.pages.dev/
-
-The browser inspection service was unavailable because its account had insufficient credits, and the execution container could not resolve external DNS. Therefore the public URL's visual appearance, browser console, and interactive behavior have not been independently inspected in this run.
-
-## Accessibility review notes
-
-Key foreground/background pairs were checked against WCAG contrast calculations and the muted text colors were darkened where the initial values fell below 4.5:1. This is a limited color-pair check, not a full WCAG audit or conformance claim.
-
-Semantic navigation, a skip link, labels for search/language controls, visible focus styling, mobile menu state, and reduced-motion CSS are included. Screen-reader testing and manual keyboard testing remain outstanding.
-
-## Repository and isolation
-
-- Source files, project-local skills, release guide, and CI workflow are committed to the independent GitHub repository `issaapplication-blip/smart-lebanon` on branch `main`.
-- The verified repository tree contains 20 files, excluding directory entries.
-- GitHub Actions uses read-only repository permission and does not deploy the website or access Cloudflare credentials.
-- SMART LEBANON uses its own Cloudflare Pages project and assigned `pages.dev` hostname.
-- No RAFIQ repository, service, production URL, database, Worker, or secret was changed.
-
-## Content status
-
-This is an initial platform edition, not a live directory of verified jobs, scholarships, offers, or institutions. No specific listings are presented as verified. Real opportunities must be added only after recording their source and review/expiry details.
-
-## Release status
-
-The repository, automated checks, and Cloudflare production deployment are in place. Manual visual, interaction, keyboard, screen-reader, and cross-device checks remain outstanding; do not claim full browser QA or WCAG conformance until those checks are completed.
-
-
-## Frontend design update — pull request branch
-
-- Added five original UI skills: frontend art direction, design system, UI components, responsive motion, and visual QA.
-- Added a custom local cedar-inspired SVG brand mark and `DESIGN.md` design-system documentation.
-- Updated the brand palette, header/wordmark, hero surface, category tiles, editorial cards, buttons, focus styling, and motion behavior in the existing CSS.
-- Updated automated inventory expectation from 15 to 20 project skills and added brand-asset/mobile-menu assertions.
-- No frameworks, external fonts, animation packages, paid services, APIs, tracking, or data storage were added.
-- Automated CI result for this latest branch revision: pending/unavailable at the time of this note.
-- Browser-rendered desktop/mobile visual verification: not yet completed. Source-level changes must not be represented as a completed visual QA pass.
-- Production deployment: not yet performed; changes remain on the feature branch until checks and merge.
+## Safety and scope
+- All new workflows require source traceability, privacy minimisation, owner approval for external side effects, and no invented listings or commercial values.
+- Telegram is documented as a future separate channel/group/bot setup. No Telegram bot, group, channel, token, webhook, or external messaging integration has been created or connected.
+- No RAFIQ repository, domain, service, account, worker, database, secret, or phone number was accessed or modified.
