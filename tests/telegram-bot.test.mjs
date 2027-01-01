@@ -11,6 +11,7 @@ import {
   isOwnerUpdate,
   isPrivateCustomerUpdate,
   isOwnerGroupIdRequest,
+  isApprovedGroupUpdate,
   claimUpdateOnce,
   isSenderRateLimited
 } from "../bot/worker.js";
@@ -31,6 +32,10 @@ test("all real users can use private bot chats; owner identity stays separate", 
   assert.equal(isOwnerGroupIdRequest({ message: { chat: { type: "supergroup", id: -100123 }, from: { id: 8274857640 }, text: "/groupid@SmartLebanon_AssistantBot" } }), true);
   assert.equal(isOwnerGroupIdRequest({ message: { chat: { type: "group", id: -123 }, from: { id: 761945879 }, text: "/groupid" } }), false);
   assert.equal(isOwnerGroupIdRequest({ message: { chat: { type: "private", id: 8274857640 }, from: { id: 8274857640 }, text: "/groupid" } }), false);
+  assert.equal(isApprovedGroupUpdate({ message: { chat: { type: "supergroup", id: -1005914427221 }, from: { id: 761945879 } } }), true);
+  assert.equal(isApprovedGroupUpdate({ message: { chat: { type: "supergroup", id: -1009999999999 }, from: { id: 761945879 } } }), false);
+  assert.equal(isApprovedGroupUpdate({ message: { chat: { type: "group", id: -1005914427221 }, from: { id: 761945879 } } }), false);
+  assert.equal(isApprovedGroupUpdate({ message: { chat: { type: "supergroup", id: -1005914427221 }, from: { id: 761945879, is_bot: true } } }), false);
 });
 
 test("webhook updates are deduplicated and senders have a short cooldown", () => {
