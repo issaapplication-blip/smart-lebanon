@@ -137,7 +137,7 @@ export function buildResponse(value = "", requestedLanguage) {
   if (/^\/(admin|publish|delete)\b/.test(t) || /انشر|نشر إعلان|احذف إعلان|عدّل الموقع|تعديل الموقع|publish|delete listing|edit website|publier|supprimer une annonce|modifier le site/.test(t)) {
     return { text: copy.approval, reply_markup: menuKeyboard(lang) };
   }
-  if (/تقديم|أرسل إعلان|إضافة فرصة|submit|add a listing|send an opportunity|soumettre|ajouter une annonce/.test(t)) {
+  if (/تقديم إعلان|تقديم فرصة|أرسل إعلان|إضافة فرصة|إضافة إعلان|submit (?:a|an) (?:listing|opportunity|offer)|add (?:a|an) listing|send (?:a|an) opportunity|soumettre (?:une|un) annonce|ajouter (?:une|un) annonce/.test(t)) {
     return { text: copy.submit, reply_markup: menuKeyboard(lang) };
   }
   if (/تثبيت|ثبت التطبيق|install|add to home|installer/.test(t)) {
