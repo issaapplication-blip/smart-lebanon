@@ -11,7 +11,8 @@ const app = await readFile(new URL('../app.js', import.meta.url), 'utf8');
   assert.match(html, /id="search-input"/);
   assert.match(html, /id="category-grid"/);
   assert.match(html, /id="language-switcher"/);
-  assert.match(html, /assets\\/brand\\/smart-lebanon-mark\\.svg/);\n  assert.match(html, /id="menu-toggle"/);
+  assert.match(html, /assets\\/brand\\/smart-lebanon-mark\\.svg/);
+  assert.match(html, /id="menu-toggle"/);
 });
 
 test('all three launch languages are represented and switchable', () => {
