@@ -78,6 +78,16 @@ test("generic technical test messages are not misclassified as digital-tool requ
   assert.match(buildResponse("اختبار تقني: هل يعمل البوت؟", "ar").text, /لم أفهم المقصود بدقة/);
 });
 
+test("job and scholarship application questions do not trigger listing-submission guidance", () => {
+  const job = buildResponse("أبحث عن وظيفة في بيروت، ما الذي يجب أن أتحقق منه قبل التقديم؟", "ar").text;
+  const scholarship = buildResponse("How do I apply for a scholarship?", "en").text;
+  assert.match(job, /الموقع الرسمي للشركة/);
+  assert.doesNotMatch(job, /لا يوجد في النسخة المنشورة حاليًا نموذج تقديم/);
+  assert.match(scholarship, /verify eligibility/);
+  assert.doesNotMatch(scholarship, /no published submission form/);
+  assert.match(buildResponse("أريد تقديم إعلان وظيفة", "ar").text, /لا يوجد في النسخة المنشورة حاليًا نموذج تقديم/);
+});
+
 test("the bot gives actionable, platform-aligned guidance without claiming live listings", () => {
   assert.match(buildResponse("كيف أتحقق من عرض عمل؟", "ar").text, /الموقع الرسمي للشركة/);
   assert.match(buildResponse("How do I verify a scholarship?", "en").text, /eligibility, accepted countries/);
