@@ -72,24 +72,25 @@ export function menuKeyboard(lang = "ar") {
     en: ["Jobs", "Education", "Services", "Offers", "Digital tools", "About", "Install", "Privacy", "Language"],
     fr: ["Emploi", "Éducation", "Services", "Offres", "Outils numériques", "À propos", "Installer", "Confidentialité", "Langue"]
   }[lang];
-  const keys = [...TOPICS, "about", "install", "privacy", "language"];
   return {
-    inline_keyboard: [
-      keys.slice(0, 2).map((key, i) => ({ text: labels[i], callback_data: "topic:" + key })),
-      keys.slice(2, 4).map((key, i) => ({ text: labels[i + 2], callback_data: "topic:" + key })),
-      [{ text: labels[4], callback_data: "topic:digital" }, { text: labels[5], callback_data: "topic:about" }],
-      [{ text: labels[6], callback_data: "topic:install" }, { text: labels[7], callback_data: "topic:privacy" }],
-      [{ text: labels[8], callback_data: "language" }]
-    ]
+    keyboard: [
+      [{ text: labels[0] }, { text: labels[1] }],
+      [{ text: labels[2] }, { text: labels[3] }],
+      [{ text: labels[4] }, { text: labels[5] }],
+      [{ text: labels[6] }, { text: labels[7] }],
+      [{ text: labels[8] }]
+    ],
+    resize_keyboard: true,
+    is_persistent: true
   };
 }
 
 export function languageKeyboard() {
-  return { inline_keyboard: [[
-    { text: "العربية", callback_data: "lang:ar" },
-    { text: "English", callback_data: "lang:en" },
-    { text: "Français", callback_data: "lang:fr" }
-  ]] };
+  return {
+    keyboard: [[{ text: "العربية" }, { text: "English" }, { text: "Français" }]],
+    resize_keyboard: true,
+    one_time_keyboard: true
+  };
 }
 
 export function classifyTopic(value = "") {
@@ -97,7 +98,7 @@ export function classifyTopic(value = "") {
   if (/وظائف|وظيف|عمل|توظيف|travail|poste|stage|job|career|vacan|employment|emploi|recrut/.test(t)) return "jobs";
   if (/تعليم|منح|دور|جامعة|دراس|scholar|educat|course|study|formation|bourse|étude|cours/.test(t)) return "education";
   if (/خدم|مؤسس|شركة|دليل|service|institution|local|annuaire/.test(t)) return "services";
-  if (/عرض|حسم|خصم|تنزيل|discount|offer|promotion|réduction|promo/.test(t)) return "offers";
+  if (/عرض|عروض|حسم|خصم|تنزيل|discount|offer|promotion|réduction|promo|offre/.test(t)) return "offers";
   if (/أدوات|أداة|رقمي|ذكاء|اصطناعي|تقني|tool|digital|artificial intelligence|\\bai\\b|outil|numérique|intelligence artificielle/.test(t)) return "digital";
   return null;
 }
@@ -137,24 +138,8 @@ export function buildResponse(value = "", requestedLanguage) {
   return { text: copy.fallback + "\n\n" + copy.menu, reply_markup: menuKeyboard(lang) };
 }
 
-export function buildCallbackResponse(data = "", lang = "ar") {
-  if (data === "language") return { text: COPY[lang].language, reply_markup: languageKeyboard() };
-  if (data.startsWith("lang:")) {
-    const next = data.slice(5);
-    const selected = COPY[next] ? next : lang;
-    return { text: COPY[selected].welcome + "\n\n" + COPY[selected].menu, reply_markup: menuKeyboard(selected) };
-  }
-  if (data.startsWith("topic:")) {
-    const topic = data.slice(6);
-    if (topic === "about" || topic === "install" || topic === "privacy" || TOPICS.includes(topic)) {
-      return { text: COPY[lang][topic], reply_markup: menuKeyboard(lang) };
-    }
-  }
-  return { text: COPY[lang].fallback, reply_markup: menuKeyboard(lang) };
-}
-
 export function isAuthorizedUpdate(update) {
-  const sender = update?.message?.from?.id ?? update?.callback_query?.from?.id;
+  const sender = update?.message?.from?.id;
   return String(sender ?? "") === OWNER_TELEGRAM_ID;
 }
 
@@ -184,16 +169,6 @@ export default {
     try { update = await request.json(); } catch { return new Response("Bad request", { status: 400 }); }
     if (!isAuthorizedUpdate(update)) return new Response("OK");
     try {
-      if (update.callback_query) {
-        const callback = update.callback_query;
-        await telegram(env, "answerCallbackQuery", { callback_query_id: callback.id });
-        const chatId = callback.message?.chat?.id;
-        if (chatId) {
-          const result = buildCallbackResponse(String(callback.data || ""), detectLanguage(callback.message?.text || ""));
-          await telegram(env, "sendMessage", { chat_id: chatId, ...result, disable_web_page_preview: true });
-        }
-        return new Response("OK");
-      }
       const message = update.message;
       if (!message?.chat) return new Response("OK");
       const result = typeof message.text === "string"
