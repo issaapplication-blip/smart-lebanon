@@ -21,11 +21,11 @@ Hosted as a separate Cloudflare Pages project named `smart-lebanon`, connected t
 - Editorial guidance cards with explicit disclosure that they are not live opportunities.
 - Trust rules for source verification, dates, and expired content.
 - **Twenty-seven project-local Codex operating skills** covering security governance, research sourcing, data quality, financial calculations, agent and bot workflows, API integration, Playwright QA, content verification, commercial operations, accessibility, SEO, and frontend design.
-- No accounts, payments, user-data storage, external analytics, API calls, or third-party runtime dependencies.
+- The website runtime has no accounts, payments, user-data storage, external analytics, API calls, or third-party runtime dependencies. The Telegram assistant is a separate Cloudflare Worker and does not add backend behavior to the Pages site.
 
 ## Agent skills
 
-Project skills are stored under `.agents/skills/<skill-name>/SKILL.md` and are available to compatible Codex workflows opened in this repository. They provide operating instructions; they do not by themselves create a running Telegram bot, grant API access, or connect external accounts.
+Project skills are stored under `.agents/skills/<skill-name>/SKILL.md` and are available to compatible Codex workflows opened in this repository. The separate Telegram bot `@SmartLebanon_AssistantBot` runs on the isolated Cloudflare Worker documented in [Telegram assistant](docs/TELEGRAM-AGENT.md). The bot is currently a deterministic Arabic/English/French menu assistant, restricted to the owner's approved Telegram user ID; it is not a generative AI model and has no live listings or admin publishing permissions.
 
 Read [Agent operating model](docs/AGENT-OPERATING-MODEL.md) and [Skill sources](docs/SKILLS-SOURCES.md) before extending the assistant or adding integrations.
 
