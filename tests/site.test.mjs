@@ -19,23 +19,23 @@ test('homepage exposes semantic navigation and primary discovery controls', () =
 
 test('all three launch languages are represented and switchable', () => {
   for (const locale of ['ar', 'en', 'fr']) assert.match(app, new RegExp(`\\\\b${locale}:`));
-  assert.match(app, /document\\.documentElement\\.dir/);
-  assert.match(app, /document\\.documentElement\\.lang/);
+  assert.match(app, /document\.documentElement\.dir/);
+  assert.match(app, /document\.documentElement\.lang/);
 });
 
 test('search filters editorial guide cards without external requests', () => {
-  assert.match(app, /\\.addEventListener\\(['"]input['"]/);
+  assert.match(app, /\.addEventListener\(['"]input['"]/);
   assert.match(html, /data-search/);
-  assert.doesNotMatch(app, /fetch\\s*\\(/);
+  assert.doesNotMatch(app, /fetch\s*\(/);
 });
 
 test('no invented real-world listings, contact channels, or backend credentials', () => {
   assert.match(html, /class="[^"]*demo-content/i);
-  assert.doesNotMatch(html + app, /api[_-]?key\\s*[:=]|secret\\s*[:=]|password\\s*[:=]|wa\\.me\\//i);
+  assert.doesNotMatch(html + app, /api[_-]?key\s*[:=]|secret\s*[:=]|password\s*[:=]|wa\.me\//i);
 });
 
 test('every translation key used by the page exists in Arabic, English, and French', () => {
-  const match = app.match(/const translations = (\\{[\\s\\S]*?\\n\\});/);
+  const match = app.match(/const translations = (\{[\s\S]*?\n\});/);
   assert.ok(match, 'translation dictionary is present');
   const dictionaries = vm.runInNewContext(`(${match[1]})`);
   const keys = [
@@ -61,29 +61,29 @@ test('all project operating skills are included and the core skill set is presen
     'smart-playwright-qa',
   ];
   for (const dir of skillDirs) {
-    const content = await readFile(new URL(`../.agents/skills/${dir}/SKILL.md`, import.meta.url), 'utf8');
-    assert.match(content, /^---\\nname:/);
-    assert.ok(content.length > 500, `${dir} should contain actionable instructions`);
+    const skill = await readFile(new URL(`../.agents/skills/${dir}/SKILL.md`, import.meta.url), 'utf8');
+    assert.match(skill, /^---\nname:/);
+    assert.ok(skill.length > 500, `${dir} should contain actionable instructions`);
   }
   for (const dir of required) assert.ok(skillDirs.includes(dir), `missing core skill: ${dir}`);
 });
 
 test('PWA installation is wired with a valid standalone manifest and offline shell', () => {
-  assert.match(html, /rel="manifest" href="manifest\\.webmanifest"/);
+  assert.match(html, /rel="manifest" href="manifest\.webmanifest"/);
   assert.match(html, /id="install-app"/);
   assert.match(app, /beforeinstallprompt/);
   assert.match(app, /appinstalled/);
-  assert.match(app, /serviceWorker\\.register\\('\/service-worker\\.js'\\)/);
+  assert.match(app, /serviceWorker\.register\('\/service-worker\.js'\)/);
   assert.equal(manifest.start_url, '/');
   assert.equal(manifest.scope, '/');
   assert.equal(manifest.display, 'standalone');
   assert.ok(manifest.icons.some((icon) => icon.src === '/assets/brand/smart-lebanon-mark.svg'));
-  assert.match(serviceWorker, /addAll\\(APP_SHELL\\)/);
-  assert.match(serviceWorker, /request\\.mode === 'navigate'/);
+  assert.match(serviceWorker, /addAll\(APP_SHELL\)/);
+  assert.match(serviceWorker, /request\.mode === 'navigate'/);
 });
 
 test('PWA installation guidance is translated in all launch languages', () => {
-  const match = app.match(/const translations = (\\{[\\s\\S]*?\\n\\});/);
+  const match = app.match(/const translations = (\{[\s\S]*?\n\});/);
   const dictionaries = vm.runInNewContext(`(${match[1]})`);
   for (const locale of ['ar', 'en', 'fr']) {
     assert.ok(dictionaries[locale].installApp, `${locale} install button label`);
