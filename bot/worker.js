@@ -109,7 +109,8 @@ export function classifyTopics(value = "") {
   if (/وظائ|وظيف|توظيف|عرض عمل|عرض وظيفي|إعلان وظيفة|اعلان وظيفة|فرص? عمل|أبحث عن عمل|ابحث عن عمل|عمل عن بعد|سوق العمل|بدي شغل|أريد شغل|اريد شغل|بدور على شغل|looking for work|find work|remote work|work from home|job opening|travail|poste|stage|job|career|vacan|employment|emploi|recrut/.test(t)) topics.push("jobs");
   if (/تعليم|منح|دور|جامعة|دراس|scholar|educat|éducation|course|study|formation|bourse|étude|cours/.test(t)) topics.push("education");
   if (/خدم|مؤسس|شركة|دليل|service|institution|local|annuaire/.test(t)) topics.push("services");
-  if (/عرض(?!\s*(?:عمل|وظيفي))|عروض(?!\s*(?:عمل|وظيفي))|حسم|خصم|تنزيل|discount|offer|promotion|réduction|promo|offre/.test(t)) topics.push("offers");
+  const commercialText = t.replace(/عرض\s+(?:عمل|(?:ال)?وظيف)|عروض\s+(?:عمل|(?:ال)?وظيف)|job offers?|offer (?:for|of) (?:a )?job|offer of employment|offres? d['’]emploi|offres? de travail/gi, " ");
+  if (/عرض(?!\s*(?:عمل|(?:ال)?وظيف))|عروض(?!\s*(?:عمل|(?:ال)?وظيف))|حسم|خصم|تنزيل|discount|offer|promotion|réduction|promo|offre/.test(commercialText)) topics.push("offers");
   if (/أدوات|أداة|رقمي|ذكاء|اصطناعي|تقنية المعلومات|تكنولوجيا|tool|digital|technology|artificial intelligence|\bai\b|outil|numérique|technologie|intelligence artificielle/.test(t)) topics.push("digital");
   return topics;
 }
