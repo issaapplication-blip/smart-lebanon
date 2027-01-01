@@ -157,6 +157,16 @@ export function isPrivateCustomerUpdate(update) {
     Number.isInteger(message?.from?.id) && message.from.is_bot !== true);
 }
 
+export function isOwnerGroupIdRequest(update) {
+  const message = update?.message;
+  return Boolean(
+    ["group", "supergroup"].includes(message?.chat?.type) &&
+    String(message?.from?.id ?? "") === OWNER_TELEGRAM_ID &&
+    typeof message?.text === "string" &&
+    /^\\/groupid(?:@\\w+)?(?:\\s|$)/i.test(message.text.trim())
+  );
+}
+
 // Best-effort deduplication within one Worker isolate; it is not durable storage.
 export function claimUpdateOnce(updateId, now = Date.now()) {
   if (!Number.isInteger(updateId)) return true;
@@ -207,10 +217,27 @@ export default {
 
     let update;
     try { update = await request.json(); } catch { return new Response("Bad request", { status: 400 }); }
+    const message = update?.message;
+    // A one-purpose owner-only diagnostic: report the current group ID privately.
+    // All other group/channel traffic remains ignored until the owner verifies the group.
+    if (isOwnerGroupIdRequest(update)) {
+      if (!claimUpdateOnce(update.update_id)) return new Response("OK");
+      try {
+        const group = message.chat;
+        const sent = await telegram(env, "sendMessage", {
+          chat_id: OWNER_TELEGRAM_ID,
+          text: "بيانات مجموعة SMART LEBANON للتحقق:\\nاسم المجموعة: " +
+            String(group.title || "غير متاح") + "\\nمعرّف المجموعة: " + String(group.id)
+        });
+        if (!sent.ok) console.error("Telegram group diagnostic DM failed with status", sent.status);
+      } catch (error) {
+        console.error("Telegram group diagnostic failed", error instanceof Error ? error.message : "unknown error");
+      }
+      return new Response("OK");
+    }
     // Public assistant mode: answer private chats from real Telegram users.
-    // Group/channel traffic is ignored to prevent accidental group-wide replies.
+    // All other group/channel traffic is ignored until a single group is verified.
     if (!isPrivateCustomerUpdate(update)) return new Response("OK");
-    const message = update.message;
     if (!claimUpdateOnce(update.update_id)) return new Response("OK");
     if (isSenderRateLimited(message.from.id)) return new Response("OK");
     try {
