@@ -67,7 +67,7 @@ export function detectLanguage(value = "") {
   const text = value.trim().toLowerCase();
   if (/^\/(start|help|menu|about|privacy)$/.test(text)) return "ar";
   if (/[\u0600-\u06FF]/.test(value)) return "ar";
-  if (/\b(bienvenue|plateforme|rubriques|choisissez|bonjour|bonsoir|merci|emploi|travail|formation|bourse|service|offre|réduction|rubrique|installer|langue|éducation|outils|confidentialité|annuaire)\b/i.test(value)) return "fr";
+  if (/[àâçéèêëîïôùûüÿœ]/i.test(value) || /\b(bienvenue|plateforme|rubriques|choisissez|bonjour|bonsoir|merci|emploi|travail|formation|bourse|service|offre|réduction|rubrique|installer|langue|éducation|outils|confidentialité|annuaire|comment|pourquoi|quand|où|vous|votre|vos|nous|je|cherche|chercher|trouver|besoin|avec|dans|pour|sur|une|des|les|est|suis|mon|ma|mes|quel|quelle|quels|quelles|faire|peux|pouvez)\b/i.test(value)) return "fr";
   if (/[A-Za-zÀ-ÿ]/.test(value)) return "en";
   return "ar";
 }
@@ -102,7 +102,7 @@ export function languageKeyboard() {
 export function classifyTopic(value = "") {
   const t = value.toLowerCase();
   if (/(اختبار|فحص|تجربة|technical test|test|check|ping|status|responding|response)/.test(t) && /(بوت|مساعد|منصة|موقع|ربط|استجابة|bot|assistant|platform|website|connection|respond)/.test(t)) return null;
-  if (/وظائف|وظيف|عمل|توظيف|travail|poste|stage|job|career|vacan|employment|emploi|recrut/.test(t)) return "jobs";
+  if (/وظيف|توظيف|فرص? عمل|أبحث عن عمل|ابحث عن عمل|عمل عن بعد|سوق العمل|بدي شغل|أريد شغل|اريد شغل|بدور على شغل|looking for work|find work|remote work|work from home|job opening|travail|poste|stage|job|career|vacan|employment|emploi|recrut/.test(t)) return "jobs";
   if (/تعليم|منح|دور|جامعة|دراس|scholar|educat|éducation|course|study|formation|bourse|étude|cours/.test(t)) return "education";
   if (/خدم|مؤسس|شركة|دليل|service|institution|local|annuaire/.test(t)) return "services";
   if (/عرض|عروض|حسم|خصم|تنزيل|discount|offer|promotion|réduction|promo|offre/.test(t)) return "offers";
@@ -193,6 +193,10 @@ export function claimUpdateOnce(updateId, now = Date.now()) {
   return true;
 }
 
+export function releaseUpdateClaim(updateId) {
+  if (Number.isInteger(updateId)) processedUpdates.delete(updateId);
+}
+
 export function isSenderRateLimited(senderId, now = Date.now()) {
   const key = String(senderId ?? "");
   if (!key) return true;
@@ -205,11 +209,41 @@ export function isSenderRateLimited(senderId, now = Date.now()) {
   return false;
 }
 
+export function releaseSenderRateLimit(senderId) {
+  const key = String(senderId ?? "");
+  if (key) senderLastReply.delete(key);
+}
+
+async function readLimitedBody(request, maxBytes) {
+  if (!request.body) return { text: "", tooLarge: false };
+  const reader = request.body.getReader();
+  const chunks = [];
+  let total = 0;
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    total += value.byteLength;
+    if (total > maxBytes) {
+      await reader.cancel();
+      return { text: "", tooLarge: true };
+    }
+    chunks.push(value);
+  }
+  const bytes = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return { text: new TextDecoder().decode(bytes), tooLarge: false };
+}
+
 async function telegram(env, method, payload) {
   const response = await fetch("https://api.telegram.org/bot" + env.TELEGRAM_BOT_TOKEN + "/" + method, {
     method: "POST",
     headers: { "content-type": "application/json" },
-    body: JSON.stringify(payload)
+    body: JSON.stringify(payload),
+    signal: AbortSignal.timeout(8000)
   });
   return response;
 }
@@ -227,11 +261,19 @@ export default {
     const length = Number(request.headers.get("content-length") || 0);
     if (length > 16384) return new Response("Payload too large", { status: 413 });
 
+    let rawBody;
+    try {
+      const body = await readLimitedBody(request, 16384);
+      if (body.tooLarge) return new Response("Payload too large", { status: 413 });
+      rawBody = body.text;
+    } catch {
+      return new Response("Bad request", { status: 400 });
+    }
     let update;
-    try { update = await request.json(); } catch { return new Response("Bad request", { status: 400 }); }
+    try { update = JSON.parse(rawBody); } catch { return new Response("Bad request", { status: 400 }); }
     const message = update?.message;
-    // A one-purpose owner-only diagnostic: report the current group ID privately.
-    // All other group/channel traffic remains ignored until the owner verifies the group.
+    // Legacy owner-only group-ID diagnostic; normal group traffic is accepted only
+    // for the single verified SMART LEBANON supergroup below.
     if (isOwnerGroupIdRequest(update)) {
       if (!claimUpdateOnce(update.update_id)) return new Response("OK");
       try {
@@ -241,9 +283,15 @@ export default {
           text: "بيانات مجموعة SMART LEBANON للتحقق:\nاسم المجموعة: " +
             String(group.title || "غير متاح") + "\nمعرّف المجموعة: " + String(group.id)
         });
-        if (!sent.ok) console.error("Telegram group diagnostic DM failed with status", sent.status);
+        if (!sent.ok) {
+          releaseUpdateClaim(update.update_id);
+          console.error("Telegram group diagnostic DM failed with status", sent.status);
+          return new Response("Telegram delivery failed", { status: 502 });
+        }
       } catch (error) {
+        releaseUpdateClaim(update.update_id);
         console.error("Telegram group diagnostic failed", error instanceof Error ? error.message : "unknown error");
+        return new Response("Telegram delivery failed", { status: 502 });
       }
       return new Response("OK");
     }
@@ -265,11 +313,18 @@ export default {
         ...(approvedGroup ? { text: result.text, reply_to_message_id: message.message_id } : result),
         disable_web_page_preview: true
       });
-      if (!sent.ok) console.error("Telegram sendMessage failed with status", sent.status);
+      if (!sent.ok) {
+        releaseUpdateClaim(update.update_id);
+        releaseSenderRateLimit(message.from.id);
+        console.error("Telegram sendMessage failed with status", sent.status);
+        return new Response("Telegram delivery failed", { status: 502 });
+      }
       return new Response("OK");
     } catch (error) {
+      releaseUpdateClaim(update.update_id);
+      releaseSenderRateLimit(message.from.id);
       console.error("Telegram update handling failed", error instanceof Error ? error.message : "unknown error");
-      return new Response("OK");
+      return new Response("Telegram delivery failed", { status: 502 });
     }
   }
 };
