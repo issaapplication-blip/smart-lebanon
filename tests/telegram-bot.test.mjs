@@ -5,6 +5,7 @@ import {
   OWNER_TELEGRAM_ID,
   detectLanguage,
   classifyTopic,
+  classifyTopics,
   buildResponse,
   menuKeyboard,
   languageKeyboard,
@@ -82,6 +83,10 @@ test("topic classification recognises all five platform categories", () => {
   assert.equal(classifyTopic("كيف يعمل الذكاء الاصطناعي؟"), "digital");
   assert.equal(classifyTopic("I am looking for work in Beirut"), "jobs");
   assert.equal(classifyTopic("كيف يعمل البوت؟"), null);
+  assert.deepEqual(classifyTopics("كيف يعمل الذكاء الاصطناعي؟ وهل توجد وظائف مؤكدة الآن؟"), ["jobs", "digital"]);
+  assert.match(buildResponse("كيف يعمل الذكاء الاصطناعي؟", "ar").text, /هو مجال من علوم الحاسوب/);
+  assert.match(buildResponse("How does AI work?", "en").text, /field of computing/);
+  assert.match(buildResponse("Comment fonctionne l’intelligence artificielle ?", "fr").text, /domaine informatique/);
 });
 
 test("generic technical test messages are not misclassified as digital-tool requests", () => {
@@ -104,6 +109,10 @@ test("job and scholarship application questions do not trigger listing-submissio
 
 test("the bot gives actionable, platform-aligned guidance without claiming live listings", () => {
   assert.match(buildResponse("كيف أتحقق من عرض عمل؟", "ar").text, /الموقع الرسمي للشركة/);
+  assert.doesNotMatch(buildResponse("كيف أتحقق من عرض عمل؟", "ar").text, /العروض والحسومات/);
+  const combined = buildResponse("كيف يعمل الذكاء الاصطناعي؟ وهل توجد وظائف مؤكدة الآن؟", "ar").text;
+  assert.match(combined, /الذكاء الاصطناعي هو مجال/);
+  assert.match(combined, /لا توجد حاليًا إعلانات وظائف مباشرة/);
   assert.match(buildResponse("How do I verify a scholarship?", "en").text, /eligibility, accepted countries/);
   assert.match(buildResponse("Comment vérifier une offre ?", "fr").text, /lien officiel/);
 });
