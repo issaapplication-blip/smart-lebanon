@@ -16,6 +16,7 @@ const COPY = {
     services: "الخدمات والمؤسسات: دليل المؤسسات والخدمات المحلية قيد الإعداد والتحقق، ولا أستطيع تأكيد جهة محددة غير منشورة على الموقع. يجب أن يتضمن أي إدراج موثوق اسم المؤسسة، ونوع الخدمة، والموقع، وقناة تواصل منشورة رسميًا، وتاريخ آخر مراجعة. " + SITE_URL,
     offers: "العروض والحسومات: لا توجد حاليًا عروض أو حسومات مباشرة منشورة ومتحقق منها على المنصة. لا تعتمد أي عرض قبل التأكد من الجهة المعلنة، والسعر أو نسبة الحسم، والشروط والاستثناءات، وتاريخ انتهاء الصلاحية، ورابط المصدر الرسمي. " + SITE_URL,
     digital: "الأدوات الرقمية والذكاء الاصطناعي: يوجد قسم مخصص للأدوات الرقمية ومصادر الذكاء الاصطناعي، لكن المحتوى التفصيلي والأدوات المحددة ما زالت قيد الإعداد والتحقق. لذلك لا أقدّم أسماء أدوات أو أسعارًا أو مزايا غير موثقة. " + SITE_URL,
+    aiBasics: "الذكاء الاصطناعي هو مجال من علوم الحاسوب يطوّر أنظمة تنفّذ مهامًا تتطلب عادةً قدرات بشرية مثل فهم اللغة والتعرّف إلى الأنماط. تعمل هذه الأنظمة عبر نماذج تتعلّم أنماطًا من البيانات ثم تستخدمها لتوليد توقعات أو إجابات؛ وقد تخطئ، لذلك يجب التحقق من المعلومات المهمة وعدم مشاركة بيانات حساسة.",
     install: "لتثبيت المنصة على الهاتف: افتح الموقع في المتصفح، ثم افتح قائمة المتصفح واختر «إضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق» إذا ظهر الخيار. " + SITE_URL,
     about: "SMART LEBANON منصة رقمية مستقلة للبنان والاغتراب، بلغات العربية والإنجليزية والفرنسية. أقسامها: الوظائف، التعليم، الخدمات، العروض، والأدوات الرقمية. " + SITE_URL,
     privacy: "هذا البوت لا ينشئ حسابًا أو قاعدة بيانات للمستخدمين ولا يطلب بيانات شخصية. المحادثة تبقى ضمن Telegram وفق إعدادات وسياسات Telegram؛ لا ترسل كلمات مرور أو مستندات حساسة هنا.",
@@ -33,6 +34,7 @@ const COPY = {
     services: "Services and institutions: the local directory is still being prepared and verified, so I cannot confirm a specific provider that is not published on the website. A reliable listing should include the institution name, service type, location, officially published contact channel and last-reviewed date. " + SITE_URL,
     offers: "Offers and discounts: there are currently no verified live offers published on the platform. Before relying on an offer, verify the provider, advertised price or discount, terms and exclusions, expiry date and official source link. " + SITE_URL,
     digital: "Digital tools and AI: the platform has a section for digital tools and AI resources, but its detailed content and specific tools are still being prepared and verified. I will not invent tool names, prices or features. " + SITE_URL,
+    aiBasics: "Artificial intelligence is a field of computing that builds systems for tasks such as understanding language and recognizing patterns. These systems learn patterns from data and use them to produce predictions or responses. They can be wrong, so verify important information and do not share sensitive data.",
     install: "To install the platform on your phone, open the website in your browser, open the browser menu, and choose “Add to Home Screen” or “Install app” if available. " + SITE_URL,
     about: "SMART LEBANON is an independent digital platform for Lebanon and the diaspora, in Arabic, English and French. Sections: jobs, education, services, offers and digital tools. " + SITE_URL,
     privacy: "This bot does not create user accounts or a user database and does not ask for personal data. The chat remains within Telegram under Telegram's settings and policies. Do not send passwords or sensitive documents here.",
@@ -50,6 +52,7 @@ const COPY = {
     services: "Services et institutions : l’annuaire local est encore en préparation et en cours de vérification. Je ne peux donc pas confirmer un prestataire qui n’est pas publié sur le site. Une fiche fiable doit indiquer le nom de l’établissement, le service, l’adresse, un contact officiellement publié et la date de dernière vérification. " + SITE_URL,
     offers: "Offres et réductions : aucune offre en direct et vérifiée n’est actuellement publiée sur la plateforme. Vérifiez le prestataire, le prix ou le taux de réduction, les conditions et exclusions, la date d’expiration et le lien officiel avant de vous fier à une offre. " + SITE_URL,
     digital: "Outils numériques et IA : la plateforme dispose d’une rubrique dédiée aux outils numériques et aux ressources d’IA, mais son contenu détaillé et les outils précis sont encore en préparation et en cours de vérification. Je n’inventerai pas de noms, de prix ou de fonctionnalités. " + SITE_URL,
+    aiBasics: "L’intelligence artificielle est un domaine informatique qui développe des systèmes capables de tâches telles que comprendre le langage et reconnaître des modèles. Ces systèmes apprennent des régularités à partir de données puis produisent des prédictions ou des réponses. Ils peuvent se tromper : vérifiez les informations importantes et ne partagez pas de données sensibles.",
     install: "Pour installer la plateforme sur votre téléphone, ouvrez le site dans votre navigateur, puis le menu du navigateur et choisissez « Ajouter à l’écran d’accueil » ou « Installer l’application » si cette option est proposée. " + SITE_URL,
     about: "SMART LEBANON est une plateforme numérique indépendante pour le Liban et sa diaspora, en arabe, anglais et français. Rubriques : emploi, éducation, services, offres et outils numériques. " + SITE_URL,
     privacy: "Ce bot ne crée pas de compte ni de base de données utilisateur et ne demande pas de données personnelles. La conversation reste dans Telegram selon les paramètres et politiques de Telegram. N’envoyez pas de mots de passe ni de documents sensibles ici.",
@@ -99,15 +102,20 @@ export function languageKeyboard() {
   };
 }
 
-export function classifyTopic(value = "") {
+export function classifyTopics(value = "") {
   const t = value.toLowerCase();
-  if (/(اختبار|فحص|تجربة|technical test|test|check|ping|status|responding|response)/.test(t) && /(بوت|مساعد|منصة|موقع|ربط|استجابة|bot|assistant|platform|website|connection|respond)/.test(t)) return null;
-  if (/وظائ|وظيف|توظيف|عرض عمل|عرض وظيفي|إعلان وظيفة|اعلان وظيفة|فرص? عمل|أبحث عن عمل|ابحث عن عمل|عمل عن بعد|سوق العمل|بدي شغل|أريد شغل|اريد شغل|بدور على شغل|looking for work|find work|remote work|work from home|job opening|travail|poste|stage|job|career|vacan|employment|emploi|recrut/.test(t)) return "jobs";
-  if (/تعليم|منح|دور|جامعة|دراس|scholar|educat|éducation|course|study|formation|bourse|étude|cours/.test(t)) return "education";
-  if (/خدم|مؤسس|شركة|دليل|service|institution|local|annuaire/.test(t)) return "services";
-  if (/عرض|عروض|حسم|خصم|تنزيل|discount|offer|promotion|réduction|promo|offre/.test(t)) return "offers";
-  if (/أدوات|أداة|رقمي|ذكاء|اصطناعي|تقنية المعلومات|تكنولوجيا|tool|digital|technology|artificial intelligence|\bai\b|outil|numérique|technologie|intelligence artificielle/.test(t)) return "digital";
-  return null;
+  if (/(اختبار|فحص|تجربة|technical test|test|check|ping|status|responding|response)/.test(t) && /(بوت|مساعد|منصة|موقع|ربط|استجابة|bot|assistant|platform|website|connection|respond)/.test(t)) return [];
+  const topics = [];
+  if (/وظائ|وظيف|توظيف|عرض عمل|عرض وظيفي|إعلان وظيفة|اعلان وظيفة|فرص? عمل|أبحث عن عمل|ابحث عن عمل|عمل عن بعد|سوق العمل|بدي شغل|أريد شغل|اريد شغل|بدور على شغل|looking for work|find work|remote work|work from home|job opening|travail|poste|stage|job|career|vacan|employment|emploi|recrut/.test(t)) topics.push("jobs");
+  if (/تعليم|منح|دور|جامعة|دراس|scholar|educat|éducation|course|study|formation|bourse|étude|cours/.test(t)) topics.push("education");
+  if (/خدم|مؤسس|شركة|دليل|service|institution|local|annuaire/.test(t)) topics.push("services");
+  if (/عرض(?!\s*(?:عمل|وظيفي))|عروض(?!\s*(?:عمل|وظيفي))|حسم|خصم|تنزيل|discount|offer|promotion|réduction|promo|offre/.test(t)) topics.push("offers");
+  if (/أدوات|أداة|رقمي|ذكاء|اصطناعي|تقنية المعلومات|تكنولوجيا|tool|digital|technology|artificial intelligence|\bai\b|outil|numérique|technologie|intelligence artificielle/.test(t)) topics.push("digital");
+  return topics;
+}
+
+export function classifyTopic(value = "") {
+  return classifyTopics(value)[0] ?? null;
 }
 
 export function buildResponse(value = "", requestedLanguage) {
@@ -143,8 +151,13 @@ export function buildResponse(value = "", requestedLanguage) {
   if (/تثبيت|ثبت التطبيق|install|add to home|installer/.test(t)) {
     return { text: copy.install, reply_markup: menuKeyboard(lang) };
   }
-  const topic = classifyTopic(t);
-  if (topic) return { text: copy[topic], reply_markup: menuKeyboard(lang) };
+  const asksAiBasics = /ما هو الذكاء الاصطناعي|كيف يعمل الذكاء الاصطناعي|اشرح الذكاء الاصطناعي|تعريف الذكاء الاصطناعي|what is artificial intelligence|how does ai work|explain ai|define ai|qu['’]est-ce que l['’]intelligence artificielle|comment fonctionne l['’]intelligence artificielle|expliquez l['’]ia|définir l['’]ia/i.test(t);
+  const topics = classifyTopics(t);
+  if (asksAiBasics) {
+    const otherAnswers = topics.filter(topic => topic !== "digital").map(topic => copy[topic]);
+    return { text: [copy.aiBasics, ...otherAnswers].join("\n\n"), reply_markup: menuKeyboard(lang) };
+  }
+  if (topics.length) return { text: topics.map(topic => copy[topic]).join("\n\n"), reply_markup: menuKeyboard(lang) };
   return { text: copy.fallback + "\n\n" + copy.menu, reply_markup: menuKeyboard(lang) };
 }
 
