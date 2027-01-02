@@ -5,14 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <meta name="theme-color" content="#102d25">
+  <link rel="manifest" href="/admin/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/assets/brand/smart-lebanon-mark.svg">
   <title>إدارة SMART LEBANON</title>
   <link rel="stylesheet" href="/admin/admin.css">
   <script src="/admin/admin.js" defer></script>
 </head>
 <body>
-  <header class="topbar"><a href="/" class="brand">SMART <span>LEBANON</span></a><div><span class="owner">issaapplication@gmail.com</span><a href="/" class="site-link">الصفحة العامة ↗</a></div></header>
+  <header class="topbar"><a href="/" class="brand">SMART <span>LEBANON</span></a><div><span class="owner">issaapplication@gmail.com</span><button id="admin-install" class="install-button" type="button">تثبيت لوحة الإدارة ↓</button><a href="/" class="site-link">الصفحة العامة ↗</a></div></header>
   <main class="shell">
-    <section class="intro"><div><p class="eyebrow">لوحة المالك والإدارة</p><h1>مركز مراقبة المنصة</h1><p>إدارة المحتوى المنشور ومراجعة حالة الخدمات. لا تُنشر أي فرصة قبل إدخال مصدر موثوق وتاريخ تحقق.</p></div><div class="session"><span class="dot"></span> جلسة مدير محمية</div></section>
+    <section class="intro"><div><p class="eyebrow">لوحة المالك والإدارة</p><h1>مركز مراقبة المنصة</h1><p>إدارة المحتوى المنشور ومراجعة حالة الخدمات. لا تُنشر أي فرصة قبل إدخال مصدر موثوق وتاريخ تحقق.</p></div><div class="session"><span class="dot"></span> جلسة مدير محمية</div><p id="admin-install-help" class="install-help" role="status" aria-live="polite" hidden></p></section>
     <section class="metrics" aria-label="حالة المنصة">
       <article class="metric"><span>الموقع الرسمي</span><strong id="site-state">جارٍ الفحص</strong><small>smart-lebanon.pages.dev</small></article>
       <article class="metric"><span>قاعدة المحتوى</span><strong id="db-state">جارٍ الفحص</strong><small id="db-detail">Cloudflare D1</small></article>
