@@ -52,8 +52,17 @@ export function validateItem(body) {
   const description = String(body.description || "").trim();
   const sourceUrl = String(body.source_url || "").trim();
   const status = String(body.status || "draft");
-  const verifiedAt = String(body.verified_at || "").trim() || null;
-  const expiresAt = String(body.expires_at || "").trim() || null;
+  const today = new Date().toISOString().slice(0, 10);
+  const rawVerifiedAt = String(body.verified_at || "").trim() || null;
+  const rawExpiresAt = String(body.expires_at || "").trim() || null;
+  const parseDate = (value, code) => {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) throw new Error(code);
+    const parsed = new Date(value + "T00:00:00.000Z");
+    if (!Number.isFinite(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== value) throw new Error(code);
+    return value;
+  };
+  const verifiedAt = rawVerifiedAt ? parseDate(rawVerifiedAt, "verification_date_invalid") : null;
+  const expiresAt = rawExpiresAt ? parseDate(rawExpiresAt, "expiry_date_invalid") : null;
   if (!categories.has(category)) throw new Error("category_invalid");
   if (!title || title.length > 160) throw new Error("title_invalid");
   if (!description || description.length > 3000) throw new Error("description_invalid");
@@ -62,8 +71,9 @@ export function validateItem(body) {
   try { parsed = new URL(sourceUrl); } catch { throw new Error("source_invalid"); }
   if (parsed.protocol !== "https:") throw new Error("source_https_required");
   if (status === "published" && !verifiedAt) throw new Error("verification_required");
-  if (verifiedAt && !/^\d{4}-\d{2}-\d{2}$/.test(verifiedAt)) throw new Error("verification_date_invalid");
-  if (expiresAt && !/^\d{4}-\d{2}-\d{2}$/.test(expiresAt)) throw new Error("expiry_date_invalid");
+  if (verifiedAt && verifiedAt > today) throw new Error("verification_date_future");
+  if (expiresAt && verifiedAt && expiresAt < verifiedAt) throw new Error("expiry_before_verification");
+  if (status === "published" && expiresAt && expiresAt < today) throw new Error("listing_already_expired");
   return { category, title, description, source_url: sourceUrl, status, verified_at: verifiedAt, expires_at: expiresAt };
 }
 
@@ -81,7 +91,8 @@ export async function onRequest(context) {
   const route = url.pathname.replace(/^\/api\/admin\/?/, "").replace(/\/$/, "");
   try {
     if (request.method === "GET" && route === "health") {
-      const result = await env.SMART_DB.prepare("SELECT COUNT(*) AS total, SUM(CASE WHEN status = 'published' THEN 1 ELSE 0 END) AS published, MAX(updated_at) AS last_updated FROM content_items").first();
+      const today = new Date().toISOString().slice(0, 10);
+      const result = await env.SMART_DB.prepare("SELECT COUNT(*) AS total, SUM(CASE WHEN status = 'published' AND (expires_at IS NULL OR expires_at >= ?) THEN 1 ELSE 0 END) AS published, MAX(updated_at) AS last_updated FROM content_items").bind(today).first();
       const auditCount = await env.SMART_DB.prepare("SELECT COUNT(*) AS total FROM admin_audit_log").first();
       return json({ status: "ok", database: "connected", owner: claims.email, content: result, audit_events: auditCount?.total || 0, checked_at: new Date().toISOString() });
     }
@@ -144,7 +155,7 @@ export async function onRequest(context) {
     return json({ error: "not_found" }, 404);
   } catch (error) {
     const code = error instanceof Error ? error.message : "request_failed";
-    const known = new Set(["category_invalid","title_invalid","description_invalid","status_invalid","source_invalid","source_https_required","verification_required","verification_date_invalid","expiry_date_invalid"]);
+    const known = new Set(["category_invalid","title_invalid","description_invalid","status_invalid","source_invalid","source_https_required","verification_required","verification_date_invalid","expiry_date_invalid","verification_date_future","expiry_before_verification","listing_already_expired"]);
     if (known.has(code)) return json({ error: code }, 400);
     return json({ error: "request_failed" }, 400);
   }

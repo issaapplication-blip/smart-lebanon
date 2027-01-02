@@ -10,7 +10,8 @@
 ## Content workflow
 - Categories: jobs, education, services, offers, digital.
 - New entries default to draft.
-- Publishing requires an HTTPS source URL and a verification date.
+- Publishing requires an HTTPS source URL and a real calendar verification date that is not in the future. An expiry date cannot precede verification, and already-expired listings cannot be published.
+- The published counter excludes expired records and therefore matches the public listing filter.
 - Optional expiry dates prevent expired entries from appearing publicly.
 - Archive is a soft state transition; it does not erase the record.
 - The public homepage fetches only published, non-expired entries.
