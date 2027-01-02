@@ -1,6 +1,6 @@
 const OWNER_EMAIL = "issaapplication@gmail.com";
 const ACCESS_ISSUER = "https://issaapplication.cloudflareaccess.com";
-const ACCESS_AUD = "85041ede4fedf89a6eef797018b05534422857193cc16bae8507bb5682b8ff84";
+const ACCESS_AUD = "48a9ee21e9d229a3a500f82f54ba454a3e2bb8e2e8882d69d191f04d0957b6f0";
 const JWKS_URL = `${ACCESS_ISSUER}/cdn-cgi/access/certs`;
 
 function json(data, status = 200) {
