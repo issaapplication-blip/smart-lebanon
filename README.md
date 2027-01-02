@@ -65,3 +65,12 @@ Read `AGENTS.md` before making changes. Agent operating skills are in `.agents/s
 ## Important
 
 This is an initial platform edition, not a live directory of current jobs, scholarships, offers, or institutions. No specific listings are presented as verified. Add real opportunities only after recording their source and review/expiry details.
+
+
+## Owner administration
+
+- Protected owner console: `/admin/` on the production Pages domain. Cloudflare Access allows only `issaapplication@gmail.com` through email one-time PIN authentication.
+- Admin API endpoints are separately protected by Cloudflare Access and verify the signed Access JWT before reading or changing records.
+- Verified public listings are stored in the Cloudflare D1 database bound to production Pages Functions. The public site displays only published, unexpired entries with a source URL and verification date.
+- The console supports creating, editing, publishing, and archiving listings across the five platform categories. Administrative actions are recorded in an audit table.
+- Telegram links are shown in the console; the dashboard does not claim live bot health unless a live check is implemented and verified.
