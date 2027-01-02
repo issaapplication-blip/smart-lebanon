@@ -1,8 +1,8 @@
 {
   "id": "/admin/",
   "name": "SMART LEBANON — لوحة الإدارة",
-  "short_name": "SMART إدارة",
-  "description": "لوحة الإدارة والمراقبة الخاصة بمنصة SMART LEBANON.",
+  "short_name": "SMART Admin",
+  "description": "لوحة الإدارة الخاصة بمنصة SMART LEBANON.",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "/admin/",
@@ -12,7 +12,6 @@
   "orientation": "any",
   "background_color": "#f6f7f3",
   "theme_color": "#102d25",
-  "categories": ["business", "productivity"],
   "icons": [
     {
       "src": "/assets/brand/smart-lebanon-mark.svg",
