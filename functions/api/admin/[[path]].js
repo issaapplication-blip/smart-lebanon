@@ -26,7 +26,8 @@ async function verifyAccessJwt(request) {
     const claims = JSON.parse(new TextDecoder().decode(decodePart(parts[1])));
     if (header.alg !== "RS256" || !header.kid) return null;
     if (claims.iss !== ACCESS_ISSUER || claims.email !== OWNER_EMAIL) return null;
-    if (!Array.isArray(claims.aud) || !claims.aud.includes(ACCESS_AUD)) return null;
+    const audiences = Array.isArray(claims.aud) ? claims.aud : [claims.aud];
+    if (!audiences.includes(ACCESS_AUD)) return null;
     if (!Number.isFinite(claims.exp) || claims.exp <= Math.floor(Date.now() / 1000)) return null;
     const response = await fetch(JWKS_URL, { cf: { cacheTtl: 300, cacheEverything: true } });
     if (!response.ok) return null;
@@ -43,7 +44,7 @@ async function verifyAccessJwt(request) {
   }
 }
 
-function validateItem(body) {
+export function validateItem(body) {
   const categories = new Set(["jobs", "education", "services", "offers", "digital"]);
   const statuses = new Set(["draft", "published", "archived"]);
   const category = String(body.category || "");
