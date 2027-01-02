@@ -108,9 +108,21 @@ test('discovery controls provide purposeful motion and respect reduced-motion pr
 test('owner console is protected and content publication requires verification', async () => {
   const adminHtml = await readFile(new URL('../admin/index.html', import.meta.url), 'utf8');
   const adminJs = await readFile(new URL('../admin/admin.js', import.meta.url), 'utf8');
+  const adminManifest = JSON.parse(await readFile(new URL('../admin/manifest.webmanifest', import.meta.url), 'utf8'));
+  const adminServiceWorker = await readFile(new URL('../admin/service-worker.js', import.meta.url), 'utf8');
   const adminApi = await readFile(new URL('../functions/api/admin/[[path]].js', import.meta.url), 'utf8');
   const publicApi = await readFile(new URL('../functions/api/content.js', import.meta.url), 'utf8');
   assert.match(adminHtml, /issaapplication@gmail\.com/);
+  assert.match(adminHtml, /admin-install-app/);
+  assert.match(adminHtml, /admin\/manifest\.webmanifest/);
+  assert.match(adminJs, /beforeinstallprompt/);
+  assert.match(adminJs, /appinstalled/);
+  assert.match(adminJs, /admin\/service-worker\.js/);
+  assert.equal(adminManifest.start_url, '/admin/');
+  assert.equal(adminManifest.scope, '/admin/');
+  assert.equal(adminManifest.display, 'standalone');
+  assert.match(adminServiceWorker, /event\.respondWith\(fetch\(request\)\)/);
+  assert.doesNotMatch(adminServiceWorker, /caches\.(?:open|put|addAll)/);
   assert.match(adminHtml, /name="robots" content="noindex,nofollow"/);
   assert.match(adminJs, /\/api\/admin\/health/);
   assert.match(adminJs, /\/api\/admin\/items/);
