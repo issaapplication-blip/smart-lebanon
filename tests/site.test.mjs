@@ -23,10 +23,12 @@ test('all three launch languages are represented and switchable', () => {
   assert.match(app, /document\.documentElement\.lang/);
 });
 
-test('search filters editorial guide cards without external requests', () => {
+test('search filters editorial guide cards and public listings use the same-origin API', () => {
   assert.match(app, /\.addEventListener\(['"]input['"]/);
   assert.match(html, /data-search/);
-  assert.doesNotMatch(app, /fetch\s*\(/);
+  assert.match(html, /id="published-grid"/);
+  assert.match(app, /fetch\(['"]\/api\/content['"]/);
+  assert.doesNotMatch(app, /fetch\(['"]https?:\/\//);
 });
 
 test('no invented real-world listings, contact channels, or backend credentials', () => {
@@ -100,4 +102,23 @@ test('discovery controls provide purposeful motion and respect reduced-motion pr
   assert.match(css, /\.button:hover::after/);
   assert.match(css, /@media\s*\(prefers-reduced-motion:\s*reduce\)/);
   assert.match(css, /transition:\s*none!important/);
+});
+
+
+test('owner console is protected and content publication requires verification', async () => {
+  const adminHtml = await readFile(new URL('../admin/index.html', import.meta.url), 'utf8');
+  const adminJs = await readFile(new URL('../admin/admin.js', import.meta.url), 'utf8');
+  const adminApi = await readFile(new URL('../functions/api/admin/[[path]].js', import.meta.url), 'utf8');
+  const publicApi = await readFile(new URL('../functions/api/content.js', import.meta.url), 'utf8');
+  assert.match(adminHtml, /issaapplication@gmail\.com/);
+  assert.match(adminHtml, /name="robots" content="noindex,nofollow"/);
+  assert.match(adminJs, /\/api\/admin\/health/);
+  assert.match(adminJs, /\/api\/admin\/items/);
+  assert.match(adminApi, /Cf-Access-Jwt-Assertion/);
+  assert.match(adminApi, /crypto\.subtle\.verify/);
+  assert.match(adminApi, /claims\.email !== OWNER_EMAIL/);
+  assert.match(adminApi, /verification_required/);
+  assert.match(adminApi, /source_https_required/);
+  assert.match(publicApi, /status = 'published'/);
+  assert.match(publicApi, /expires_at IS NULL OR expires_at >=/);
 });

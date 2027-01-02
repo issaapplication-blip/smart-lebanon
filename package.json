@@ -5,7 +5,9 @@
   "description": "A multilingual, source-first digital discovery platform for Lebanon and the Lebanese diaspora.",
   "scripts": {
     "test": "node --test",
-    "check": "node --check app.js && node --test"
+    "check": "node --check app.js && node --check admin/admin.js && node --check \"functions/api/admin/[[path]].js\" && node --check functions/api/content.js && node --test"
   },
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20"
+  }
 }
