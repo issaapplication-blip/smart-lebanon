@@ -127,6 +127,9 @@ test('owner console is protected and content publication requires verification',
   assert.match(adminJs, /\/api\/admin\/health/);
   assert.match(adminJs, /\/api\/admin\/items/);
   assert.match(adminApi, /Cf-Access-Jwt-Assertion/);
+  assert.match(adminApi, /48a9ee21e9d229a3a500f82f54ba454a3e2bb8e2e8882d69d191f04d0957b6f0/);
+  assert.match(adminJs, /Promise\\.allSettled/);
+  assert.match(adminServiceWorker, /api\\/admin/);
   assert.match(adminApi, /crypto\.subtle\.verify/);
   assert.match(adminApi, /claims\.email !== OWNER_EMAIL/);
   assert.match(adminApi, /verification_required/);
