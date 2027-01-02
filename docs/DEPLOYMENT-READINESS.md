@@ -62,3 +62,12 @@ The project is isolated from the existing `rafiq-lebanon` Pages project. No RAFI
 ## Rollback
 
 If a future deployment fails, do not change any unrelated Cloudflare project. Inspect only the SMART LEBANON deployment logs, fix the repository on a separate commit, rerun CI, and retry only after confirming the target project and branch.
+
+
+## SMART LEBANON owner console deployment notes
+
+The owner console is served at `/admin/` and is protected by two Cloudflare Access self-hosted applications: one for the admin page path and one for `/api/admin`. Both use the One-time PIN identity provider and allow only `issaapplication@gmail.com`. The Pages Function validates the signed Access JWT, issuer, audience, expiry, and exact owner email before any admin data operation.
+
+Production Pages Functions bind the D1 database as `SMART_DB`. Tables `content_items` and `admin_audit_log` are created in the D1 database `smart-lebanon-content`. Public API output includes only published and unexpired records. Publishing requires an HTTPS source and verification date; no seed/demo records are inserted.
+
+Manual production verification remains required: authenticate as the approved owner, create a draft, publish only a genuinely verified record, confirm it appears on the homepage, and verify a different email is denied. Telegram status is not represented as live in the console.
