@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#102d25">
+  <title>إدارة SMART LEBANON</title>
+  <link rel="stylesheet" href="/admin/admin.css">
+  <script src="/admin/admin.js" defer></script>
+</head>
+<body>
+  <header class="topbar"><a href="/" class="brand">SMART <span>LEBANON</span></a><div><span class="owner">issaapplication@gmail.com</span><a href="/" class="site-link">الصفحة العامة ↗</a></div></header>
+  <main class="shell">
+    <section class="intro"><div><p class="eyebrow">لوحة المالك والإدارة</p><h1>مركز مراقبة المنصة</h1><p>إدارة المحتوى المنشور ومراجعة حالة الخدمات. لا تُنشر أي فرصة قبل إدخال مصدر موثوق وتاريخ تحقق.</p></div><div class="session"><span class="dot"></span> جلسة مدير محمية</div></section>
+    <section class="metrics" aria-label="حالة المنصة">
+      <article class="metric"><span>الموقع الرسمي</span><strong id="site-state">جارٍ الفحص</strong><small>smart-lebanon.pages.dev</small></article>
+      <article class="metric"><span>قاعدة المحتوى</span><strong id="db-state">جارٍ الفحص</strong><small id="db-detail">Cloudflare D1</small></article>
+      <article class="metric"><span>إجمالي الإدراجات</span><strong id="total-count">—</strong><small>مسودات ومنشور وأرشيف</small></article>
+      <article class="metric"><span>إدراجات منشورة</span><strong id="published-count">—</strong><small>بعد التحقق فقط</small></article>
+    </section>
+    <section class="monitor panel">
+      <div class="panel-heading"><div><p class="eyebrow">مراقبة الاتصالات</p><h2>البوت ومجموعة Telegram</h2></div><span class="muted">الروابط متاحة؛ حالة الاستجابة الحية تحتاج فحصاً من Telegram</span></div>
+      <div class="links"><a href="https://t.me/SmartLebanon_AssistantBot" target="_blank" rel="noopener">فتح مساعد المنصة ↗</a><a href="https://t.me/+o77eg7doc91jYWM0" target="_blank" rel="noopener">فتح مجموعة SMART LEBANON ↗</a></div>
+      <p class="notice">لا تعرض هذه اللوحة حالة اتصال مؤكدة للبوت؛ لا يتم تسجيل نجاح غير مختبَر.</p>
+    </section>
+    <section class="panel">
+      <div class="panel-heading"><div><p class="eyebrow">إدارة المحتوى</p><h2>الإدراجات والفرص والخدمات</h2></div><button class="primary" id="new-item">إضافة إدراج</button></div>
+      <div class="toolbar"><label>تصفية الحالة <select id="status-filter"><option value="all">الكل</option><option value="draft">مسودة</option><option value="published">منشور</option><option value="archived">مؤرشف</option></select></label><button class="secondary" id="refresh">تحديث البيانات</button></div>
+      <form id="item-form" hidden>
+        <input type="hidden" id="item-id">
+        <div class="form-grid">
+          <label>القسم<select id="category" required><option value="jobs">الوظائف</option><option value="education">التعليم والمنح</option><option value="services">الخدمات والمؤسسات</option><option value="offers">العروض والحسومات</option><option value="digital">الأدوات الرقمية</option></select></label>
+          <label>العنوان<input id="title" maxlength="160" required></label>
+          <label class="wide">الوصف<textarea id="description" maxlength="3000" rows="3" required></textarea></label>
+          <label class="wide">رابط المصدر الرسمي (HTTPS)<input id="source-url" type="url" placeholder="https://..." required></label>
+          <label>تاريخ التحقق<input id="verified-at" type="date"></label>
+          <label>تاريخ الانتهاء (اختياري)<input id="expires-at" type="date"></label>
+          <label>الحالة<select id="status"><option value="draft">مسودة</option><option value="published">نشر</option><option value="archived">أرشفة</option></select></label>
+        </div>
+        <p class="form-note">النشر يتطلب رابط مصدر HTTPS وتاريخ تحقق. لا تضف فرصاً أو خصومات غير مثبتة.</p>
+        <div class="form-actions"><button class="primary" type="submit">حفظ</button><button class="secondary" id="cancel" type="button">إلغاء</button></div>
+      </form>
+      <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
+      <div class="table-wrap"><table><thead><tr><th>العنوان</th><th>القسم</th><th>الحالة</th><th>آخر تحديث</th><th>الإجراءات</th></tr></thead><tbody id="items-body"><tr><td colspan="5">جارٍ تحميل البيانات…</td></tr></tbody></table></div>
+    </section>
+    <section class="panel audit"><div class="panel-heading"><div><p class="eyebrow">الحوكمة</p><h2>سجل الإدارة</h2></div><span class="muted" id="audit-count">—</span></div><p>تُسجّل عمليات الإضافة والتعديل والأرشفة داخل قاعدة البيانات. لا توجد سجلات تجريبية.</p></section>
+    <footer>SMART LEBANON · لوحة خاصة · الوصول محصور بالبريد المعتمد</footer>
+  </main>
+</body>
+</html>
