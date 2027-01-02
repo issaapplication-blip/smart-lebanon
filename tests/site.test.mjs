@@ -134,6 +134,10 @@ test('owner console is protected and content publication requires verification',
   assert.match(adminApi, /crypto\.subtle\.verify/);
   assert.match(adminApi, /claims\.email !== OWNER_EMAIL/);
   assert.match(adminApi, /verification_required/);
+  assert.match(adminApi, /verification_date_future/);
+  assert.match(adminApi, /expiry_before_verification/);
+  assert.match(adminApi, /listing_already_expired/);
+  assert.ok(adminApi.includes("expires_at >= ?"));
   assert.match(adminApi, /source_https_required/);
   assert.match(publicApi, /status = 'published'/);
   assert.match(publicApi, /expires_at IS NULL OR expires_at >=/);
