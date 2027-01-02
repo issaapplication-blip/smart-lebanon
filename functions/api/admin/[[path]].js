@@ -85,6 +85,23 @@ export async function onRequest(context) {
       const auditCount = await env.SMART_DB.prepare("SELECT COUNT(*) AS total FROM admin_audit_log").first();
       return json({ status: "ok", database: "connected", owner: claims.email, content: result, audit_events: auditCount?.total || 0, checked_at: new Date().toISOString() });
     }
+    if (request.method === "GET" && route === "monitor") {
+      const checks = await Promise.all([
+        fetch("https://smart-lebanon.pages.dev/", { method: "HEAD", signal: AbortSignal.timeout(5000) }).then((response) => ({ ok: response.ok, status: response.status })).catch(() => ({ ok: false, status: 0 })),
+        fetch("https://smart-lebanon-telegram-bot.httpsgithubcomissaapplication-blip-pull82.workers.dev/health", { signal: AbortSignal.timeout(5000) }).then((response) => ({ ok: response.ok, status: response.status })).catch(() => ({ ok: false, status: 0 })),
+        fetch("https://api.github.com/repos/issaapplication-blip/smart-lebanon/actions/runs?per_page=1", { headers: { "accept": "application/vnd.github+json", "user-agent": "SMART-LEBANON-admin-monitor" }, signal: AbortSignal.timeout(5000) }).then(async (response) => {
+          if (!response.ok) return { ok: false, status: response.status };
+          const payload = await response.json();
+          const run = payload.workflow_runs?.[0];
+          return { ok: true, status: response.status, conclusion: run?.conclusion || run?.status || "unknown", updated_at: run?.updated_at || null, url: run?.html_url || null };
+        }).catch(() => ({ ok: false, status: 0 }))
+      ]);
+      return json({ site: checks[0], telegram_bot: checks[1], github_actions: checks[2], checked_at: new Date().toISOString() });
+    }
+    if (request.method === "GET" && route === "audit") {
+      const rows = await env.SMART_DB.prepare("SELECT actor_email, action, item_id, occurred_at FROM admin_audit_log ORDER BY occurred_at DESC LIMIT 20").all();
+      return json({ events: rows.results || [] });
+    }
     if (request.method === "GET" && route === "items") {
       const rows = await env.SMART_DB.prepare("SELECT id, category, title, description, source_url, status, verified_at, expires_at, created_at, updated_at FROM content_items ORDER BY updated_at DESC LIMIT 200").all();
       return json({ items: rows.results || [] });

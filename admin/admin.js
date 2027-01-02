@@ -30,9 +30,14 @@ function editItem(item) {
 }
 async function refresh() {
   try {
-    const [health, data] = await Promise.all([api("/api/admin/health"), api("/api/admin/items")]);
+    const [health, data, monitor, audit] = await Promise.all([api("/api/admin/health"), api("/api/admin/items"), api("/api/admin/monitor"), api("/api/admin/audit")]);
     items = data.items || [];
-    $("site-state").textContent = "متصل";
+    $("site-state").textContent = monitor.site.ok ? "متصل" : "غير متاح";
+    $("bot-state").textContent = monitor.telegram_bot.ok ? "يستجيب" : "غير متاح";
+    $("bot-detail").textContent = monitor.telegram_bot.ok ? "HTTP " + monitor.telegram_bot.status : "تعذر فحص /health";
+    $("ci-state").textContent = monitor.github_actions.ok ? monitor.github_actions.conclusion : "غير متاح";
+    $("ci-detail").innerHTML = monitor.github_actions.url ? '<a href="' + escapeHtml(monitor.github_actions.url) + '" target="_blank" rel="noopener">فتح آخر تشغيل ↗</a>' : "تعذر قراءة GitHub Actions";
+    $("audit-body").innerHTML = audit.events.length ? audit.events.map((event) => '<tr><td>' + escapeHtml(event.action) + '</td><td>' + escapeHtml(event.actor_email) + '</td><td>' + escapeHtml(event.item_id || "—") + '</td><td>' + escapeHtml((event.occurred_at || "").replace("T"," ").slice(0,19)) + '</td></tr>').join("") : '<tr><td colspan="4">لا توجد عمليات مسجلة بعد.</td></tr>';
     $("db-state").textContent = "متصلة";
     $("db-detail").textContent = "آخر فحص: " + new Date(health.checked_at).toLocaleTimeString("ar-LB");
     $("total-count").textContent = health.content.total ?? 0;
