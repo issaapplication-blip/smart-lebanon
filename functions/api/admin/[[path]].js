@@ -1,0 +1,133 @@
+const OWNER_EMAIL = "issaapplication@gmail.com";
+const ACCESS_ISSUER = "https://issaapplication.cloudflareaccess.com";
+const ACCESS_AUD = "85041ede4fedf89a6eef797018b05534422857193cc16bae8507bb5682b8ff84";
+const JWKS_URL = `${ACCESS_ISSUER}/cdn-cgi/access/certs`;
+
+function json(data, status = 200) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", "x-content-type-options": "nosniff" }
+  });
+}
+
+function decodePart(value) {
+  const normalized = value.replace(/-/g, "+").replace(/_/g, "/");
+  const padded = normalized + "=".repeat((4 - normalized.length % 4) % 4);
+  return Uint8Array.from(atob(padded), (char) => char.charCodeAt(0));
+}
+
+async function verifyAccessJwt(request) {
+  const token = request.headers.get("Cf-Access-Jwt-Assertion");
+  if (!token) return null;
+  const parts = token.split(".");
+  if (parts.length !== 3) return null;
+  try {
+    const header = JSON.parse(new TextDecoder().decode(decodePart(parts[0])));
+    const claims = JSON.parse(new TextDecoder().decode(decodePart(parts[1])));
+    if (header.alg !== "RS256" || !header.kid) return null;
+    if (claims.iss !== ACCESS_ISSUER || claims.email !== OWNER_EMAIL) return null;
+    if (!Array.isArray(claims.aud) || !claims.aud.includes(ACCESS_AUD)) return null;
+    if (!Number.isFinite(claims.exp) || claims.exp <= Math.floor(Date.now() / 1000)) return null;
+    const response = await fetch(JWKS_URL, { cf: { cacheTtl: 300, cacheEverything: true } });
+    if (!response.ok) return null;
+    const jwks = await response.json();
+    const jwk = jwks.keys?.find((key) => key.kid === header.kid);
+    if (!jwk) return null;
+    const key = await crypto.subtle.importKey("jwk", jwk, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);
+    const signature = decodePart(parts[2]);
+    const signed = new TextEncoder().encode(parts[0] + "." + parts[1]);
+    const valid = await crypto.subtle.verify("RSASSA-PKCS1-v1_5", key, signature, signed);
+    return valid ? claims : null;
+  } catch {
+    return null;
+  }
+}
+
+function validateItem(body) {
+  const categories = new Set(["jobs", "education", "services", "offers", "digital"]);
+  const statuses = new Set(["draft", "published", "archived"]);
+  const category = String(body.category || "");
+  const title = String(body.title || "").trim();
+  const description = String(body.description || "").trim();
+  const sourceUrl = String(body.source_url || "").trim();
+  const status = String(body.status || "draft");
+  const verifiedAt = String(body.verified_at || "").trim() || null;
+  const expiresAt = String(body.expires_at || "").trim() || null;
+  if (!categories.has(category)) throw new Error("category_invalid");
+  if (!title || title.length > 160) throw new Error("title_invalid");
+  if (!description || description.length > 3000) throw new Error("description_invalid");
+  if (!statuses.has(status)) throw new Error("status_invalid");
+  let parsed;
+  try { parsed = new URL(sourceUrl); } catch { throw new Error("source_invalid"); }
+  if (parsed.protocol !== "https:") throw new Error("source_https_required");
+  if (status === "published" && !verifiedAt) throw new Error("verification_required");
+  if (verifiedAt && !/^\d{4}-\d{2}-\d{2}$/.test(verifiedAt)) throw new Error("verification_date_invalid");
+  if (expiresAt && !/^\d{4}-\d{2}-\d{2}$/.test(expiresAt)) throw new Error("expiry_date_invalid");
+  return { category, title, description, source_url: sourceUrl, status, verified_at: verifiedAt, expires_at: expiresAt };
+}
+
+async function audit(db, email, action, itemId = null) {
+  await db.prepare("INSERT INTO admin_audit_log (id, actor_email, action, item_id, occurred_at) VALUES (?, ?, ?, ?, ?)")
+    .bind(crypto.randomUUID(), email, action, itemId, new Date().toISOString()).run();
+}
+
+export async function onRequest(context) {
+  const { request, env } = context;
+  if (!env.SMART_DB) return json({ error: "database_unavailable" }, 503);
+  const claims = await verifyAccessJwt(request);
+  if (!claims) return json({ error: "unauthorized" }, 401);
+  const url = new URL(request.url);
+  const route = url.pathname.replace(/^\/api\/admin\/?/, "").replace(/\/$/, "");
+  try {
+    if (request.method === "GET" && route === "health") {
+      const result = await env.SMART_DB.prepare("SELECT COUNT(*) AS total, SUM(CASE WHEN status = 'published' THEN 1 ELSE 0 END) AS published, MAX(updated_at) AS last_updated FROM content_items").first();
+      const auditCount = await env.SMART_DB.prepare("SELECT COUNT(*) AS total FROM admin_audit_log").first();
+      return json({ status: "ok", database: "connected", owner: claims.email, content: result, audit_events: auditCount?.total || 0, checked_at: new Date().toISOString() });
+    }
+    if (request.method === "GET" && route === "items") {
+      const rows = await env.SMART_DB.prepare("SELECT id, category, title, description, source_url, status, verified_at, expires_at, created_at, updated_at FROM content_items ORDER BY updated_at DESC LIMIT 200").all();
+      return json({ items: rows.results || [] });
+    }
+    if (request.method === "POST" || request.method === "PUT" || request.method === "DELETE") {
+      const origin = request.headers.get("Origin");
+      if (origin !== url.origin) return json({ error: "origin_rejected" }, 403);
+    }
+    if (request.method === "POST" && route === "items") {
+      const raw = await request.text();
+      if (raw.length > 12000) return json({ error: "payload_too_large" }, 413);
+      const item = validateItem(JSON.parse(raw));
+      const now = new Date().toISOString();
+      const id = crypto.randomUUID();
+      await env.SMART_DB.prepare("INSERT INTO content_items (id, category, title, description, source_url, status, verified_at, expires_at, created_at, updated_at, created_by) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")
+        .bind(id, item.category, item.title, item.description, item.source_url, item.status, item.verified_at, item.expires_at, now, now, claims.email).run();
+      await audit(env.SMART_DB, claims.email, "create", id);
+      return json({ ok: true, id }, 201);
+    }
+    const itemMatch = route.match(/^items\/([0-9a-f-]{36})$/i);
+    if (itemMatch && request.method === "PUT") {
+      const raw = await request.text();
+      if (raw.length > 12000) return json({ error: "payload_too_large" }, 413);
+      const item = validateItem(JSON.parse(raw));
+      const id = itemMatch[1];
+      const result = await env.SMART_DB.prepare("UPDATE content_items SET category = ?, title = ?, description = ?, source_url = ?, status = ?, verified_at = ?, expires_at = ?, updated_at = ? WHERE id = ?")
+        .bind(item.category, item.title, item.description, item.source_url, item.status, item.verified_at, item.expires_at, new Date().toISOString(), id).run();
+      if (!result.meta?.changes) return json({ error: "not_found" }, 404);
+      await audit(env.SMART_DB, claims.email, "update", id);
+      return json({ ok: true, id });
+    }
+    if (itemMatch && request.method === "DELETE") {
+      const id = itemMatch[1];
+      const result = await env.SMART_DB.prepare("UPDATE content_items SET status = 'archived', updated_at = ? WHERE id = ?")
+        .bind(new Date().toISOString(), id).run();
+      if (!result.meta?.changes) return json({ error: "not_found" }, 404);
+      await audit(env.SMART_DB, claims.email, "archive", id);
+      return json({ ok: true, id });
+    }
+    return json({ error: "not_found" }, 404);
+  } catch (error) {
+    const code = error instanceof Error ? error.message : "request_failed";
+    const known = new Set(["category_invalid","title_invalid","description_invalid","status_invalid","source_invalid","source_https_required","verification_required","verification_date_invalid","expiry_date_invalid"]);
+    if (known.has(code)) return json({ error: code }, 400);
+    return json({ error: "request_failed" }, 400);
+  }
+}
