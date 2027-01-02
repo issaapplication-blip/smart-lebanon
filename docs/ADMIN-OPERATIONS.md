@@ -1,0 +1,37 @@
+# SMART LEBANON owner administration
+
+## Access
+- Production route: https://smart-lebanon.pages.dev/admin/
+- Owner identity: issaapplication@gmail.com
+- Authentication: Cloudflare Access email one-time PIN.
+- Access policies are limited to the exact owner email for both /admin and /api/admin paths.
+- Admin API validates the signed Cloudflare Access JWT and the dedicated API audience. Do not add client-side passwords or expose API secrets.
+
+## Content workflow
+- Categories: jobs, education, services, offers, digital.
+- New entries default to draft.
+- Publishing requires an HTTPS source URL and a verification date.
+- Optional expiry dates prevent expired entries from appearing publicly.
+- Archive is a soft state transition; it does not erase the record.
+- The public homepage fetches only published, non-expired entries.
+- Do not create fictional listings or use test data in production.
+
+## Storage and audit
+- Cloudflare D1 database: smart-lebanon-content.
+- Production Pages binding: SMART_DB.
+- Tables: content_items, admin_audit_log.
+- Create, update, and archive operations are recorded with the owner email and timestamp.
+
+## Monitoring scope
+- The dashboard checks Pages Function availability and D1 connectivity.
+- Telegram bot and group links are provided for manual checks. No live Telegram health claim is shown because no bot credential or monitoring endpoint is connected to Pages.
+- Deployment history and GitHub Actions are not yet exposed as live dashboard metrics; use Cloudflare Pages and GitHub Actions for those checks.
+
+## Manual acceptance checks
+1. Open the admin route and sign in with the approved email.
+2. Confirm another email is denied by Access.
+3. Create a draft and verify it is not public.
+4. Publish only a real item with a valid HTTPS source and verification date.
+5. Confirm it appears in the homepage listings.
+6. Archive it and confirm it disappears from the public listings.
+7. Confirm the audit counter increments after each change.
