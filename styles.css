@@ -415,3 +415,40 @@ body{background:var(--paper);color:#102d25}
 
 /* Keep interactive labels above the decorative highlight layer. */
 .category-card>.category-number,.category-card>.category-icon,.category-card>.category-content,.category-card>.category-arrow,.mini-card>*{z-index:1}
+
+
+/* High-visibility gold PWA install button */
+.button-install{
+  background:#d9a441;
+  color:#111111;
+  border:2px solid #b98224;
+  font-weight:850;
+  font-size:15px;
+  min-height:52px;
+  padding:14px 24px;
+  box-shadow:0 7px 20px rgba(16,45,37,.18);
+}
+.button-install:hover,
+.button-install:focus-visible{
+  background:#edbd5d;
+  color:#000000;
+  border-color:#986719;
+  box-shadow:0 10px 24px rgba(16,45,37,.22);
+}
+.button-install:focus-visible{
+  outline:3px solid #102d25;
+  outline-offset:4px;
+}
+.button-install>span{color:#111111;font-weight:850}
+.install-help{
+  color:#102d25;
+  background:#fff8e8;
+  border:1px solid #d9a441;
+}
+@media(max-width:700px){
+  .button-install{
+    min-height:52px;
+    padding:13px 20px;
+    font-size:15px;
+  }
+}
