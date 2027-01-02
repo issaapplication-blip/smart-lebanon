@@ -4,7 +4,7 @@
 - Production route: https://smart-lebanon.pages.dev/admin/
 - Owner identity: issaapplication@gmail.com
 - Authentication: Cloudflare Access email one-time PIN.
-- Access policies are limited to the exact owner email for both /admin and /api/admin paths.
+- A single Cloudflare Access application protects both `/admin*` and `/api/admin*` using the exact owner email and one shared JWT audience. Keep the UI and API under the same Access application so browser API calls do not trigger a second login flow.
 - Admin API validates the signed Cloudflare Access JWT and the dedicated API audience. Do not add client-side passwords or expose API secrets.
 
 ## Content workflow
@@ -23,9 +23,9 @@
 - Create, update, and archive operations are recorded with the owner email and timestamp.
 
 ## Monitoring scope
-- The dashboard checks Pages Function availability and D1 connectivity.
-- Telegram bot and group links are provided for manual checks. No live Telegram health claim is shown because no bot credential or monitoring endpoint is connected to Pages.
-- Deployment history and GitHub Actions are not yet exposed as live dashboard metrics; use Cloudflare Pages and GitHub Actions for those checks.
+- The dashboard checks Pages Function availability and D1 connectivity. Its metrics load independently so one failed monitor does not hide successful database or content checks.
+- Telegram bot health is checked through the bot's public `/health` endpoint; this verifies Worker HTTP health only, not Telegram API delivery or group messaging. Test actual bot replies separately in Telegram.
+- GitHub Actions latest-run status is displayed in the dashboard. Cloudflare Pages deployment status remains independently verifiable in the Cloudflare dashboard.
 
 ## Manual acceptance checks
 1. Open the admin route and sign in with the approved email.

@@ -29,25 +29,73 @@ function editItem(item) {
   $("status").value = item.status; $("item-form").hidden = false; $("item-form").scrollIntoView({ behavior:"smooth", block:"center" });
 }
 async function refresh() {
-  try {
-    const [health, data, monitor, audit] = await Promise.all([api("/api/admin/health"), api("/api/admin/items"), api("/api/admin/monitor"), api("/api/admin/audit")]);
-    items = data.items || [];
-    $("site-state").textContent = monitor.site.ok ? "متصل" : "غير متاح";
-    $("bot-state").textContent = monitor.telegram_bot.ok ? "يستجيب" : "غير متاح";
-    $("bot-detail").textContent = monitor.telegram_bot.ok ? "HTTP " + monitor.telegram_bot.status : "تعذر فحص /health";
-    $("ci-state").textContent = monitor.github_actions.ok ? monitor.github_actions.conclusion : "غير متاح";
-    $("ci-detail").innerHTML = monitor.github_actions.url ? '<a href="' + escapeHtml(monitor.github_actions.url) + '" target="_blank" rel="noopener">فتح آخر تشغيل ↗</a>' : "تعذر قراءة GitHub Actions";
-    $("audit-body").innerHTML = audit.events.length ? audit.events.map((event) => '<tr><td>' + escapeHtml(event.action) + '</td><td>' + escapeHtml(event.actor_email) + '</td><td>' + escapeHtml(event.item_id || "—") + '</td><td>' + escapeHtml((event.occurred_at || "").replace("T"," ").slice(0,19)) + '</td></tr>').join("") : '<tr><td colspan="4">لا توجد عمليات مسجلة بعد.</td></tr>';
+  feedback("جارٍ تحديث بيانات الإدارة…");
+  const [healthResult, itemsResult, monitorResult, auditResult] = await Promise.allSettled([
+    api("/api/admin/health"),
+    api("/api/admin/items"),
+    api("/api/admin/monitor"),
+    api("/api/admin/audit")
+  ]);
+  const errors = [];
+
+  if (monitorResult.status === "fulfilled") {
+    const monitor = monitorResult.value;
+    $("site-state").textContent = monitor.site?.ok ? "متصل" : "غير متاح";
+    $("bot-state").textContent = monitor.telegram_bot?.ok ? "يستجيب" : "غير متاح";
+    $("bot-detail").textContent = monitor.telegram_bot?.ok ? "HTTP " + monitor.telegram_bot.status : "تعذر فحص /health";
+    $("ci-state").textContent = monitor.github_actions?.ok
+      ? (monitor.github_actions.conclusion || monitor.github_actions.status || "متاح")
+      : "غير متاح";
+    $("ci-detail").innerHTML = monitor.github_actions?.url
+      ? '<a href="' + escapeHtml(monitor.github_actions.url) + '" target="_blank" rel="noopener">فتح آخر تشغيل ↗</a>'
+      : "تعذر قراءة GitHub Actions";
+    if (!monitor.site?.ok) errors.push("فحص الموقع");
+    if (!monitor.telegram_bot?.ok) errors.push("فحص Telegram");
+    if (!monitor.github_actions?.ok) errors.push("فحص GitHub Actions");
+  } else {
+    $("site-state").textContent = "تعذر الفحص";
+    $("bot-state").textContent = "تعذر الفحص";
+    $("ci-state").textContent = "تعذر الفحص";
+    $("bot-detail").textContent = "تعذر الاتصال بواجهة المراقبة";
+    $("ci-detail").textContent = "تعذر الاتصال بواجهة المراقبة";
+    errors.push("واجهة المراقبة");
+  }
+
+  if (healthResult.status === "fulfilled") {
+    const health = healthResult.value;
     $("db-state").textContent = "متصلة";
     $("db-detail").textContent = "آخر فحص: " + new Date(health.checked_at).toLocaleTimeString("ar-LB");
-    $("total-count").textContent = health.content.total ?? 0;
-    $("published-count").textContent = health.content.published ?? 0;
-    $("audit-count").textContent = "عمليات مسجلة: " + health.audit_events;
-    renderItems(); feedback("تم تحديث بيانات الإدارة.");
-  } catch (error) {
-    $("site-state").textContent = "غير متاح";
+    $("total-count").textContent = health.content?.total ?? 0;
+    $("published-count").textContent = health.content?.published ?? 0;
+    $("audit-count").textContent = "عمليات مسجلة: " + (health.audit_events ?? 0);
+  } else {
     $("db-state").textContent = "فشل الفحص";
-    feedback(error.message === "unauthorized" ? "انتهت جلسة المدير؛ أعد تسجيل الدخول." : "تعذر تحميل بيانات الإدارة: " + error.message, true);
+    $("db-detail").textContent = "تعذر قراءة قاعدة المحتوى";
+    errors.push("قاعدة المحتوى");
+  }
+
+  if (itemsResult.status === "fulfilled") {
+    items = itemsResult.value.items || [];
+    renderItems();
+  } else {
+    $("items-body").innerHTML = '<tr><td colspan="5">تعذر تحميل الإدراجات. تحقق من جلسة المدير واتصال واجهة الإدارة.</td></tr>';
+    errors.push("قائمة الإدراجات");
+  }
+
+  if (auditResult.status === "fulfilled") {
+    const events = auditResult.value.events || [];
+    $("audit-body").innerHTML = events.length
+      ? events.map((event) => '<tr><td>' + escapeHtml(event.action) + '</td><td>' + escapeHtml(event.actor_email) + '</td><td>' + escapeHtml(event.item_id || "—") + '</td><td>' + escapeHtml((event.occurred_at || "").replace("T"," ").slice(0,19)) + '</td></tr>').join("")
+      : '<tr><td colspan="4">لا توجد عمليات مسجلة بعد.</td></tr>';
+  } else {
+    $("audit-body").innerHTML = '<tr><td colspan="4">تعذر تحميل سجل الإدارة.</td></tr>';
+    errors.push("سجل الإدارة");
+  }
+
+  if (errors.length) {
+    feedback("اكتمل الفحص مع تعذر بعض الخدمات: " + errors.join("، "), true);
+  } else {
+    feedback("تم تحديث بيانات الإدارة وفحص الخدمات.");
   }
 }
 $("new-item").addEventListener("click", () => { resetForm(); $("item-form").hidden = false; $("item-form").scrollIntoView({ behavior:"smooth" }); });

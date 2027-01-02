@@ -28,6 +28,10 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (request.method !== 'GET' || url.origin !== self.location.origin) return;
 
+  // Never intercept or cache protected owner-console pages or API responses.
+  if (url.pathname === "/admin" || url.pathname.startsWith("/admin/") ||
+      url.pathname === "/api/admin" || url.pathname.startsWith("/api/admin/")) return;
+
   if (request.mode === 'navigate') {
     event.respondWith(
       fetch(request).then((response) => {
