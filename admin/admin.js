@@ -73,3 +73,36 @@ $("item-form").addEventListener("submit", async (event) => {
   } catch (error) { feedback("لم يتم الحفظ: " + error.message, true); }
 });
 refresh();
+
+
+// Install the protected admin console as a separate PWA shortcut.
+const adminInstallButton = $("admin-install");
+const adminInstallHelp = $("admin-install-help");
+let deferredAdminInstallPrompt = null;
+const adminStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+if (adminStandalone) adminInstallButton.hidden = true;
+window.addEventListener("beforeinstallprompt", (event) => {
+  event.preventDefault();
+  deferredAdminInstallPrompt = event;
+  adminInstallButton.hidden = false;
+});
+window.addEventListener("appinstalled", () => {
+  deferredAdminInstallPrompt = null;
+  adminInstallButton.hidden = true;
+  adminInstallHelp.hidden = true;
+});
+adminInstallButton.addEventListener("click", async () => {
+  if (!deferredAdminInstallPrompt) {
+    adminInstallHelp.textContent = /iPhone|iPad|iPod/.test(navigator.userAgent)
+      ? "على iPhone أو iPad: افتح قائمة المشاركة ثم اختر «إضافة إلى الشاشة الرئيسية»."
+      : "إذا لم تظهر نافذة التثبيت، افتح قائمة المتصفح ⋮ ثم اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».";
+    adminInstallHelp.hidden = false;
+    return;
+  }
+  deferredAdminInstallPrompt.prompt();
+  await deferredAdminInstallPrompt.userChoice;
+  deferredAdminInstallPrompt = null;
+});
+if ("serviceWorker" in navigator && window.location.protocol === "https:") {
+  window.addEventListener("load", () => navigator.serviceWorker.register("/service-worker.js", { scope: "/" }).catch((error) => console.error("Admin PWA service worker registration failed:", error)));
+}
