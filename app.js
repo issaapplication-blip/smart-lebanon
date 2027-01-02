@@ -43,6 +43,7 @@ function setLanguage(locale) {
   languageSelect.value = safeLocale;
   document.title = safeLocale === 'ar' ? 'SMART LEBANON | لبنان أذكى، فرص أقرب' : safeLocale === 'fr' ? 'SMART LEBANON | Des opportunités proches' : 'SMART LEBANON | Opportunities within reach';
   filterGuides();
+  if (typeof loadPublishedListings === 'function') loadPublishedListings();
 }
 
 function filterGuides() {
@@ -105,7 +106,8 @@ async function loadPublishedListings() {
       const safe = (value) => String(value || '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
       const title = safe(item.title);
       const description = safe(item.description);
-      const category = ({jobs:'الوظائف',education:'التعليم',services:'الخدمات',offers:'العروض',digital:'الأدوات الرقمية'})[item.category] || safe(item.category);
+      const categoryLabels = { ar:{jobs:'الوظائف',education:'التعليم',services:'الخدمات',offers:'العروض',digital:'الأدوات الرقمية'}, en:{jobs:'Jobs',education:'Education',services:'Services',offers:'Offers',digital:'Digital tools'}, fr:{jobs:'Emploi',education:'Éducation',services:'Services',offers:'Offres',digital:'Outils numériques'} };
+      const category = (categoryLabels[activeLanguage] || categoryLabels.ar)[item.category] || safe(item.category);
       const source = safe(item.source_url);
       const verified = safe(item.verified_at);
       return '<article class="published-card"><span class="published-category">' + category + '</span><h3>' + title + '</h3><p>' + description + '</p><div class="published-meta">' + dictionary.publishedVerified + ': ' + verified + '</div><a href="' + source + '" target="_blank" rel="noopener noreferrer">' + dictionary.publishedSource + ' ↗</a></article>';
